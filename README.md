@@ -4,20 +4,53 @@
 
 底本：中华书局点校本《史记》修订本（2014）；三家注：裴骃《集解》、司马贞《索隐》、张守节《正义》。
 
+## 站点页面
+
+- `index.html` 导论·总览：版本体系、五体结构、实体规模
+- `chapters.html` 篇目·五体：130 篇分类浏览（本纪 / 表 / 书 / 世家 / 列传）
+- `entities.html` 实体·索引：人物、事件、战役、地理、世系、跨史书对照，点开即看档案卡
+- `corpus.html` 语料·对读：130 篇全文逐篇阅读，白文本 / Kanripo 校本切换，繁简互转，并列影印与考订资料
+- `ontology.html` 本体架构：4 轴 × 7 层 + 类 + 对象属性 + 实例字段规范 + 能力问题
+
 ## 目录结构
 
 ```
 shiji-ontology/
-├── index.html                     导论·总览（版本体系 + 五体统计）
-├── chapters.html                  篇目·五体（130 篇分类浏览）
-├── ontology.html                  本体架构（4 轴 × 7 层 + 类 + 属性）
+├── index.html
+├── chapters.html
+├── corpus.html                    多版本对读
+├── entities.html
+├── ontology.html
+├── corpus/texts/                  逐篇正文（站点 fetch 载入）
+│   ├── shiji_baiwen_tw.txt        白文本（维基文库本，繁体 130 篇）
+│   └── shiji_kanripo_tw.txt       Kanripo 校本（繁体 130 篇）
 ├── assets/
 │   ├── style.css                  古籍风样式（米黄底 / 褐色双线 / 朱红点缀）
-│   └── app.js                     三页渲染逻辑（SHIJI_APP）
+│   ├── app.js                     五页渲染逻辑（SHIJI_APP）
+│   └── vendor/opencc-t2cn.js      OpenCC 繁转简（Apache-2.0）
 └── data/
     ├── shiji-ontology-schema.js   本体规范（SHIJI_ONTOLOGY）
-    └── shiji-data.js              数据（SHIJI_DATA：版本 + 五体 + 130 篇）
+    ├── shiji-data.js              主干数据（SHIJI_DATA：12 种版本 + 五体 + 130 篇）
+    ├── shiji-figures-1.js         人物卷一 上古—春秋（sjp001–sjp079）
+    ├── shiji-figures-2.js         人物卷二 战国—秦（sjp080–sjp148）
+    ├── shiji-figures-3.js         人物卷三 秦末—西汉（sjp149–sjp245）
+    ├── shiji-events.js            事件 + 战役 + 地理 + 世系 + 跨史对照
+    └── shiji-corpus-manifest.js   语料清单（SHIJI_CORPUS：入库正文 + 影印资料）
 ```
+
+## 正文语料
+
+正文以「数据/页面分离」方式接入：`corpus/texts/*.txt` 存正文，页面 fetch 后按篇渲染，格式为逐行的
+`@@CH@<篇id>@<篇题>` / `@@Q@@引文` / `@@TB@@表格` / 普通段落。语料由 `research/build_corpus.py` 从
+`shiji-corpus/` 下的原始下载件清洗生成（Kanripo 校本剔除 org/mandoku 标记与校记行、还原段落）。
+
+| 版本 | 性质 | 篇数 | 字数 | 说明 |
+| --- | --- | --- | --- | --- |
+| 白文本（维基文库本） | 整理本·白文 | 130 | 约 67 万 | 段落完整、篇题分明，通读底本 |
+| Kanripo 校本 | 整理本·校本 | 130 | 约 79 万 | 逐句录入并附校记来源，供对读 |
+
+影印与考订资料（史记评林·汇评本残卷、史记索隐、史记志疑、史记探源、刻本复刻）另见 `corpus.html`
+「影印与考订资料」栏，仅列目与来源。
 
 ## 本地预览
 
@@ -29,24 +62,28 @@ python3 -m http.server 8080
 
 ## 部署到 GitHub Pages
 
-1. 新建仓库并把本目录文件推送到 `main` 分支；
+1. 推送本目录到 `main` 分支；
 2. 仓库 Settings → Pages → Source 选 `main / (root)`；
 3. 访问 `https://<用户名>.github.io/<仓库名>/`。
 
-## 数据分层
+## 数据分层与计数
 
-- **本体规范** `data/shiji-ontology-schema.js`：定义 4 轴（A1 版本注疏 / A2 篇章体例 / A3 人物谱系 / A4 时代典制）、7 层（L0 元模型 … L6 外延）、27 个类、23 个对象属性与 5 组受控词表。
-- **数据** `data/shiji-data.js`：12 种版本谱系、五体（12/10/8/30/70）、130 篇篇目（含卷次、提要、主要人物）。
+- **本体规范** `shiji-ontology-schema.js`：4 轴（A1 版本注疏 / A2 篇章体例 / A3 人物谱系 / A4 时代典制）、7 层（L0 元模型 … L6 外延）、27 个类、30 条属性（25 条对象属性）与 7 组受控词表；并含跨史书命名空间与实例字段规范。
+- **主干** `shiji-data.js`：12 种版本谱系、五体（12/10/8/30/70）、130 篇篇目。
+- **人物** 245 位：按时代分三卷；每位含身分、生卒、籍贯、出处篇目（role 分 main / support / minor）、亲属、关系、事件与跨史书对照。
+- **事件** 63 起、**战役** 17 场、**地理** 35 处、**世系** 20 系、**跨史书对照** 10 组。
 
-## 当前进度（v0.1）
+## 跨史书统一命名空间
 
-- [x] 版本体系：底本（修订本）+ 参校本与注疏参考共 12 种
-- [x] 五体结构与 130 篇篇目清单（卷次 1–130 连续、体例计数校验通过）
-- [x] 本体架构页与导论页
+实体全局锚点用 `globalKey`，形如 `figure:xiangyu`、`event:hongmenyan`、`battle:gaixia`；史书前缀 `sj_`（史记）、`hs_`（汉书）、`hhs_`（后汉书）、`sgz_`（三国志）。`sameAs` 声明同人，`crossBookRef` 与 `crossBookMap` 记录他书对应篇目，`seriesSlot` 标明本史在系列中的次序——后续《汉书》《后汉书》《三国志》按同一规范接入即可整串成「二十四史深度本体论」。
 
-## 后续扩展（接口已预留）
+## 实体 ID 规范
 
-- 人物（Person）、事件（Event）、战役（Battle）、地理（Place）、制度（Institution）实例
-- 三家注条文（CommentaryText）与校勘异文（VariantReading）逐篇挂接
-- 新增「版本阅读」「关系图谱」「专题深研」页
-- 二十四史串联：每部史书复用同一 schema 与页面骨架，仅追加 `data/` 文件，由系列总页汇总
+| 类型 | 前缀 | 示例 |
+| --- | --- | --- |
+| 篇目 | `sj0xx` | `sj008`（高祖本纪） |
+| 人物 | `sjp###` | `sjp158`（刘邦） |
+| 事件 | `sje###` | `sje053`（鸿门宴） |
+| 战役 | `sjb###` | `sjb015`（垓下之战） |
+| 地理 | `sjg###` | `sjg021`（垓下） |
+| 世系 | `sjl###` | `sjl017`（汉室） |

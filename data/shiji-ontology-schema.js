@@ -113,7 +113,42 @@ const SHIJI_ONTOLOGY = {
         { id: 'confucian', label: '儒林' },
         { id: 'physician', label: '医者' },
         { id: 'diviner', label: '日者·龟策' },
-        { id: 'flatterer', label: '佞幸' }
+        { id: 'flatterer', label: '佞幸' },
+        { id: 'hegemon', label: '霸主' },
+        { id: 'recluse', label: '隐士' },
+        { id: 'xiongnu', label: '四夷君长' },
+        { id: 'woman', label: '后妃女性' }
+      ]
+    },
+    relationType: {
+      label: '人物关系类型',
+      desc: 'A3 人物谱系轴的非亲缘关系取值，供跨篇、跨史书的关系图谱用。亲缘单列 kinOf，其余归此。',
+      terms: [
+        { id: 'sovereign', label: '君臣', desc: '君主与臣属（ruler ↔ subject）。' },
+        { id: 'master', label: '师承', desc: '师徒、受学、请业。' },
+        { id: 'recommend', label: '荐举', desc: '举荐、延揽、识拔。' },
+        { id: 'ally', label: '同盟', desc: '合纵连横、共谋、结盟。' },
+        { id: 'enemy', label: '敌对', desc: '兵戎相见、仇雠。' },
+        { id: 'rival', label: '政敌/同列', desc: '同朝相争、将相不和、同僚构陷。' },
+        { id: 'subordinate', label: '部属', desc: '部将、属吏、家臣。' },
+        { id: 'succeed', label: '继任', desc: '继位、代相、承业。' },
+        { id: 'comrade', label: '刎颈之交', desc: '结义、知己、患难之交。' },
+        { id: 'assassinate', label: '刺', desc: '行刺与被刺（刺客列传人物链）。' }
+      ]
+    },
+    eventKind: {
+      label: '事件类别',
+      desc: 'A4 时代典制轴·L5 事件与战役的受控分类。',
+      terms: [
+        { id: 'war', label: '战事', desc: '征伐、对峙、兵变及其结局。' },
+        { id: 'reform', label: '变法改制', desc: '变法、改历、定礼、易服等制度更革。' },
+        { id: 'succession', label: '继统篡夺', desc: '继位、废立、篡夺、禅让。' },
+        { id: 'alliance', label: '会盟外交', desc: '会盟、合纵连横、和亲、出使。' },
+        { id: 'uprising', label: '起事举义', desc: '起义、叛乱、举兵。' },
+        { id: 'rites', label: '封禅祭祀', desc: '封禅、郊祀、求仙。' },
+        { id: 'engineering', label: '河渠营建', desc: '治水、开渠、筑城、修陵。' },
+        { id: 'economy', label: '财计举措', desc: '盐铁、均输平准、铸钱等财经大事。' },
+        { id: 'crux', label: '事变节点', desc: '宴、刺、狱、廷议等戏剧性转折事件。' }
       ]
     }
   },
@@ -286,8 +321,96 @@ const SHIJI_ONTOLOGY = {
     { id: 'year', label: '年代', type: 'datatype' },
     { id: 'seq', label: '篇序', type: 'datatype' },
     { id: 'volume', label: '卷次', type: 'datatype' },
-    { id: 'mentionCount', label: '提及数', type: 'datatype' }
+    { id: 'mentionCount', label: '提及数', type: 'datatype' },
+    { id: 'sameAs', label: '即为同人/同事', type: 'object', domain: 'Thing', range: 'Thing',
+      def: '跨史书同一实体的等价声明：各史书子站的实体以同一 globalKey 互指，构成二十四史串联的锚点。' },
+    { id: 'crossBookRef', label: '他史对应', type: 'object', domain: 'Thing', range: 'Chapter',
+      def: '同一实体在其他史书中的对应篇目（如《史记·高祖本纪》↔《汉书·高帝纪》），供互见对照。' },
+    { id: 'seriesSlot', label: '系列槽位', type: 'datatype',
+      def: '本书在二十四史中的序号与代码，如 { order: 1, bookCode: "sj" }。' }
   ],
+
+  /* ==================== 实例字段规范（Instance Field Spec） ==================== */
+  instanceSpec: {
+    note: '本规范把「4 轴 × 7 层」坐标落到可直接书写的字段上。各史书子站共用同一套字段与 ID 规则，新增史书只需追加数据文件，跨史书关联即自动生效。',
+
+    idScheme: {
+      pattern: '<bookCode><classCode><序号>',
+      bookCode: { sj: '史记', hs: '汉书', hhs: '后汉书', sgz: '三国志' },
+      classCode: { p: '人物 Person', e: '事件 Event', b: '战役 Battle', g: '地理 Place', l: '世系 Lineage' },
+      example: 'sjp001 = 史记·人物·001 号；sje001 = 史记·事件·001 号；sjg001 = 史记·地理·001 号',
+      rule: '序号按时代先后与篇序编排，一经分配不再改动；各史书段落独立计数，故 sjp001 与 hsp001 互不相撞。'
+    },
+
+    globalKey: {
+      pattern: '<class>:<slug>',
+      example: 'figure:liubang、event:hongmengyan',
+      rule: '跨史书同一实体共享同一 globalKey（写入 sameAs 字段）。新史书实体若与已有实体同指，直接引用该 globalKey 即可挂接，页面图谱自动合并节点。'
+    },
+
+    fields: {
+      Figure: [
+        { k: 'id', t: 'string', req: true, def: '本体内唯一 ID（sjp###）' },
+        { k: 'name', t: 'string', req: true, def: '通行称谓' },
+        { k: 'style', t: 'string', def: '表字' },
+        { k: 'alias', t: 'string[]', def: '别称、号、谥号' },
+        { k: 'role', t: 'roleCategory', req: true, def: '身份类目，取 roleCategory 词表' },
+        { k: 'era', t: 'string', req: true, def: '时代或所属朝代' },
+        { k: 'birth', t: 'string', def: '生年，不可考填 null' },
+        { k: 'death', t: 'string', def: '卒年' },
+        { k: 'nativePlace', t: 'string', def: '籍贯、封地或国别' },
+        { k: 'title', t: 'string', def: '官职、爵位' },
+        { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键（sameAs 取值）' },
+        { k: 'chapters', t: 'object[]', req: true, def: '见于篇目：[{ id, role }]，role 取 main/support/minor' },
+        { k: 'kin', t: 'object[]', def: '亲缘：[{ target, label }]，label 如 父·兄·妻·子·宗亲' },
+        { k: 'relations', t: 'object[]', def: '非亲缘关系：[{ type, target, label }]，type 取 relationType 词表' },
+        { k: 'events', t: 'string[]', def: '参与事件 ID（sje###）' },
+        { k: 'crossRefs', t: 'object[]', def: '跨史书对应：[{ bookCode, chapters, note }]' },
+        { k: 'note', t: 'string', def: '简注' }
+      ],
+      Event: [
+        { k: 'id', t: 'string', req: true, def: 'sje###' },
+        { k: 'name', t: 'string', req: true, def: '事件名' },
+        { k: 'year', t: 'string', def: '纪年（公元前用负数，约纪年加「约」）' },
+        { k: 'era', t: 'string', req: true, def: '所属时代' },
+        { k: 'kind', t: 'string', req: true, def: '事件类别，取 eventKind 词表' },
+        { k: 'persons', t: 'string[]', def: '涉及人物 ID' },
+        { k: 'places', t: 'string[]', def: '涉及地理 ID' },
+        { k: 'chapters', t: 'string[]', def: '载于篇目 ID' },
+        { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键' },
+        { k: 'crossRefs', t: 'object[]', def: '跨史书对应' },
+        { k: 'note', t: 'string', def: '提要' }
+      ],
+      Battle: [
+        { k: 'id', t: 'string', req: true, def: 'sjb###' },
+        { k: 'name', t: 'string', req: true, def: '战役名' },
+        { k: 'year', t: 'string', def: '纪年' },
+        { k: 'place', t: 'string', def: '战场地理 ID' },
+        { k: 'sides', t: 'object[]', def: '交战方：[{ side, persons }]，如 { side: "秦", persons: ["sjp073"] }' },
+        { k: 'result', t: 'string', def: '结果' },
+        { k: 'chapters', t: 'string[]', def: '载于篇目 ID' },
+        { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键' },
+        { k: 'note', t: 'string', def: '提要' }
+      ],
+      Place: [
+        { k: 'id', t: 'string', req: true, def: 'sjg###' },
+        { k: 'name', t: 'string', req: true, def: '古地名' },
+        { k: 'level', t: 'string', def: '地名层级：都/郡/县/关/山/川/国' },
+        { k: 'modernName', t: 'string', def: '今地名' },
+        { k: 'capitalOf', t: 'string', def: '为都之诸侯国 ID 或朝代' },
+        { k: 'battles', t: 'string[]', def: '于此发生之战役 ID' },
+        { k: 'note', t: 'string', def: '简注' }
+      ],
+      Lineage: [
+        { k: 'id', t: 'string', req: true, def: 'sjl###' },
+        { k: 'name', t: 'string', req: true, def: '世系名（如 周室、姜齐）' },
+        { k: 'ancestor', t: 'string', def: '宗祖人物 ID' },
+        { k: 'members', t: 'string[]', def: '成员人物 ID' },
+        { k: 'polity', t: 'string', def: '对应诸侯方国或朝代' },
+        { k: 'note', t: 'string', def: '简注' }
+      ]
+    }
+  },
 
   /* ============================ 能力问题（示例） ============================ */
   competencyQuestions: [

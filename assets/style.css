@@ -471,3 +471,96 @@ pre {
 .sj-table th, .sj-table td { border: 1px solid #e6d9bc; padding: 8px 12px; vertical-align: top; }
 .sj-table th { background: #f5ead6; color: #3a1c00; text-align: left; }
 .sj-table td { color: #4a3520; line-height: 1.65; }
+
+/* ==================== 《史记》实体索引页补充样式 ==================== */
+.sj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.sj-ef-bar {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  margin: 4px 0 16px;
+}
+.sj-input {
+  padding: 7px 12px; border: 1px solid #c9b896; border-radius: 6px;
+  background: #fffdf5; font-size: 13.5px; color: #3a1c00; min-width: 240px;
+  font-family: inherit;
+}
+.sj-input:focus { outline: none; border-color: #8b4513; box-shadow: 0 0 0 2px rgba(139,69,19,.12); }
+.sj-count { font-size: 12.5px; color: #8b6914; }
+.sj-click { cursor: pointer; }
+.sj-click:hover { border-color: #c9a35a; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.sj-jump { cursor: pointer; }
+@media (max-width: 640px) {
+  .sj-grid { grid-template-columns: 1fr; }
+  .sj-input { min-width: 0; width: 100%; }
+}
+
+/* ==================== 语料 · 多版本对读页样式 ==================== */
+.rd-select {
+  padding: 6px 10px; border: 1px solid #c9b896; border-radius: 6px;
+  background: #fffdf5; color: #3a1c00; font-family: inherit; font-size: 13.5px; max-width: 340px;
+}
+.rd-select:focus { outline: none; border-color: #8b4513; }
+.rd-tool-note { font-size: 12.5px; color: #8b6914; margin-left: auto; }
+.rd-tool-link { font-size: 12.5px; color: #8b0000; text-decoration: underline; }
+
+.rd-toc-group {
+  font-size: 12px; font-weight: bold; color: #3a1c00;
+  border-left: 3px solid #8b4513; padding-left: 6px; margin: 10px 0 4px;
+}
+.rd-toc-group:first-child { margin-top: 0; }
+.reader-toc-item { display: flex; gap: 6px; align-items: baseline; text-decoration: none; }
+.rd-toc-no {
+  flex-shrink: 0; font-size: 11px; color: #8b6914; min-width: 22px; text-align: right;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.reader-toc-item.active .rd-toc-no { color: #f2d7a8; }
+
+.rd-head { border-bottom: 1px solid #e3d6bb; padding-bottom: 10px; margin-bottom: 18px; }
+.rd-head-line { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.rd-title { font-size: 22px; color: #3a1c00; margin: 0; }
+.rd-orig { font-size: 14px; font-weight: normal; color: #8b6914; }
+.rd-head-sub { font-size: 12.5px; color: #8b6914; margin-top: 6px; }
+.rd-loading { padding: 40px; text-align: center; color: #8b6914; font-size: 14px; }
+
+.rd-quote {
+  margin: 0 0 1em; padding: 10px 16px; border-left: 4px solid #c9a35a;
+  background: #faf4e6; color: #4a3316;
+}
+.rd-table-wrap { overflow-x: auto; margin: 0 0 1.2em; }
+.reader-content table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+.reader-content th, .reader-content td {
+  border: 1px solid #d8c9a8; padding: 4px 8px; line-height: 1.6; text-indent: 0;
+  white-space: nowrap; text-align: center; color: #3a1c00;
+}
+.reader-content th { background: #f3e8d2; font-weight: bold; }
+
+.rd-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.rd-pager a { text-decoration: none; }
+
+.sj-mat-card { display: flex; flex-direction: column; }
+.sj-mat-card h3 { font-size: 15px; color: #3a1c00; border: none; padding: 0; margin: 0 0 6px; }
+.sj-mat-sub { font-size: 12px; color: #8b6914; margin-bottom: 6px; }
+.sj-mat-card p { font-size: 13px; line-height: 1.75; }
+.sj-mat-src { font-size: 11.5px; color: #8b6914; margin-top: auto; }
+.mat-status {
+  font-size: 11px; font-weight: normal; padding: 1px 6px; border-radius: 3px;
+  border: 1px solid currentColor; margin-left: 6px; white-space: nowrap;
+}
+.mat-readable { color: #0f6b52; }
+.mat-partial { color: #b45309; }
+.mat-facsimile { color: #1d4ed8; }
+.mat-absent { color: #8b6914; }
+
+@media (max-width: 860px) {
+  .reader-layout { flex-direction: column; }
+  .reader-toc { width: auto; max-height: 240px; }
+  .reader-content { padding: 20px 18px; }
+}
+
+/* 篇目卡片 · 对读入口 */
+.ov-foot { margin-top: 8px; text-align: right; }
+.ov-read { font-size: 12.5px; color: #8b0000; text-decoration: none; border-bottom: 1px dotted #c9a35a; }
+.ov-read:hover { border-bottom-style: solid; }

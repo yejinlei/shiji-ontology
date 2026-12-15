@@ -1,7 +1,9 @@
 /* ============================================================
- * 《史记》深度本体论 · 前端渲染（app.js v0.1）
- * 三页：home（导论·总览）/ chapters（篇目·五体）/ ontology（本体架构）
- * 数据来自 SHIJI_DATA 与 SHIJI_ONTOLOGY 两个全局对象。
+ * 《史记》深度本体论 · 前端渲染（app.js v0.2）
+ * 四页：home（导论·总览）/ chapters（篇目·五体）
+ *       entities（实体·索引：人物·事件·战役·地理·世系·跨史对照）
+ *       ontology（本体架构）
+ * 数据来自 SHIJI_DATA、SHIJI_ONTOLOGY、SHIJI_FIGURES_1/2/3、SHIJI_EVENTS。
  * ============================================================ */
 
 const SHIJI_APP = (function () {
@@ -12,10 +14,38 @@ const SHIJI_APP = (function () {
     benji: '#8b0000', biao: '#8b6914', shu: '#0f6b52',
     shijia: '#1d4ed8', liezhuan: '#7c2d12'
   };
+  const BOOK_LABEL = { sj: '史记', hs: '汉书', hhs: '后汉书', sgz: '三国志' };
+
+  /* ---- 词表标签 ---- */
+  function termLabels(name) {
+    const o = {};
+    try {
+      (SHIJI_ONTOLOGY.vocabularies[name].terms || []).forEach(t => { o[t.id] = t.label; });
+    } catch (e) { /* 词表缺失时退化为 id */ }
+    return o;
+  }
+  const ROLE_LABEL = termLabels('roleCategory');
+  const KIND_LABEL = termLabels('eventKind');
+  const REL_LABEL = termLabels('relationType');
+
+  /* ---- 实体集合（数据文件缺省时退化为空） ---- */
+  const FIG = (typeof SHIJI_FIGURES_1 !== 'undefined' ? SHIJI_FIGURES_1 : [])
+    .concat(typeof SHIJI_FIGURES_2 !== 'undefined' ? SHIJI_FIGURES_2 : [])
+    .concat(typeof SHIJI_FIGURES_3 !== 'undefined' ? SHIJI_FIGURES_3 : []);
+  const EV = (typeof SHIJI_EVENTS !== 'undefined' ? SHIJI_EVENTS
+    : { events: [], battles: [], places: [], lineages: [], crossBookMap: [] });
+
+  const IDX = {
+    fig: new Map(FIG.map(x => [x.id, x])),
+    ev: new Map(EV.events.map(x => [x.id, x])),
+    bt: new Map(EV.battles.map(x => [x.id, x])),
+    pl: new Map(EV.places.map(x => [x.id, x])),
+    ln: new Map(EV.lineages.map(x => [x.id, x])),
+    ch: new Map(SHIJI_DATA.chapters.map(x => [x.id, x]))
+  };
 
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
   function volText(ch) { return '卷' + ch.volume; }
 
   /* ========================= 首页 · 导论 ========================= */
@@ -47,6 +77,7 @@ const SHIJI_APP = (function () {
         <div class="sj-hero-meta">
           <span class="sj-meta-item"><b>4</b> 轴 × <b>7</b> 层正交本体</span>
           <span class="sj-meta-item"><b>${d.stats.totalChapters}</b> 篇 · <b>${d.stats.totalVolumes}</b> 卷</span>
+          <span class="sj-meta-item"><b>${FIG.length}</b> 位人物 · <b>${EV.events.length}</b> 事件</span>
           <span class="sj-meta-item">三家注 · <b>${d.stats.editions}</b> 种版本</span>
           <span class="sj-meta-item">系列：${esc(o.series.title)}</span>
         </div>
@@ -81,6 +112,10 @@ const SHIJI_APP = (function () {
             <h3>篇目 · 五体</h3>
             <p>按本纪 / 表 / 书 / 世家 / 列传分类浏览一百三十篇，含卷次、提要、主要人物。</p>
           </a>
+          <a class="card sj-navcard" href="entities.html">
+            <h3>实体 · 索引</h3>
+            <p>${FIG.length} 位人物、${EV.events.length} 起事件、${EV.battles.length} 场战役，兼及地理、世系与跨史书对照。</p>
+          </a>
           <a class="card sj-navcard" href="ontology.html">
             <h3>本体架构</h3>
             <p>4 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制四轴与七层抽象阶梯。</p>
@@ -101,7 +136,7 @@ const SHIJI_APP = (function () {
       .map(([k, t]) => `<div class="subtab${chapterFilter === k ? ' active' : ''}" data-f="${k}">${t}</div>`).join('');
 
     const cards = list.map(c => `
-      <div class="ov-card">
+      <div class="ov-card ov-chapter" data-ch="${c.id}">
         <div class="ov-head">
           <span class="ov-no">${volText(c)}</span>
           <span class="ov-kind" style="color:${BODY_COLOR[c.body]};border-color:${BODY_COLOR[c.body]}">${BODY_LABEL[c.body]}</span>
@@ -111,12 +146,13 @@ const SHIJI_APP = (function () {
         <div class="ov-brief">${esc(c.brief)}</div>
         ${c.figures && c.figures.length ? '<div class="ov-chips"><span class="ov-capt">主要人物</span>' +
           c.figures.map(f => '<span class="ov-chip">' + esc(f) + '</span>').join('') + '</div>' : ''}
+        <div class="ov-foot"><a class="ov-read" href="corpus.html#ed=baiwen&c=${c.id}&s=t">对读正文 →</a></div>
       </div>`).join('');
 
     el('main-content').innerHTML = `
       <section class="sj-block">
         <h2 class="ink-title">篇目 · 五体</h2>
-        <p class="sj-note">共 ${d.stats.totalChapters} 篇 · 当前显示 <b>${list.length}</b> 篇</p>
+        <p class="sj-note">共 ${d.stats.totalChapters} 篇 · 当前显示 <b>${list.length}</b> 篇 · <a href="corpus.html" style="color:#8b0000;text-decoration:underline">前往语料库逐篇对读全文 →</a></p>
         <div class="subtabs" id="sj-tabs">${tabs}</div>
         <div class="ov-list">${cards}</div>
       </section>`;
@@ -127,6 +163,241 @@ const SHIJI_APP = (function () {
       chapterFilter = t.dataset.f;
       renderChapters();
     });
+  }
+
+  /* ========================= 实体 · 索引 ========================= */
+  const ENT_TABS = [
+    ['figure', '人物'], ['event', '事件'], ['battle', '战役'],
+    ['place', '地理'], ['lineage', '世系'], ['crossbook', '跨史对照']
+  ];
+  let entTab = 'figure';
+  let figQuery = '';
+  let entBound = false;
+
+  function roleTag(role) {
+    const label = ROLE_LABEL[role] || role || '其他';
+    return `<span class="ec-kind ec-kind-person">${esc(label)}</span>`;
+  }
+
+  function figureCard(f) {
+    return `<div class="ov-card sj-click" data-fig="${f.id}">
+      <div class="ov-head">
+        <span class="ov-no">${f.id}</span>
+        ${roleTag(f.role)}
+        <span class="ov-title">${esc(f.name)}</span>
+        <span class="sj-scope">${esc(f.era || '')}</span>
+      </div>
+      <div class="ov-brief">${esc([f.title, f.style ? '字' + f.style : '', (f.birth || '?') + '—' + (f.death || '?'), f.nativePlace].filter(Boolean).join(' · '))}</div>
+      <div class="ov-chips"><span class="ov-capt">出处</span>${(f.chapters || []).map(c => `<span class="ov-chip">${esc(chapterTitle(c.id))}</span>`).join('')}</div>
+    </div>`;
+  }
+
+  function chapterTitle(id) {
+    const c = IDX.ch.get(id);
+    return c ? c.title : id;
+  }
+
+  function eventCard(e) {
+    const ps = (e.persons || []).map(p => IDX.fig.get(p) ? IDX.fig.get(p).name : p);
+    return `<div class="ov-card sj-click" data-ev="${e.id}">
+      <div class="ov-head">
+        <span class="ov-no">${esc(e.year)}</span>
+        <span class="ec-kind ec-kind-event">${esc(KIND_LABEL[e.kind] || e.kind)}</span>
+        <span class="ov-title">${esc(e.name)}</span>
+        <span class="sj-scope">${esc(e.era || '')}</span>
+      </div>
+      <div class="ov-brief">${esc(e.note || '')}</div>
+      <div class="ov-chips"><span class="ov-capt">人物</span>${ps.slice(0, 6).map(n => `<span class="ov-chip">${esc(n)}</span>`).join('')}${ps.length > 6 ? `<span class="ov-capt">等 ${ps.length} 人</span>` : ''}</div>
+    </div>`;
+  }
+
+  function battleCard(b) {
+    const place = IDX.pl.get(b.place);
+    const sideText = (b.sides || []).map(s => esc(s.side) + '（' + (s.persons || []).map(p => IDX.fig.get(p) ? IDX.fig.get(p).name : p).join('、') + '）').join(' 对 ');
+    return `<div class="ov-card">
+      <div class="ov-head">
+        <span class="ov-no">${esc(b.year)}</span>
+        <span class="ec-kind ec-kind-event">战役</span>
+        <span class="ov-title">${esc(b.name)}</span>
+        <span class="sj-scope">${esc(place ? place.name : '')}</span>
+      </div>
+      <div class="ov-brief">${sideText}</div>
+      <div class="ov-brief">结果：${esc(b.result)}。${esc(b.note || '')}</div>
+      <div class="ov-chips"><span class="ov-capt">出处</span>${(b.chapters || []).map(c => `<span class="ov-chip">${esc(chapterTitle(c))}</span>`).join('')}</div>
+    </div>`;
+  }
+
+  function placeCard(g) {
+    return `<div class="ov-card">
+      <div class="ov-head">
+        <span class="ov-no">${g.id}</span>
+        <span class="ec-kind ec-kind-place">${esc(g.level || '地')}</span>
+        <span class="ov-title">${esc(g.name)}</span>
+        ${g.capitalOf ? `<span class="sj-scope">${esc(g.capitalOf)} 都</span>` : ''}
+      </div>
+      <div class="ov-brief">今地：${esc(g.modernName || '待考')}。${esc(g.note || '')}</div>
+    </div>`;
+  }
+
+  function lineageCard(l) {
+    const anc = IDX.fig.get(l.ancestor);
+    return `<div class="ov-card">
+      <div class="ov-head">
+        <span class="ov-no">${l.id}</span>
+        <span class="ec-kind ec-kind-person">${esc(l.polity || '世系')}</span>
+        <span class="ov-title">${esc(l.name)}</span>
+        <span class="sj-scope">始祖 ${esc(anc ? anc.name : l.ancestor)}</span>
+      </div>
+      <div class="ov-brief">${esc(l.note || '')}</div>
+      <div class="ov-chips"><span class="ov-capt">成员 ${(l.members || []).length} 人</span>${(l.members || []).map(m => { const x = IDX.fig.get(m); return `<span class="ov-chip sj-click" data-fig="${m}">${esc(x ? x.name : m)}</span>`; }).join('')}</div>
+    </div>`;
+  }
+
+  function renderEntities() {
+    const tabs = ENT_TABS.map(([k, t]) => {
+      const n = k === 'figure' ? FIG.length : k === 'event' ? EV.events.length : k === 'battle' ? EV.battles.length : k === 'place' ? EV.places.length : k === 'lineage' ? EV.lineages.length : EV.crossBookMap.length;
+      return `<div class="subtab${entTab === k ? ' active' : ''}" data-t="${k}">${t} ${n}</div>`;
+    }).join('');
+
+    let body = '';
+    let bar = '';
+
+    if (entTab === 'figure') {
+      const q = figQuery.trim();
+      const list = FIG.filter(f => !q || f.name.indexOf(q) >= 0 || (f.alias || []).some(a => a.indexOf(q) >= 0) || (f.style || '').indexOf(q) >= 0);
+      bar = `<div class="sj-ef-bar">
+        <input class="sj-input" id="sj-fig-search" placeholder="搜人物名 / 字 / 别名，如：项羽、孔丘" value="${esc(q)}">
+        <span class="sj-count">共 ${list.length} / ${FIG.length} 位</span>
+      </div>`;
+      body = `<div class="sj-grid">${list.map(figureCard).join('')}</div>`;
+    } else if (entTab === 'event') {
+      bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.events.length} 起 · 依纪年先后排列</span></div>`;
+      body = `<div class="sj-grid">${EV.events.map(eventCard).join('')}</div>`;
+    } else if (entTab === 'battle') {
+      bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.battles.length} 场</span></div>`;
+      body = `<div class="sj-grid">${EV.battles.map(battleCard).join('')}</div>`;
+    } else if (entTab === 'place') {
+      bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.places.length} 处</span></div>`;
+      body = `<div class="sj-grid">${EV.places.map(placeCard).join('')}</div>`;
+    } else if (entTab === 'lineage') {
+      bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.lineages.length} 系</span></div>`;
+      body = `<div class="sj-grid">${EV.lineages.map(lineageCard).join('')}</div>`;
+    } else {
+      const rows = EV.crossBookMap.map(m => `
+        <tr>
+          <td><b>${esc(m.sjTitle)}</b><br><span class="sj-dim">${esc(m.sjChapter)}</span></td>
+          <td>${(m.counterparts || []).map(c => `<span class="sj-chip">${esc(BOOK_LABEL[c.bookCode] || c.bookCode)}·${esc(c.title)}</span>`).join('') || '<span class="sj-dim">他书无对应篇目</span>'}</td>
+          <td>${esc(m.note || '')}</td>
+        </tr>`).join('');
+      bar = `<div class="sj-ef-bar"><span class="sj-count">以《史记》篇目为纲，列出其在《汉书》等书中的对应篇目</span></div>`;
+      body = `<table class="sj-table"><thead><tr><th>《史记》篇目</th><th>他书对应</th><th>说明</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    el('main-content').innerHTML = `
+      <section class="sj-block">
+        <h2 class="ink-title">实体 · 索引</h2>
+        <p class="sj-note">以 ${FIG.length} 位人物、${EV.events.length} 起事件、${EV.battles.length} 场战役、${EV.places.length} 处地理、${EV.lineages.length} 条世系为实例，逐一挂接篇目。</p>
+        <div class="subtabs" id="sj-ent-tabs">${tabs}</div>
+        ${bar}
+        ${body}
+      </section>`;
+
+    el('sj-ent-tabs').addEventListener('click', function (e) {
+      const t = e.target.closest('.subtab');
+      if (!t) return;
+      entTab = t.dataset.t;
+      renderEntities();
+    });
+
+    const search = el('sj-fig-search');
+    if (search) search.addEventListener('input', function (e) { figQuery = e.target.value; renderEntities(); });
+
+    if (!entBound) {
+      entBound = true;
+      el('main-content').addEventListener('click', function (e) {
+        const figEl = e.target.closest('[data-fig]');
+        if (figEl) { openFigureCard(figEl.dataset.fig); return; }
+        const evEl = e.target.closest('[data-ev]');
+        if (evEl) { openEventCard(evEl.dataset.ev); return; }
+      });
+    }
+  }
+
+  /* ========================= 人物档案卡 ========================= */
+  function overlay(inner) {
+    if (!document.body) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'pc-overlay';
+    wrap.innerHTML = inner;
+    wrap.addEventListener('click', function (e) {
+      const jump = e.target.closest('.sj-jump');
+      if (jump) {
+        const fig = jump.dataset.fig, ev = jump.dataset.ev;
+        wrap.remove();
+        if (fig) openFigureCard(fig);
+        else if (ev) openEventCard(ev);
+        return;
+      }
+      if (e.target === wrap || e.target.closest('.pc-close')) wrap.remove();
+    });
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+
+  function openFigureCard(id) {
+    const f = IDX.fig.get(id);
+    if (!f) return;
+    const kinHtml = (f.kin || []).map(k => `<span class="pc-rel-item sj-jump" data-fig="${k.target}">${esc(IDX.fig.get(k.target) ? IDX.fig.get(k.target).name : k.target)}<b> · ${esc(k.label || '')}</b></span>`).join('') || '<span class="sj-dim">无</span>';
+    const relHtml = (f.relations || []).map(r => `<span class="pc-rel-item sj-jump" data-fig="${r.target}">${esc(REL_LABEL[r.type] || r.type)} · ${esc(IDX.fig.get(r.target) ? IDX.fig.get(r.target).name : r.target)}<b> ${esc(r.label || '')}</b></span>`).join('') || '<span class="sj-dim">无</span>';
+    const evHtml = (f.events || []).map(e => { const x = IDX.ev.get(e); return x ? `<span class="pc-rel-item sj-jump" data-ev="${e}">${esc(x.year)} · ${esc(x.name)}</span>` : ''; }).join('') || '<span class="sj-dim">无</span>';
+    const chHtml = (f.chapters || []).map(c => `<span class="pc-rel-item">${esc(chapterTitle(c.id))}<b> · ${c.role === 'main' ? '本传' : c.role === 'support' ? '参见' : '旁及'}</b></span>`).join('') || '<span class="sj-dim">无</span>';
+    const cbHtml = (f.crossRefs || []).map(c => `<span class="pc-rel-item">${esc(BOOK_LABEL[c.bookCode] || c.bookCode)}：${(c.chapters || []).map(esc).join('、')}${c.note ? '（' + esc(c.note) + '）' : ''}</span>`).join('') || '<span class="sj-dim">无</span>';
+
+    overlay(`
+      <div class="pc-card">
+        <div class="pc-head" style="background:#8b0000">
+          <div class="pc-title">${esc(f.name)}${f.style ? `<span class="pc-style">字 ${esc(f.style)}</span>` : ''}</div>
+          <div class="pc-sub">${esc(f.id)} · ${esc(ROLE_LABEL[f.role] || f.role || '')}${f.title ? ' · ' + esc(f.title) : ''}</div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-sec"><span class="pc-k">时代</span><span class="pc-v">${esc(f.era || '—')}</span></div>
+          <div class="pc-sec"><span class="pc-k">生卒</span><span class="pc-v">${esc((f.birth || '?') + ' — ' + (f.death || '?'))}</span></div>
+          <div class="pc-sec"><span class="pc-k">籍贯</span><span class="pc-v">${esc(f.nativePlace || '—')}</span></div>
+          <div class="pc-sec"><span class="pc-k">别称</span><span class="pc-v">${esc((f.alias || []).join('、') || '—')}</span></div>
+          <div class="pc-sec"><span class="pc-k">篇目</span><span class="pc-v pc-rel">${chHtml}</span></div>
+          <div class="pc-sec"><span class="pc-k">亲属</span><span class="pc-v pc-rel">${kinHtml}</span></div>
+          <div class="pc-sec"><span class="pc-k">关系</span><span class="pc-v pc-rel">${relHtml}</span></div>
+          <div class="pc-sec"><span class="pc-k">事件</span><span class="pc-v pc-rel">${evHtml}</span></div>
+          <div class="pc-sec"><span class="pc-k">跨史</span><span class="pc-v pc-rel">${cbHtml}</span></div>
+        </div>
+        <div class="pc-foot"><button class="pc-close">关闭</button></div>
+      </div>`);
+  }
+
+  function openEventCard(id) {
+    const e = IDX.ev.get(id);
+    if (!e) return;
+    const ps = (e.persons || []).map(p => IDX.fig.get(p) ? `<span class="pc-rel-item sj-jump" data-fig="${p}">${esc(IDX.fig.get(p).name)}</span>` : '').join('') || '<span class="sj-dim">无</span>';
+    const gs = (e.places || []).map(g => IDX.pl.get(g) ? `<span class="pc-rel-item">${esc(IDX.pl.get(g).name)}</span>` : '').join('') || '<span class="sj-dim">无</span>';
+    const chs = (e.chapters || []).map(c => `<span class="pc-rel-item">${esc(chapterTitle(c))}</span>`).join('') || '<span class="sj-dim">无</span>';
+    const bt = EV.battles.filter(b => b.event === id).map(b => `<span class="pc-rel-item">${esc(b.year)} · ${esc(b.name)} — ${esc(b.result)}</span>`).join('');
+
+    overlay(`
+      <div class="pc-card">
+        <div class="pc-head" style="background:#b45309">
+          <div class="pc-title">${esc(e.name)}</div>
+          <div class="pc-sub">${esc(e.id)} · ${esc(e.year)} · ${esc(KIND_LABEL[e.kind] || e.kind)}</div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-sec"><span class="pc-k">时代</span><span class="pc-v">${esc(e.era || '—')}</span></div>
+          <div class="pc-sec"><span class="pc-k">释义</span><span class="pc-v">${esc(e.note || '—')}</span></div>
+          <div class="pc-sec"><span class="pc-k">涉及人物</span><span class="pc-v pc-rel">${ps}</span></div>
+          <div class="pc-sec"><span class="pc-k">地点</span><span class="pc-v pc-rel">${gs}</span></div>
+          ${bt ? `<div class="pc-sec"><span class="pc-k">关联战役</span><span class="pc-v pc-rel">${bt}</span></div>` : ''}
+          <div class="pc-sec"><span class="pc-k">出处</span><span class="pc-v pc-rel">${chs}</span></div>
+        </div>
+        <div class="pc-foot"><button class="pc-close">关闭</button></div>
+      </div>`);
   }
 
   /* ========================= 本体架构 ========================= */
@@ -165,6 +436,10 @@ const SHIJI_APP = (function () {
     const cqRows = o.competencyQuestions.map(q => `
       <tr><td class="sj-layer-id">${q.id}</td><td>${esc(q.q)}</td><td><span class="sj-dim">${esc(q.by)}</span></td></tr>`).join('');
 
+    const specRows = (o.instanceSpec && o.instanceSpec.fields)
+      ? Object.keys(o.instanceSpec.fields).map(k => `<tr><td><b>${esc(k)}</b></td><td>${esc(o.instanceSpec.fields[k])}</td></tr>`).join('')
+      : '';
+
     el('main-content').innerHTML = `
       <section class="sj-block">
         <h2 class="ink-title">本体架构 · ${esc(o.meta.architecture)}</h2>
@@ -190,6 +465,11 @@ const SHIJI_APP = (function () {
         <tbody>${propRows}</tbody></table>
       </section>
 
+      ${specRows ? `<section class="sj-block">
+        <h2 class="ink-title">实例字段规范（Instance Spec）</h2>
+        <table class="sj-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>${specRows}</tbody></table>
+      </section>` : ''}
+
       <section class="sj-block">
         <h2 class="ink-title">能力问题（Competency Questions）</h2>
         <table class="sj-table"><thead><tr><th>编号</th><th>问题</th><th>回答路径</th></tr></thead>
@@ -197,12 +477,204 @@ const SHIJI_APP = (function () {
       </section>`;
   }
 
+  /* ========================= 语料 · 多版本对读 ========================= */
+  const CORPUS = (typeof SHIJI_CORPUS !== 'undefined') ? SHIJI_CORPUS : { texts: [], materials: [], statusVocab: [] };
+  const CORPUS_CACHE = {};                 // editionId -> { sj001: {title, blocks} }
+  const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', loading: false };
+  let rdBound = false;
+
+  const STATUS_LABEL = {};
+  (CORPUS.statusVocab || []).forEach(s => { STATUS_LABEL[s.id] = s.label; });
+
+  function openccConv(s) {
+    if (rdState.script !== 'cn') return s;
+    try {
+      if (typeof OpenCC === 'undefined') return s;
+      if (!openccConv._f) openccConv._f = OpenCC.Converter({ from: 'tw', to: 'cn' });
+      return openccConv._f(s);
+    } catch (e) { return s; }
+  }
+
+  function parseCorpusText(txt) {
+    const map = {};
+    let cur = null;
+    txt.split('\n').forEach(function (ln) {
+      const s = ln.replace(/\s+$/, '');
+      if (!s || s.indexOf('@@META@') === 0) return;
+      const m = s.match(/^@@CH@(sj\d{3})@(.*)$/);
+      if (m) { cur = map[m[1]] = { id: m[1], title: m[2], blocks: [] }; return; }
+      if (!cur) return;
+      if (s.indexOf('@@Q@@') === 0) cur.blocks.push({ t: 'q', v: s.slice(5) });
+      else if (s.indexOf('@@TB@@') === 0) cur.blocks.push({ t: 't', v: s.slice(6) });
+      else cur.blocks.push({ t: 'p', v: s });
+    });
+    return map;
+  }
+
+  function loadCorpusUnits(edId) {
+    if (CORPUS_CACHE[edId]) return Promise.resolve(CORPUS_CACHE[edId]);
+    const ed = (CORPUS.texts || []).find(t => t.id === edId);
+    if (!ed) return Promise.reject(new Error('未知版本 ' + edId));
+    return fetch(ed.file).then(function (res) {
+      if (!res.ok) throw new Error(ed.file + ' 载入失败（HTTP ' + res.status + '）');
+      return res.text();
+    }).then(function (txt) {
+      CORPUS_CACHE[edId] = parseCorpusText(txt);
+      return CORPUS_CACHE[edId];
+    });
+  }
+
+  function parseRdHash() {
+    const h = (location.hash || '').replace(/^#/, '');
+    h.split('&').forEach(function (kv) {
+      const i = kv.indexOf('='); if (i < 0) return;
+      const k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
+      if (k === 'ed' && CORPUS.texts.some(t => t.id === v)) rdState.edition = v;
+      else if (k === 'c' && /^sj\d{3}$/.test(v)) rdState.chapter = v;
+      else if (k === 's' && (v === 't' || v === 'cn')) rdState.script = v;
+    });
+  }
+  function rdHash() { return '#ed=' + encodeURIComponent(rdState.edition) + '&c=' + rdState.chapter + '&s=' + rdState.script; }
+
+  function corpusEdition() { return (CORPUS.texts || []).find(t => t.id === rdState.edition) || CORPUS.texts[0]; }
+  function corpusChapterNo() { return parseInt(rdState.chapter.slice(3), 10); }
+
+  function renderReaderToc() {
+    let html = '';
+    BODY_ORDER.forEach(function (b) {
+      const items = SHIJI_DATA.chapters.filter(c => c.body === b);
+      if (!items.length) return;
+      html += '<div class="rd-toc-group" style="border-left-color:' + BODY_COLOR[b] + '">' + BODY_LABEL[b] + '</div>';
+      html += items.map(function (c) {
+        const no = c.volume;
+        return '<a class="reader-toc-item' + (c.id === rdState.chapter ? ' active' : '') + '" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + c.id) + '" data-c="' + c.id + '"><span class="rd-toc-no">' + no + '</span>' + esc(c.title) + '</a>';
+      }).join('');
+    });
+    return html;
+  }
+
+  function blockHTML(b) {
+    const v = openccConv(b.v);
+    if (b.t === 'q') return '<blockquote class="rd-quote">' + esc(v) + '</blockquote>';
+    if (b.t === 't') return '<div class="rd-table-wrap">' + v + '</div>';
+    return '<p>' + esc(v) + '</p>';
+  }
+
+  function renderReaderBody() {
+    const host = el('rd-body');
+    if (!host) return;
+    const ed = corpusEdition();
+    const no = corpusChapterNo();
+    const meta = IDX.ch.get(rdState.chapter) || { title: rdState.chapter, body: 'benji' };
+    host.innerHTML = '<div class="rd-loading">正在载入《' + esc(ed.abbr || ed.title) + '》正文…</div>';
+    rdState.loading = true;
+    loadCorpusUnits(ed.id).then(function (map) {
+      rdState.loading = false;
+      const c = map[rdState.chapter];
+      if (!c) {
+        host.innerHTML = '<div class="empty-state"><p>该篇在本版本文本中暂缺。</p></div>';
+        return;
+      }
+      const chars = c.blocks.reduce((a, x) => a + (x.t === 't' ? 0 : x.v.length), 0);
+      const prev = no > 1 ? 'sj' + String(no - 1).padStart(3, '0') : null;
+      const next = no < 130 ? 'sj' + String(no + 1).padStart(3, '0') : null;
+      host.innerHTML =
+        '<div class="rd-head">' +
+          '<div class="rd-head-line"><span class="ov-kind" style="color:' + BODY_COLOR[meta.body] + ';border-color:' + BODY_COLOR[meta.body] + '">' + (BODY_LABEL[meta.body] || '') + '</span>' +
+          '<h3 class="rd-title">' + esc(meta.title) + ' <span class="rd-orig">' + esc(c.title) + '</span></h3></div>' +
+          '<div class="rd-head-sub">卷 ' + no + ' / 130 · ' + esc(ed.abbr || ed.title) + ' · 约 ' + chars + ' 字 · ' + (rdState.script === 'cn' ? '简体（繁转简）' : '繁体原文') + '</div>' +
+        '</div>' +
+        '<article class="reader-content ancient-text">' + c.blocks.map(blockHTML).join('') + '</article>' +
+        '<nav class="rd-pager">' +
+          (prev ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + prev) + '">← 卷 ' + (no - 1) + ' ' + esc((IDX.ch.get(prev) || {}).title || '') + '</a>' : '<span></span>') +
+          (next ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + next) + '">卷 ' + (no + 1) + ' ' + esc((IDX.ch.get(next) || {}).title || '') + ' →</a>' : '<span></span>') +
+        '</nav>';
+      const toc = el('rd-toc');
+      if (toc) {
+        const act = toc.querySelector('.reader-toc-item.active');
+        if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest' });
+      }
+      if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function (err) {
+      rdState.loading = false;
+      host.innerHTML = '<div class="empty-state"><h3>正文未能载入</h3><p>' + esc(String(err.message || err)) +
+        '</p><p class="text-sm">本页正文以独立文件保存（corpus/texts/），请通过 http(s) 访问本页；直接以本地文件方式打开时浏览器会拦截读取。</p></div>';
+    });
+  }
+
+  function materialCard(m) {
+    const cls = 'mat-status mat-' + (m.status || 'absent');
+    return '<div class="card sj-mat-card">' +
+      '<h3>' + esc(m.title) + ' <span class="' + cls + '">' + esc(STATUS_LABEL[m.status] || m.status) + '</span></h3>' +
+      '<p class="sj-mat-sub">' + esc([m.author, m.form, m.extent, m.size].filter(Boolean).join(' · ')) + '</p>' +
+      '<p>' + esc(m.note || '') + '</p>' +
+      '<p class="sj-mat-src">底本/来源：' + esc(m.edition || '—') + (m.source ? '（' + esc(m.source) + '）' : '') + '</p>' +
+      '</div>';
+  }
+
+  function renderCorpus() {
+    parseRdHash();
+    const ed = corpusEdition();
+    const edOpts = CORPUS.texts.map(t =>
+      '<option value="' + esc(t.id) + '"' + (t.id === ed.id ? ' selected' : '') + '>' + esc(t.title) + '（' + esc(t.kind) + '）</option>').join('');
+    const matCards = CORPUS.materials.map(materialCard).join('');
+    const versionRows = SHIJI_DATA.editions.map(e =>
+      '<tr><td><b>' + esc(e.name) + '</b></td><td>' + esc(e.role || '') + '</td><td>' + esc(e.dynasty || e.publisher || '') + (e.year ? ' ' + e.year : '') + '</td><td>' + esc(e.note || '') + '</td></tr>').join('');
+
+    el('main-content').innerHTML = `
+      <section class="sj-block">
+        <h2 class="ink-title">语料 · 多版本对读</h2>
+        <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种录入本，按篇对读；下方并列影印与考订资料。底本仍以中华书局点校本修订本（2014）为准，入库诸本用于通读与校勘参照。</p>
+        <div class="reader-toolbar" id="rd-toolbar">
+          <label class="font-bold">版本：</label>
+          <select id="rd-edition" class="rd-select">${edOpts}</select>
+          <span class="font-bold" style="margin-left:8px">语体：</span>
+          <button class="btn btn-sm${rdState.script === 't' ? ' active' : ''}" data-script="t">繁体</button>
+          <button class="btn btn-sm${rdState.script === 'cn' ? ' active' : ''}" data-script="cn">简体</button>
+          <span class="rd-tool-note" id="rd-note">共 ${ed.units} 篇 · 约 ${(ed.chars / 10000).toFixed(1)} 万字</span>
+          <a class="rd-tool-link" href="chapters.html">篇目·五体 →</a>
+        </div>
+        <div class="reader-layout">
+          <aside class="reader-toc" id="rd-toc">${renderReaderToc()}</aside>
+          <div class="reader-body"><div id="rd-body"><div class="rd-loading">正在准备…</div></div></div>
+        </div>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">影印与考订资料</h2>
+        <p class="sj-note">与正文相关的影印本、注疏与考订著作。除标注「全文入库」者外，均为影印件或未获全文，仅列目与来源。</p>
+        <div class="card-grid">${matCards}</div>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">版本总表（校勘依据）</h2>
+        <table class="sj-table"><thead><tr><th>版本</th><th>性质</th><th>时代/刊者</th><th>说明</th></tr></thead><tbody>${versionRows}</tbody></table>
+      </section>`;
+
+    el('rd-edition').addEventListener('change', function (e) {
+      rdState.edition = e.target.value;
+      location.hash = rdHash();
+      renderCorpus();
+    });
+    el('rd-toolbar').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-script]');
+      if (btn) { rdState.script = btn.dataset.script; location.hash = rdHash(); renderCorpus(); }
+    });
+    if (!rdBound) {
+      rdBound = true;
+      window.addEventListener('hashchange', function () { if (el('rd-body')) { parseRdHash(); renderCorpus(); } });
+    }
+    renderReaderBody();
+  }
+
   /* ========================= 入口 ========================= */
   function appInit(page) {
     if (page === 'home') renderHome();
     else if (page === 'chapters') renderChapters();
+    else if (page === 'entities') renderEntities();
     else if (page === 'ontology') renderOntology();
+    else if (page === 'corpus') renderCorpus();
   }
 
-  return { appInit };
+  return { appInit, openFigureCard, openEventCard, stats: { figures: FIG.length, events: EV.events.length, battles: EV.battles.length, places: EV.places.length, lineages: EV.lineages.length } };
 })();
