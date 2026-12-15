@@ -604,10 +604,17 @@ const SHIJI_APP = (function () {
 
   function materialCard(m) {
     const cls = 'mat-status mat-' + (m.status || 'absent');
+    const files = m.files || [];
+    const fileHtml = files.length
+      ? '<details class="sj-mat-files"><summary>影印件 ' + files.length + ' 件 · 在线查阅</summary>' +
+        files.map(f => '<a class="sj-mat-file" href="' + encodeURI(f.path) + '" target="_blank" rel="noopener">' + esc(f.label) + '</a>').join('') +
+        '</details>'
+      : '';
     return '<div class="card sj-mat-card">' +
       '<h3>' + esc(m.title) + ' <span class="' + cls + '">' + esc(STATUS_LABEL[m.status] || m.status) + '</span></h3>' +
       '<p class="sj-mat-sub">' + esc([m.author, m.form, m.extent, m.size].filter(Boolean).join(' · ')) + '</p>' +
       '<p>' + esc(m.note || '') + '</p>' +
+      fileHtml +
       '<p class="sj-mat-src">底本/来源：' + esc(m.edition || '—') + (m.source ? '（' + esc(m.source) + '）' : '') + '</p>' +
       '</div>';
   }
@@ -642,7 +649,7 @@ const SHIJI_APP = (function () {
 
       <section class="sj-block">
         <h2 class="ink-title">影印与考订资料</h2>
-        <p class="sj-note">与正文相关的影印本、注疏与考订著作。除标注「全文入库」者外，均为影印件或未获全文，仅列目与来源。</p>
+        <p class="sj-note">与正文相关的影印本、注疏与考订著作，影印件已随站入库，可就地在线查阅与下载；未获全文者仅列目。底本仍以中华书局点校本修订本（2014）为准。</p>
         <div class="card-grid">${matCards}</div>
       </section>
 
