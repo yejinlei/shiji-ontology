@@ -480,7 +480,7 @@ const SHIJI_APP = (function () {
   /* ========================= 语料 · 多版本对读 ========================= */
   const CORPUS = (typeof SHIJI_CORPUS !== 'undefined') ? SHIJI_CORPUS : { texts: [], materials: [], statusVocab: [] };
   const CORPUS_CACHE = {};                 // editionId -> { sj001: {title, blocks} }
-  const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', parallel: false, loading: false };
+  const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', parallel: false, loading: false, notes: { jj: true, sy: true, zy: true } };
   let rdBound = false;
 
   const STATUS_LABEL = {};
@@ -495,13 +495,35 @@ const SHIJI_APP = (function () {
     } catch (e) { return s; }
   }
 
+  /* 三家注：注文标记与分家 */
+  const NOTE_HOUSES = [
+    { k: 'jj', re: /集解/, label: '集解', cls: 'rd-n-jj' },
+    { k: 'sy', re: /索隱|索隐/, label: '索隐', cls: 'rd-n-sy' },
+    { k: 'zy', re: /正義|正义/, label: '正义', cls: 'rd-n-zy' }
+  ];
+  /* 附录·序例（戏剧本所附七篇） */
+  const SJZ_UNITS = [
+    ['sjz01', '史記集解序'], ['sjz02', '補史記序'], ['sjz03', '史記索隱序'],
+    ['sjz04', '史記索隱後序'], ['sjz05', '史記正義序'], ['sjz06', '史記正義論例謚法解'],
+    ['sjz07', '補史記・三皇本紀']
+  ];
+  // 规范化文本中的 SJZ_UNITS 印章
+  const HOUSE_RE = /〔([^〕]{1,16})〕/g;
+  function houseOf(label) {
+    for (let i = 0; i < NOTE_HOUSES.length; i++) {
+      if (NOTE_HOUSES[i].re.test(label)) return NOTE_HOUSES[i];
+    }
+    return null;
+  }
+  function isAnnotated(ed) { return ed && (ed.id === 'sanjiazhu' || ed.id === 'sanjiazhu_cn'); }
+
   function parseCorpusText(txt) {
     const map = {};
     let cur = null;
     txt.split('\n').forEach(function (ln) {
       const s = ln.replace(/\s+$/, '');
       if (!s || s.indexOf('@@META@') === 0) return;
-      const m = s.match(/^@@CH@(sj\d{3})@(.*)$/);
+      const m = s.match(/^@@CH@(sj(?:z\d{2}|\d{3}))@(.*)$/);
       if (m) { cur = map[m[1]] = { id: m[1], title: m[2], blocks: [] }; return; }
       if (!cur) return;
       if (s.indexOf('@@Q@@') === 0) cur.blocks.push({ t: 'q', v: s.slice(5) });
@@ -530,15 +552,35 @@ const SHIJI_APP = (function () {
       const i = kv.indexOf('='); if (i < 0) return;
       const k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
       if (k === 'ed' && CORPUS.texts.some(t => t.id === v)) rdState.edition = v;
-      else if (k === 'c' && /^sj\d{3}$/.test(v)) rdState.chapter = v;
+      else if (k === 'c' && /^sj(?:z\d{2}|\d{3})$/.test(v)) rdState.chapter = v;
       else if (k === 's' && (v === 't' || v === 'cn')) rdState.script = v;
+      else if (k === 'n') { rdState.notes = { jj: v.indexOf('jj') >= 0, sy: v.indexOf('sy') >= 0, zy: v.indexOf('zy') >= 0 }; }
       else if (k === 'p') rdState.parallel = (v === '1');
     });
   }
-  function rdHash() { return '#ed=' + encodeURIComponent(rdState.edition) + '&c=' + rdState.chapter + '&s=' + rdState.script + '&p=' + (rdState.parallel ? '1' : '0'); }
+  function rdHash() {
+    let h = '#ed=' + encodeURIComponent(rdState.edition) + '&c=' + rdState.chapter + '&s=' + rdState.script + '&p=' + (rdState.parallel ? '1' : '0');
+    if (isAnnotated(corpusEdition())) {
+      const n = ['jj', 'sy', 'zy'].filter(k => rdState.notes[k]).join('');
+      h += '&n=' + (n || '0');
+    }
+    return h;
+  }
 
   function corpusEdition() { return (CORPUS.texts || []).find(t => t.id === rdState.edition) || CORPUS.texts[0]; }
-  function corpusChapterNo() { return parseInt(rdState.chapter.slice(3), 10); }
+  function corpusChapterNo() {
+    const m = /^sj(\d{3})$/.exec(rdState.chapter);
+    return m ? parseInt(m[1], 10) : null;
+  }
+  function sjzIndex(id) { return SJZ_UNITS.findIndex(u => u[0] === id); }
+  function chapterMeta(id) {
+    if (/^sjz/.test(id)) {
+      const i = sjzIndex(id);
+      return { title: i >= 0 ? SJZ_UNITS[i][1] : id, body: 'appendix', no: null };
+    }
+    const c = IDX.ch.get(id);
+    return c ? { title: c.title, body: c.body, no: c.volume } : { title: id, body: 'benji', no: null };
+  }
 
   function renderReaderToc() {
     let html = '';
@@ -548,18 +590,61 @@ const SHIJI_APP = (function () {
       html += '<div class="rd-toc-group" style="border-left-color:' + BODY_COLOR[b] + '">' + BODY_LABEL[b] + '</div>';
       html += items.map(function (c) {
         const no = c.volume;
-        return '<a class="reader-toc-item' + (c.id === rdState.chapter ? ' active' : '') + '" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + c.id) + '" data-c="' + c.id + '"><span class="rd-toc-no">' + no + '</span>' + esc(c.title) + '</a>';
+        return '<a class="reader-toc-item' + (c.id === rdState.chapter ? ' active' : '') + '" href="' + rdHash().replace(/c=sj(z\d{2}|\d{3})/, 'c=' + c.id) + '" data-c="' + c.id + '"><span class="rd-toc-no">' + no + '</span>' + esc(c.title) + '</a>';
       }).join('');
     });
+    const ed = corpusEdition();
+    if (ed && ed.units > 130 && isAnnotated(ed)) {
+      html += '<div class="rd-toc-group" style="border-left-color:#8a6d3b">附录·序例</div>';
+      html += SJZ_UNITS.map(function (u) {
+        const label = rdState.script === 'cn' ? openccConv(u[1]) : u[1];
+        return '<a class="reader-toc-item' + (u[0] === rdState.chapter ? ' active' : '') + '" href="' + rdHash().replace(/c=sj(z\d{2}|\d{3})/, 'c=' + u[0]) + '" data-c="' + u[0] + '"><span class="rd-toc-no">附</span>' + esc(label) + '</a>';
+      }).join('');
+    }
     return html;
   }
 
   function blockHTML(b) {
     const ed = corpusEdition();
-    const v = (ed.lang === 'zh-Hans') ? b.v : openccConv(b.v);
+    let v = (ed.lang === 'zh-Hans') ? b.v : openccConv(b.v);
     if (b.t === 'q') return '<blockquote class="rd-quote">' + esc(v) + '</blockquote>';
     if (b.t === 't') return '<div class="rd-table-wrap">' + v + '</div>';
-    return '<p>' + esc(v) + '</p>';
+    if (!isAnnotated(ed)) return '<p>' + esc(v) + '</p>';
+    /* 三家注：拆分正文与注文 */
+    const parts = [];
+    let last = 0;
+    NOTE_HOUSES.forEach(function(h) { if(!rdState.notes[h.k]) h._skip=true; else h._skip=false; });
+    v.replace(HOUSE_RE, function (m, label, pos) {
+      const plain = v.substring(last, pos);
+      if (plain) parts.push({ t:'txt', v: plain });
+      const hp = houseOf(label);
+      if (hp && !hp._skip) {
+        parts.push({ t:'note', house: hp.k, label: label, v: '' });
+      } else if(!hp) {
+        parts.push({ t:'mark', v: m });
+      }
+      last = pos + m.length;
+      return '';
+    });
+    if (last < v.length) parts.push({ t:'txt', v: v.substring(last) });
+    // 把注文块内容（直到下一标记）拼回
+    const segs=[];
+    for(let i=0;i<parts.length;i++){
+      const p=parts[i];
+      if(p.t==='note'){
+        let buf='';
+        while(i+1<parts.length && parts[i+1].t==='txt'){ buf+=parts[++i].v; }
+        p.v=buf;
+      }
+      segs.push(p);
+    }
+    let out='';
+    segs.forEach(function(s){
+      if(s.t==='txt') out+=esc(s.v);
+      else if(s.t==='mark') out+='<span class="rd-foreign-mark">'+esc(s.v)+'</span>';
+      else if(s.t==='note') out+='<span class="rd-note rd-n-'+s.house+'"><span class="rd-n-label">'+esc(s.label)+'</span>'+esc(s.v)+'</span>';
+    });
+    return '<p class="rd-p-annotated">'+out+'</p>';
   }
 
   function blockZH(b) {
@@ -573,8 +658,8 @@ const SHIJI_APP = (function () {
     const host = el('rd-body');
     if (!host) return;
     const ed = corpusEdition();
-    const no = corpusChapterNo();
-    const meta = IDX.ch.get(rdState.chapter) || { title: rdState.chapter, body: 'benji' };
+    const meta = chapterMeta(rdState.chapter);
+    const no = meta.no;
     host.innerHTML = '<div class="rd-loading">正在载入《' + esc(ed.abbr || ed.title) + '》正文…</div>';
     rdState.loading = true;
     const needPara = rdState.parallel && (ed.id === 'baiwen' || ed.id === 'baiwen_cn');
@@ -591,24 +676,43 @@ const SHIJI_APP = (function () {
       }
       const zhC = (zhMap && zhMap[rdState.chapter]) ? zhMap[rdState.chapter] : null;
       const chars = c.blocks.reduce((a, x) => a + (x.t === 't' ? 0 : x.v.length), 0);
-      const prev = no > 1 ? 'sj' + String(no - 1).padStart(3, '0') : null;
-      const next = no < 130 ? 'sj' + String(no + 1).padStart(3, '0') : null;
+      let prev = null, next = null;
+      if (no != null) {
+        prev = no > 1 ? 'sj' + String(no - 1).padStart(3, '0') : null;
+        next = no < 130 ? 'sj' + String(no + 1).padStart(3, '0') : (ed.units > 130 ? 'sjz01' : null);
+        if (next === 'sjz01') next = ed.units > 130 ? 'sjz01' : null;
+      } else {
+        const i = sjzIndex(rdState.chapter);
+        prev = i > 0 ? SJZ_UNITS[i - 1][0] : 'sj130';
+        next = i >= 0 && i < SJZ_UNITS.length - 1 ? SJZ_UNITS[i + 1][0] : null;
+      }
       const langNote = ed.lang === 'zh-Hans' ? (ed.id === 'zh' ? '白话今译' : '简体正文') : (rdState.script === 'cn' ? '简体（繁转简）' : '繁体原文');
+      const noteBar = isAnnotated(ed)
+        ? '<div class="rd-notebar">注文显示：' + NOTE_HOUSES.map(function (h) {
+            return '<button class="rd-nbtn' + (rdState.notes[h.k] ? ' on' : '') + '" data-house="' + h.k + '">' + h.label + '</button>';
+          }).join('') + '<span class="rd-notebar-hint">点击切换三家注显示</span></div>'
+        : '';
       const bodyHTML = c.blocks.map(function (b, i) {
         let h = blockHTML(b);
         if (zhC && zhC.blocks[i]) h += blockZH(zhC.blocks[i]);
         return h;
       }).join('');
+      const pager = function (id, label, dir) {
+        const m = chapterMeta(id);
+        if (dir === 'prev') return '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj(z\d{2}|\d{3})/, 'c=' + id) + '">← ' + label + ' ' + esc(m.title) + '</a>';
+        return '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj(z\d{2}|\d{3})/, 'c=' + id) + '">' + label + ' ' + esc(m.title) + ' →</a>';
+      };
       host.innerHTML =
         '<div class="rd-head">' +
-          '<div class="rd-head-line"><span class="ov-kind" style="color:' + BODY_COLOR[meta.body] + ';border-color:' + BODY_COLOR[meta.body] + '">' + (BODY_LABEL[meta.body] || '') + '</span>' +
+          '<div class="rd-head-line"><span class="ov-kind" style="color:' + (BODY_COLOR[meta.body] || '#8a6d3b') + ';border-color:' + (BODY_COLOR[meta.body] || '#8a6d3b') + '">' + (BODY_LABEL[meta.body] || '序例') + '</span>' +
           '<h3 class="rd-title">' + esc(meta.title) + ' <span class="rd-orig">' + esc(c.title) + '</span></h3></div>' +
-          '<div class="rd-head-sub">卷 ' + no + ' / 130 · ' + esc(ed.abbr || ed.title) + ' · 约 ' + chars + ' 字 · ' + langNote + (zhC ? ' · 逐段对照白话' : '') + '</div>' +
+          '<div class="rd-head-sub">' + (no != null ? '卷 ' + no + ' / 130 · ' : '附录·序例 · ') + esc(ed.abbr || ed.title) + ' · 约 ' + chars + ' 字 · ' + langNote + (zhC ? ' · 逐段对照白话' : '') + '</div>' +
         '</div>' +
+        noteBar +
         '<article class="reader-content ancient-text">' + bodyHTML + '</article>' +
         '<nav class="rd-pager">' +
-          (prev ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + prev) + '">← 卷 ' + (no - 1) + ' ' + esc((IDX.ch.get(prev) || {}).title || '') + '</a>' : '<span></span>') +
-          (next ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + next) + '">卷 ' + (no + 1) + ' ' + esc((IDX.ch.get(next) || {}).title || '') + ' →</a>' : '<span></span>') +
+          (prev ? pager(prev, no != null && no > 1 ? '卷 ' + (no - 1) : '上一篇', 'prev') : '<span></span>') +
+          (next ? pager(next, no != null && no < 130 ? '卷 ' + (no + 1) : '下一篇', 'next') : '<span></span>') +
         '</nav>';
       const toc = el('rd-toc');
       if (toc) {
@@ -661,7 +765,7 @@ const SHIJI_APP = (function () {
     el('main-content').innerHTML = `
       <section class="sj-block">
         <h2 class="ink-title">语料 · 多版本对读</h2>
-        <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种文本：繁体白文、简体白文、白话今译与 Kanripo 校本，可按篇切换，或在原文下逐段对照白话通读；下方并列影印与考订资料。底本仍以中华书局点校本修订本（2014）为准，白话今译为本站自产，供通读参考。</p>
+        <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种文本：繁体白文、简体白文、白话今译、Kanripo 校本，以及「三家注」（集解·索隐·正义）合编本繁体与简体二本。三家注本正文逐句夹注，注文以〔集解〕〔索隱〕〔正義〕标记，可在正文上方按家显示或隐藏；序例七篇另附于目录末。底本仍以中华书局点校本修订本（2014）为准。</p>
         <div class="reader-toolbar" id="rd-toolbar">
           <label class="font-bold">版本：</label>
           <select id="rd-edition" class="rd-select">${edOpts}</select>
@@ -700,6 +804,19 @@ const SHIJI_APP = (function () {
     if (pb) pb.addEventListener('click', function () {
       rdState.parallel = !rdState.parallel; location.hash = rdHash(); renderCorpus();
     });
+    const rb = el('rd-body');
+    if (rb && !rb._noteBound) {
+      rb._noteBound = true;
+      rb.addEventListener('click', function (e) {
+        const b = e.target.closest('.rd-nbtn');
+        if (b) {
+          const k = b.dataset.house;
+          rdState.notes[k] = !rdState.notes[k];
+          location.hash = rdHash();
+          renderCorpus();
+        }
+      });
+    }
     if (!rdBound) {
       rdBound = true;
       window.addEventListener('hashchange', function () { if (el('rd-body')) { parseRdHash(); renderCorpus(); } });

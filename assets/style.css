@@ -577,3 +577,32 @@ pre {
   line-height: 1.95; text-indent: 2em;
 }
 blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
+
+/* ===== 三家注：注文与分家显示 ===== */
+.rd-notebar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: -6px 0 16px; padding: 8px 12px;
+  background: #fbf6ea; border: 1px dashed #d9c7a0; border-radius: 6px;
+  font-size: 13px; color: #6b5233;
+}
+.rd-nbtn {
+  cursor: pointer; border: 1px solid #c9b48c; border-radius: 4px;
+  background: #fffdf6; color: #8a6d3b; padding: 2px 12px; font-size: 12.5px;
+  font-family: inherit; transition: all .15s ease;
+}
+.rd-nbtn:hover { border-color: #8b4513; color: #8b4513; }
+.rd-nbtn.on { background: #8b4513; border-color: #8b4513; color: #f7ecd6; }
+.rd-notebar-hint { margin-left: auto; color: #a8998a; font-size: 12px; }
+.rd-p-annotated { text-indent: 2em; }
+.rd-note {
+  border-radius: 3px; padding: 0 2px; font-size: 0.94em; line-height: 1.85;
+}
+.rd-n-jj { color: #1f6b52; background: #eef7f2; }
+.rd-n-sy { color: #8a4b12; background: #fdf5e9; }
+.rd-n-zy { color: #7a2230; background: #fbeeef; }
+.rd-n-label {
+  font-size: 0.86em; font-weight: bold; margin-right: 3px; opacity: .85;
+  letter-spacing: .04em;
+}
+.rd-foreign-mark { color: #6b5233; }
+.sj-note .rd-note-mark { font-weight: bold; }
