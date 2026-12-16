@@ -480,7 +480,7 @@ const SHIJI_APP = (function () {
   /* ========================= 语料 · 多版本对读 ========================= */
   const CORPUS = (typeof SHIJI_CORPUS !== 'undefined') ? SHIJI_CORPUS : { texts: [], materials: [], statusVocab: [] };
   const CORPUS_CACHE = {};                 // editionId -> { sj001: {title, blocks} }
-  const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', loading: false };
+  const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', parallel: false, loading: false };
   let rdBound = false;
 
   const STATUS_LABEL = {};
@@ -532,9 +532,10 @@ const SHIJI_APP = (function () {
       if (k === 'ed' && CORPUS.texts.some(t => t.id === v)) rdState.edition = v;
       else if (k === 'c' && /^sj\d{3}$/.test(v)) rdState.chapter = v;
       else if (k === 's' && (v === 't' || v === 'cn')) rdState.script = v;
+      else if (k === 'p') rdState.parallel = (v === '1');
     });
   }
-  function rdHash() { return '#ed=' + encodeURIComponent(rdState.edition) + '&c=' + rdState.chapter + '&s=' + rdState.script; }
+  function rdHash() { return '#ed=' + encodeURIComponent(rdState.edition) + '&c=' + rdState.chapter + '&s=' + rdState.script + '&p=' + (rdState.parallel ? '1' : '0'); }
 
   function corpusEdition() { return (CORPUS.texts || []).find(t => t.id === rdState.edition) || CORPUS.texts[0]; }
   function corpusChapterNo() { return parseInt(rdState.chapter.slice(3), 10); }
@@ -554,10 +555,18 @@ const SHIJI_APP = (function () {
   }
 
   function blockHTML(b) {
-    const v = openccConv(b.v);
+    const ed = corpusEdition();
+    const v = (ed.lang === 'zh-Hans') ? b.v : openccConv(b.v);
     if (b.t === 'q') return '<blockquote class="rd-quote">' + esc(v) + '</blockquote>';
     if (b.t === 't') return '<div class="rd-table-wrap">' + v + '</div>';
     return '<p>' + esc(v) + '</p>';
+  }
+
+  function blockZH(b) {
+    if (b.t === 't') return '';
+    const v = b.v;
+    if (b.t === 'q') return '<blockquote class="rd-quote rd-zh">' + esc(v) + '</blockquote>';
+    return '<p class="rd-zh">' + esc(v) + '</p>';
   }
 
   function renderReaderBody() {
@@ -568,23 +577,35 @@ const SHIJI_APP = (function () {
     const meta = IDX.ch.get(rdState.chapter) || { title: rdState.chapter, body: 'benji' };
     host.innerHTML = '<div class="rd-loading">正在载入《' + esc(ed.abbr || ed.title) + '》正文…</div>';
     rdState.loading = true;
-    loadCorpusUnits(ed.id).then(function (map) {
+    const needPara = rdState.parallel && (ed.id === 'baiwen' || ed.id === 'baiwen_cn');
+    const jobs = [loadCorpusUnits(ed.id)];
+    if (needPara) jobs.push(loadCorpusUnits('zh'));
+    Promise.all(jobs).then(function (res) {
+      const map = res[0];
+      const zhMap = needPara ? res[1] : null;
       rdState.loading = false;
       const c = map[rdState.chapter];
       if (!c) {
         host.innerHTML = '<div class="empty-state"><p>该篇在本版本文本中暂缺。</p></div>';
         return;
       }
+      const zhC = (zhMap && zhMap[rdState.chapter]) ? zhMap[rdState.chapter] : null;
       const chars = c.blocks.reduce((a, x) => a + (x.t === 't' ? 0 : x.v.length), 0);
       const prev = no > 1 ? 'sj' + String(no - 1).padStart(3, '0') : null;
       const next = no < 130 ? 'sj' + String(no + 1).padStart(3, '0') : null;
+      const langNote = ed.lang === 'zh-Hans' ? (ed.id === 'zh' ? '白话今译' : '简体正文') : (rdState.script === 'cn' ? '简体（繁转简）' : '繁体原文');
+      const bodyHTML = c.blocks.map(function (b, i) {
+        let h = blockHTML(b);
+        if (zhC && zhC.blocks[i]) h += blockZH(zhC.blocks[i]);
+        return h;
+      }).join('');
       host.innerHTML =
         '<div class="rd-head">' +
           '<div class="rd-head-line"><span class="ov-kind" style="color:' + BODY_COLOR[meta.body] + ';border-color:' + BODY_COLOR[meta.body] + '">' + (BODY_LABEL[meta.body] || '') + '</span>' +
           '<h3 class="rd-title">' + esc(meta.title) + ' <span class="rd-orig">' + esc(c.title) + '</span></h3></div>' +
-          '<div class="rd-head-sub">卷 ' + no + ' / 130 · ' + esc(ed.abbr || ed.title) + ' · 约 ' + chars + ' 字 · ' + (rdState.script === 'cn' ? '简体（繁转简）' : '繁体原文') + '</div>' +
+          '<div class="rd-head-sub">卷 ' + no + ' / 130 · ' + esc(ed.abbr || ed.title) + ' · 约 ' + chars + ' 字 · ' + langNote + (zhC ? ' · 逐段对照白话' : '') + '</div>' +
         '</div>' +
-        '<article class="reader-content ancient-text">' + c.blocks.map(blockHTML).join('') + '</article>' +
+        '<article class="reader-content ancient-text">' + bodyHTML + '</article>' +
         '<nav class="rd-pager">' +
           (prev ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + prev) + '">← 卷 ' + (no - 1) + ' ' + esc((IDX.ch.get(prev) || {}).title || '') + '</a>' : '<span></span>') +
           (next ? '<a class="btn btn-sm" href="' + rdHash().replace(/c=sj\d{3}/, 'c=' + next) + '">卷 ' + (no + 1) + ' ' + esc((IDX.ch.get(next) || {}).title || '') + ' →</a>' : '<span></span>') +
@@ -622,22 +643,30 @@ const SHIJI_APP = (function () {
   function renderCorpus() {
     parseRdHash();
     const ed = corpusEdition();
+    if (ed.lang === 'zh-Hans' && rdState.script !== 'cn') rdState.script = 'cn';
     const edOpts = CORPUS.texts.map(t =>
       '<option value="' + esc(t.id) + '"' + (t.id === ed.id ? ' selected' : '') + '>' + esc(t.title) + '（' + esc(t.kind) + '）</option>').join('');
     const matCards = CORPUS.materials.map(materialCard).join('');
     const versionRows = SHIJI_DATA.editions.map(e =>
       '<tr><td><b>' + esc(e.name) + '</b></td><td>' + esc(e.role || '') + '</td><td>' + esc(e.dynasty || e.publisher || '') + (e.year ? ' ' + e.year : '') + '</td><td>' + esc(e.note || '') + '</td></tr>').join('');
+    const canPara = (ed.id === 'baiwen' || ed.id === 'baiwen_cn');
+    const scriptBtns = ed.lang === 'zh-Hans' ? ''
+      : '<span class="font-bold" style="margin-left:8px">语体：</span>' +
+        '<button class="btn btn-sm' + (rdState.script === 't' ? ' active' : '') + '" data-script="t">繁体</button>' +
+        '<button class="btn btn-sm' + (rdState.script === 'cn' ? ' active' : '') + '" data-script="cn">简体</button>';
+    const paraBtn = canPara
+      ? '<button class="btn btn-sm' + (rdState.parallel ? ' active' : '') + '" id="rd-parallel">对照白话</button>'
+      : '';
 
     el('main-content').innerHTML = `
       <section class="sj-block">
         <h2 class="ink-title">语料 · 多版本对读</h2>
-        <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种录入本，按篇对读；下方并列影印与考订资料。底本仍以中华书局点校本修订本（2014）为准，入库诸本用于通读与校勘参照。</p>
+        <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种文本：繁体白文、简体白文、白话今译与 Kanripo 校本，可按篇切换，或在原文下逐段对照白话通读；下方并列影印与考订资料。底本仍以中华书局点校本修订本（2014）为准，白话今译为本站自产，供通读参考。</p>
         <div class="reader-toolbar" id="rd-toolbar">
           <label class="font-bold">版本：</label>
           <select id="rd-edition" class="rd-select">${edOpts}</select>
-          <span class="font-bold" style="margin-left:8px">语体：</span>
-          <button class="btn btn-sm${rdState.script === 't' ? ' active' : ''}" data-script="t">繁体</button>
-          <button class="btn btn-sm${rdState.script === 'cn' ? ' active' : ''}" data-script="cn">简体</button>
+          ${scriptBtns}
+          ${paraBtn}
           <span class="rd-tool-note" id="rd-note">共 ${ed.units} 篇 · 约 ${(ed.chars / 10000).toFixed(1)} 万字</span>
           <a class="rd-tool-link" href="chapters.html">篇目·五体 →</a>
         </div>
@@ -666,6 +695,10 @@ const SHIJI_APP = (function () {
     el('rd-toolbar').addEventListener('click', function (e) {
       const btn = e.target.closest('[data-script]');
       if (btn) { rdState.script = btn.dataset.script; location.hash = rdHash(); renderCorpus(); }
+    });
+    const pb = el('rd-parallel');
+    if (pb) pb.addEventListener('click', function () {
+      rdState.parallel = !rdState.parallel; location.hash = rdHash(); renderCorpus();
     });
     if (!rdBound) {
       rdBound = true;

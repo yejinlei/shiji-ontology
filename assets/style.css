@@ -569,3 +569,11 @@ pre {
 .ov-foot { margin-top: 8px; text-align: right; }
 .ov-read { font-size: 12.5px; color: #8b0000; text-decoration: none; border-bottom: 1px dotted #c9a35a; }
 .ov-read:hover { border-bottom-style: solid; }
+
+/* ---- 白话对照 ---- */
+.rd-zh {
+  color: #5a4632; background: #fbf6ea; border-left: 3px solid #d9c7a0;
+  padding: 9px 13px; margin: -0.3em 0 1.15em; font-size: 14.5px;
+  line-height: 1.95; text-indent: 2em;
+}
+blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
