@@ -501,6 +501,13 @@ const SHIJI_APP = (function () {
   function refAnyHouse(h) { return REF_HOUSES.some(function (x) { return h[x.k]; }); }
   function refHouseKeys(h) { return REF_HOUSES.filter(function (x) { return h[x.k]; }).map(function (x) { return x.k; }).join(''); }
 
+  /* 当前正文态是否承载注疏层：白话今译／Kanripo 校本为独立无注本；
+     附录·序例七篇恒以三家注合编本呈现，恒可显示。 */
+  function refHousesApply(mode, chapter) {
+    if (/^sjz/.test(chapter)) return true;
+    return mode === 'fan' || mode === 'jian' || mode === 'parallel';
+  }
+
   /* ---- 附录·序例七篇（仅三家注合编本增收） ---- */
   const SJZ_UNITS = [
     ['sjz01', '史記集解序'], ['sjz02', '補史記序'], ['sjz03', '史記索隱序'],
@@ -735,8 +742,10 @@ const SHIJI_APP = (function () {
       const useHouses = !ann ? {} : (isApp ? { jj: true, sy: true, zy: true } : houses);
       const chars = refCountChars(c, useHouses);
       const ed = (CORPUS.texts || []).find(function (t) { return t.id === ids[0]; }) || {};
-      const noteLabel = isApp ? '三家注全编'
-        : (nSel ? '三家注：' + REF_HOUSES.filter(function (h) { return houses[h.k]; }).map(function (h) { return h.label; }).join('·') : '白文无注');
+      const housesApply = refHousesApply(mode, chapter);
+      const noteLabel = !housesApply ? '无注疏'
+        : (isApp ? '三家注全编'
+          : (nSel ? '三家注：' + REF_HOUSES.filter(function (h) { return houses[h.k]; }).map(function (h) { return h.label; }).join('·') : '白文无注'));
 
       let article = '';
       if (mode === 'parallel' && !isApp) {
@@ -754,8 +763,8 @@ const SHIJI_APP = (function () {
         hint += '<div class="ref-hint">附录·序例七篇无独立白文本，此处径以完整三家注本（集解·索隐·正义）呈现。</div>';
       } else if (ann && nSel > 0 && nSel < 3) {
         hint += '<div class="ref-hint">三家注本中注文与正文交错编排、原书未加分隔：收起某家时，该家所辖段落内的文字（含夹带的正文）会一并收起。欲读完整白文，可切到「繁体白文」「简体白文」，或把三家一齐点开。</div>';
-      } else if (nSel > 0 && (mode === 'baihua' || mode === 'kanripo')) {
-        hint += '<div class="ref-hint">当前正文为「' + BODY_MODE_LABEL[mode] + '」，三家注附于繁体／简体原文之上；切到「繁体白文」「简体白文」或「简白对照」，即可按家显示或隐藏注文。</div>';
+      } else if (nSel > 0 && !housesApply) {
+        hint += '<div class="ref-hint">当前正文为「' + BODY_MODE_LABEL[mode] + '」，不含注文；注疏开关已置灰。切到「繁体白文」「简体白文」或「简白对照」，即可按家显示或隐藏注文。</div>';
       }
 
       const idx = REF_SEQ.indexOf(chapter);
@@ -903,14 +912,22 @@ const SHIJI_APP = (function () {
     return html;
   }
   function refReaderShellHtml() {
+    const housesApply = refHousesApply(refState.body, refState.chapter);
     return '<div class="ancient-border ref-panel">'
       + '<div class="ref-layer-bar">'
       + '<div class="ref-layer-row"><span class="ref-layer-tag">正文（单选）</span><div class="ref-layer-group">'
       + BODY_MODES.map(function (k) { return '<button class="ref-layer-btn' + (refState.body === k ? ' on' : '') + '" data-body="' + k + '">' + BODY_MODE_LABEL[k] + '</button>'; }).join('')
       + '</div></div>'
       + '<div class="ref-layer-row"><span class="ref-layer-tag">注疏层 · 三家注</span><div class="ref-layer-group">'
-      + REF_HOUSES.map(function (h) { return '<button class="ref-layer-btn' + (refState.houses[h.k] ? ' on' : '') + '" data-house="' + h.k + '">' + h.label + '</button>'; }).join('')
-      + '</div><span class="ref-layer-note">可叠加，按家显示／隐藏（附于繁体·简体原文）</span></div>'
+      + REF_HOUSES.map(function (h) {
+        const dis = !housesApply, on = refState.houses[h.k];
+        return '<button class="ref-layer-btn' + (on && !dis ? ' on' : '') + '" data-house="' + h.k + '"'
+          + (dis ? ' disabled aria-disabled="true" title="白话今译／Kanripo 校本为独立无注本，切回原文态即可按家显示注文"' : '')
+          + '>' + h.label + '</button>';
+      }).join('')
+      + '</div><span class="ref-layer-note">' + (housesApply
+        ? '可叠加，按家显示／隐藏（附于繁体·简体原文）'
+        : '当前「' + BODY_MODE_LABEL[refState.body] + '」为独立无注本，注疏开关暂不生效') + '</span></div>'
       + '<div class="ref-layer-row"><span class="ref-layer-tag">参校本 · 附录与资料</span><div class="ref-layer-group">'
       + '<button class="ref-layer-btn' + (refState.body === 'kanripo' ? ' on' : '') + '" data-body="kanripo">Kanripo 校本</button>'
       + '<button class="ref-layer-btn' + (refState.panel === 'appendix' ? ' on' : '') + '" data-panel="appendix">序例七篇</button>'
@@ -974,7 +991,10 @@ const SHIJI_APP = (function () {
           return '<button class="ref-cat-item' + (u[0] === refState.chapter ? ' active' : '') + '" data-c="' + u[0] + '"><span class="rd-toc-no">附</span>' + esc(u[1]) + '</button>';
         }).join('') + '</div></div>';
     return '<div class="ancient-border ref-panel"><h2 class="ink-title">百三十篇目录 · 依五体编次</h2>'
-      + '<p class="sj-note">点击篇名即回阅读器翻开该篇；阅读器现置「' + BODY_MODE_LABEL[refState.body] + '」' + (refAnyHouse(refState.houses) ? '、三家注按家显示' : '') + '。</p>'
+      + '<p class="sj-note">点击篇名即回阅读器翻开该篇；阅读器现置「' + BODY_MODE_LABEL[refState.body] + '」'
+      + (refHousesApply(refState.body, refState.chapter)
+        ? (refAnyHouse(refState.houses) ? '、三家注按家显示' : '')
+        : '（三家注开关已留待原文态生效）') + '。</p>'
       + groups + app + '</div>';
   }
 
