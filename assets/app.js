@@ -761,11 +761,14 @@ const SHIJI_APP = (function () {
     const paraBtn = canPara
       ? '<button class="btn btn-sm' + (rdState.parallel ? ' active' : '') + '" id="rd-parallel">对照白话</button>'
       : '';
+    const caveatLine = CORPUS.texts.filter(t => t.caveat).map(t =>
+      '<p class="rd-caveat"><b>' + esc(t.abbr || t.title) + '</b>：' + esc(t.caveat) + '</p>').join('');
 
     el('main-content').innerHTML = `
       <section class="sj-block">
         <h2 class="ink-title">语料 · 多版本对读</h2>
         <p class="sj-note">《史记》百三十篇全文已入库 ${CORPUS.texts.length} 种文本：繁体白文、简体白文、白话今译、Kanripo 校本，以及「三家注」（集解·索隐·正义）合编本繁体与简体二本。三家注本正文逐句夹注，注文以〔集解〕〔索隱〕〔正義〕标记，可在正文上方按家显示或隐藏；序例七篇另附于目录末。底本仍以中华书局点校本修订本（2014）为准。</p>
+        ${caveatLine}
         <div class="reader-toolbar" id="rd-toolbar">
           <label class="font-bold">版本：</label>
           <select id="rd-edition" class="rd-select">${edOpts}</select>
