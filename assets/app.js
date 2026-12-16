@@ -479,7 +479,7 @@ const SHIJI_APP = (function () {
 
   /* ========================= 语料 · 多版本对读 ========================= */
   const CORPUS = (typeof SHIJI_CORPUS !== 'undefined') ? SHIJI_CORPUS : { texts: [], materials: [], statusVocab: [] };
-  const CORPUS_CACHE = {};                 // editionId -> { sj001: {title, blocks} }
+  const CORPUS_CACHE = {};                 // '版本id|篇id' -> { id, title, blocks }（按篇缓存）
   const rdState = { edition: 'baiwen', chapter: 'sj001', script: 't', parallel: false, loading: false, notes: { jj: true, sy: true, zy: true } };
   let rdBound = false;
 
@@ -533,16 +533,22 @@ const SHIJI_APP = (function () {
     return map;
   }
 
-  function loadCorpusUnits(edId) {
-    if (CORPUS_CACHE[edId]) return Promise.resolve(CORPUS_CACHE[edId]);
+  /* 按篇取文：整卷已拆为 corpus/texts/chapters/<版本>/<篇id>.txt，阅读页只拉当前篇 */
+  function corpusDir(ed) {
+    return (ed && ed.chapterDir) ? ed.chapterDir : ('corpus/texts/chapters/' + ((ed && ed.id) || ''));
+  }
+  function loadCorpusUnit(edId, chapterId) {
+    const key = edId + '|' + chapterId;
+    if (CORPUS_CACHE[key]) return Promise.resolve(CORPUS_CACHE[key]);
     const ed = (CORPUS.texts || []).find(t => t.id === edId);
     if (!ed) return Promise.reject(new Error('未知版本 ' + edId));
-    return fetch(ed.file).then(function (res) {
-      if (!res.ok) throw new Error(ed.file + ' 载入失败（HTTP ' + res.status + '）');
+    const url = corpusDir(ed) + '/' + chapterId + '.txt';
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error(url + ' 载入失败（HTTP ' + res.status + '）');
       return res.text();
     }).then(function (txt) {
-      CORPUS_CACHE[edId] = parseCorpusText(txt);
-      return CORPUS_CACHE[edId];
+      CORPUS_CACHE[key] = parseCorpusText(txt)[chapterId] || null;
+      return CORPUS_CACHE[key];
     });
   }
 
@@ -663,18 +669,16 @@ const SHIJI_APP = (function () {
     host.innerHTML = '<div class="rd-loading">正在载入《' + esc(ed.abbr || ed.title) + '》正文…</div>';
     rdState.loading = true;
     const needPara = rdState.parallel && (ed.id === 'baiwen' || ed.id === 'baiwen_cn');
-    const jobs = [loadCorpusUnits(ed.id)];
-    if (needPara) jobs.push(loadCorpusUnits('zh'));
+    const jobs = [loadCorpusUnit(ed.id, rdState.chapter)];
+    if (needPara) jobs.push(loadCorpusUnit('zh', rdState.chapter));
     Promise.all(jobs).then(function (res) {
-      const map = res[0];
-      const zhMap = needPara ? res[1] : null;
       rdState.loading = false;
-      const c = map[rdState.chapter];
+      const c = res[0];
       if (!c) {
         host.innerHTML = '<div class="empty-state"><p>该篇在本版本文本中暂缺。</p></div>';
         return;
       }
-      const zhC = (zhMap && zhMap[rdState.chapter]) ? zhMap[rdState.chapter] : null;
+      const zhC = needPara ? res[1] : null;
       const chars = c.blocks.reduce((a, x) => a + (x.t === 't' ? 0 : x.v.length), 0);
       let prev = null, next = null;
       if (no != null) {
@@ -775,6 +779,7 @@ const SHIJI_APP = (function () {
           ${scriptBtns}
           ${paraBtn}
           <span class="rd-tool-note" id="rd-note">共 ${ed.units} 篇 · 约 ${(ed.chars / 10000).toFixed(1)} 万字</span>
+          <a class="rd-tool-link" href="${esc(ed.file)}" download>整卷下载 ↓</a>
           <a class="rd-tool-link" href="chapters.html">篇目·五体 →</a>
         </div>
         <div class="reader-layout">

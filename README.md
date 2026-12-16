@@ -9,7 +9,7 @@
 - `index.html` 导论·总览：版本体系、五体结构、实体规模
 - `chapters.html` 篇目·五体：130 篇分类浏览（本纪 / 表 / 书 / 世家 / 列传）
 - `entities.html` 实体·索引：人物、事件、战役、地理、世系、跨史书对照，点开即看档案卡
-- `corpus.html` 语料·对读：130 篇全文逐篇阅读，繁体白文 / 简体白文 / 白话今译 / Kanripo 校本 四种文本切换，可在原文下逐段对照白话；并列影印与考订资料，逐件可在线查阅下载
+- `corpus.html` 语料·对读：137 篇全文逐篇阅读，繁体白文 / 简体白文 / 白话今译 / Kanripo 校本 / 三家注合编（集解·索隐·正义）繁简二本共六种文本切换，三家注可按家显隐；可在原文下逐段对照白话；并列影印与考订资料，逐件可在线查阅下载
 - `ontology.html` 本体架构：4 轴 × 7 层 + 类 + 对象属性 + 实例字段规范 + 能力问题
 
 ## 目录结构
@@ -21,11 +21,14 @@ shiji-ontology/
 ├── corpus.html                    多版本对读
 ├── entities.html
 ├── ontology.html
-├── corpus/texts/                  逐篇正文（站点 fetch 载入）
+├── corpus/texts/                  整卷正文（供整卷下载与离线对照）
 │   ├── shiji_baiwen_tw.txt        白文本（维基文库本，繁体 130 篇）
 │   ├── shiji_baiwen_cn.txt        白文本·简体（130 篇，繁转简）
 │   ├── shiji_baiwen_zh.txt        白话今译（130 篇，逐段对应原文）
-│   └── shiji_kanripo_tw.txt       Kanripo 校本（繁体 130 篇）
+│   ├── shiji_kanripo_tw.txt       Kanripo 校本（繁体 130 篇）
+│   ├── shiji_sanjiazhu_tw.txt     三家注合编（繁体 137 篇，含序例 7 篇）
+│   ├── shiji_sanjiazhu_cn.txt     三家注合编·简体（137 篇）
+│   └── chapters/                  按篇拆分件 + index.json 篇目索引（阅读页按需取单篇）
 ├── sources/                       影印与考订资料（随站入库，可在线查阅下载）
 │   ├── A_全文文本/                正文底本原始件（维基文库 / Kanripo 原始仓）
 │   ├── B_影印复刻PDF/             史记·刻本复刻 8 册
@@ -47,9 +50,11 @@ shiji-ontology/
 
 ## 正文语料
 
-正文以「数据/页面分离」方式接入：`corpus/texts/*.txt` 存正文，页面 fetch 后按篇渲染，格式为逐行的
-`@@CH@<篇id>@<篇题>` / `@@Q@@引文` / `@@TB@@表格` / 普通段落。语料由 `research/build_corpus.py` 从
-`shiji-corpus/` 下的原始下载件清洗生成（Kanripo 校本剔除 org/mandoku 标记与校记行、还原段落）。
+正文以「数据/页面分离」方式接入：`corpus/texts/*.txt` 存整卷正文，`corpus/texts/chapters/<版本>/<篇id>.txt`
+存按篇拆分件（由 `research/split_corpus.py` 生成），阅读页按需只取当前篇，慢链路下亦可秒开；
+格式为逐行的 `@@CH@<篇id>@<篇题>` / `@@Q@@引文` / `@@TB@@表格` / 普通段落。语料由
+`research/build_corpus.py` 从 `shiji-corpus/` 下的原始下载件清洗生成（Kanripo 校本剔除 org/mandoku
+标记与校记行、还原段落）；三家注由 `research/build_sanjiazhu.py` 依公开电子整理本合编入库。
 
 | 版本 | 性质 | 篇数 | 字数 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -57,6 +62,8 @@ shiji-ontology/
 | 白文本·简体 | 整理本·白文（简体） | 130 | 约 61 万 | 繁体白文经 OpenCC 繁转简，逐段对应 |
 | 白话今译 | 今译本·白话（本站自产） | 130 | 约 84 万 | 逐段今译，与原文段序一一对齐，可独立通读或对照 |
 | Kanripo 校本 | 整理本·校本（繁体） | 130 | 约 79 万 | 逐句录入并附校记来源，供对读 |
+| 三家注合编（繁体） | 注疏本·合编 | 137 | 约 131 万 | 正文逐句夹注，注文依集解/索隐/正义分家显隐，另附序例 7 篇 |
+| 三家注合编·简体 | 注疏本·合编（简体） | 137 | 约 131 万 | 繁体三家注本经 OpenCC 繁转简，逐段对应 |
 
 影印与考订资料（史记评林·汇评本残卷、史记索隐、史记志疑、史记探源、刻本复刻）已随站入库，存于
 `shiji-ontology/sources/`，并在 `corpus.html`「影印与考订资料」栏逐件挂出在线查阅与下载入口；
