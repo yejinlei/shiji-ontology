@@ -29,20 +29,26 @@ const SHIJI_APP = (function () {
   const REL_LABEL = termLabels('relationType');
 
   /* ---- 实体集合（数据文件缺省时退化为空） ---- */
-  const FIG = (typeof SHIJI_FIGURES_1 !== 'undefined' ? SHIJI_FIGURES_1 : [])
+  let FIG = (typeof SHIJI_FIGURES_1 !== 'undefined' ? SHIJI_FIGURES_1 : [])
     .concat(typeof SHIJI_FIGURES_2 !== 'undefined' ? SHIJI_FIGURES_2 : [])
     .concat(typeof SHIJI_FIGURES_3 !== 'undefined' ? SHIJI_FIGURES_3 : []);
-  const EV = (typeof SHIJI_EVENTS !== 'undefined' ? SHIJI_EVENTS
+  let EV = (typeof SHIJI_EVENTS !== 'undefined' ? SHIJI_EVENTS
     : { events: [], battles: [], places: [], lineages: [], crossBookMap: [] });
 
-  const IDX = {
-    fig: new Map(FIG.map(x => [x.id, x])),
-    ev: new Map(EV.events.map(x => [x.id, x])),
-    bt: new Map(EV.battles.map(x => [x.id, x])),
-    pl: new Map(EV.places.map(x => [x.id, x])),
-    ln: new Map(EV.lineages.map(x => [x.id, x])),
-    ch: new Map(SHIJI_DATA.chapters.map(x => [x.id, x]))
-  };
+  /* 系列命名空间（跨史聚合依据），随 JSON 一并加载，此处给缺省 */
+  let SERIES = { keyPrefixes: [], overlap: {}, aggregators: {} };
+
+  function buildIdx() {
+    return {
+      fig: new Map(FIG.map(x => [x.id, x])),
+      ev: new Map(EV.events.map(x => [x.id, x])),
+      bt: new Map(EV.battles.map(x => [x.id, x])),
+      pl: new Map(EV.places.map(x => [x.id, x])),
+      ln: new Map(EV.lineages.map(x => [x.id, x])),
+      ch: new Map(SHIJI_DATA.chapters.map(x => [x.id, x]))
+    };
+  }
+  let IDX = buildIdx();
 
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -114,11 +120,19 @@ const SHIJI_APP = (function () {
           </a>
           <a class="card sj-navcard" href="entities.html">
             <h3>实体 · 索引</h3>
-            <p>${FIG.length} 位人物、${EV.events.length} 起事件、${EV.battles.length} 场战役，兼及地理、世系与跨史书对照。</p>
+            <p>${FIG.length} 位人物、${EV.events.length} 起事件、${EV.battles.length} 场战役，兼及地理、世系与跨史书对照；附力导向关系图谱。</p>
+          </a>
+          <a class="card sj-navcard" href="corpus.html">
+            <h3>版本阅读</h3>
+            <p>一百三十篇逐篇阅读，正文繁 / 简 / 白话多态，三家注按家显隐，并附影印与考订资料。</p>
           </a>
           <a class="card sj-navcard" href="ontology.html">
             <h3>本体架构</h3>
             <p>4 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制四轴与七层抽象阶梯。</p>
+          </a>
+          <a class="card sj-navcard" href="series.html">
+            <h3>系列串联</h3>
+            <p>二十四史统一命名空间与跨史统一键；本书实体已落锚点，四史同指即自动挂接成图。</p>
           </a>
         </div>
       </section>`;
@@ -167,7 +181,7 @@ const SHIJI_APP = (function () {
 
   /* ========================= 实体 · 索引 ========================= */
   const ENT_TABS = [
-    ['figure', '人物'], ['event', '事件'], ['battle', '战役'],
+    ['figure', '人物'], ['graph', '关系图谱'], ['event', '事件'], ['battle', '战役'],
     ['place', '地理'], ['lineage', '世系'], ['crossbook', '跨史对照']
   ];
   let entTab = 'figure';
@@ -254,8 +268,9 @@ const SHIJI_APP = (function () {
   }
 
   function renderEntities() {
+    stopNet();
     const tabs = ENT_TABS.map(([k, t]) => {
-      const n = k === 'figure' ? FIG.length : k === 'event' ? EV.events.length : k === 'battle' ? EV.battles.length : k === 'place' ? EV.places.length : k === 'lineage' ? EV.lineages.length : EV.crossBookMap.length;
+      const n = k === 'figure' ? FIG.length : k === 'event' ? EV.events.length : k === 'battle' ? EV.battles.length : k === 'place' ? EV.places.length : k === 'lineage' ? EV.lineages.length : k === 'graph' ? FIG.length : EV.crossBookMap.length;
       return `<div class="subtab${entTab === k ? ' active' : ''}" data-t="${k}">${t} ${n}</div>`;
     }).join('');
 
@@ -282,6 +297,14 @@ const SHIJI_APP = (function () {
     } else if (entTab === 'lineage') {
       bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.lineages.length} 系</span></div>`;
       body = `<div class="sj-grid">${EV.lineages.map(lineageCard).join('')}</div>`;
+    } else if (entTab === 'graph') {
+      const net = relNetData();
+      bar = `<div class="sj-ef-bar"><span class="sj-count">${net.nodes.length} 节点 · ${net.links.length} 条关系边</span></div>`;
+      body = `<div class="sj-net-wrap">
+        <canvas id="sj-relnet" class="relnet-chart"></canvas>
+        <div id="sj-net-tip" class="sj-net-tip"><span class="sj-dim">悬停节点查看；点击节点打开档案卡。连线：红=亲缘，蓝=事功。</span></div>
+        <div class="sj-net-legend">${Object.keys(GROUP_COLOR).map(k => `<span class="sj-net-key"><i style="background:${GROUP_COLOR[k]}"></i>${esc(ROLE_LABEL[k] || k)}</span>`).join('')}</div>
+      </div>`;
     } else {
       const rows = EV.crossBookMap.map(m => `
         <tr>
@@ -311,6 +334,8 @@ const SHIJI_APP = (function () {
 
     const search = el('sj-fig-search');
     if (search) search.addEventListener('input', function (e) { figQuery = e.target.value; renderEntities(); });
+
+    if (entTab === 'graph') startRelNet(el('main-content'));
 
     if (!entBound) {
       entBound = true;
@@ -1069,6 +1094,219 @@ const SHIJI_APP = (function () {
       window.addEventListener('hashchange', function () { if (el('ref-host')) renderCorpus(); });
     }
   }
+  /* ========================= 关系图谱 · 力导向 ========================= */
+  const GROUP_COLOR = {
+    emperor: '#8b0000', feudalLord: '#b45309', general: '#1d4ed8', literati: '#0f6b52',
+    diplomat: '#7c3aed', assassin: '#4b5563', knightErrant: '#0891b2', merchant: '#a16207',
+    xunli: '#15803d', kuli: '#7c2d12', confucian: '#1e40af', physician: '#0ea5e9',
+    diviner: '#6d28d9', flatterer: '#b91c1c', hegemon: '#c2410c', recluse: '#059669',
+    xiongnu: '#92400e', woman: '#be185d'
+  };
+  function groupColor(role) { return GROUP_COLOR[role] || '#6b5a3a'; }
+
+  /* 图谱状态（每个页面独立，切页重建） */
+  let netRAF = null;
+  function stopNet() { if (netRAF) { cancelAnimationFrame(netRAF); netRAF = null; } }
+
+  function relNetData() {
+    const nodes = FIG.map(f => ({ id: f.id, name: f.name, role: f.role, era: f.era, x: 0, y: 0, vx: 0, vy: 0, deg: 0 }));
+    const by = new Map(nodes.map(n => [n.id, n]));
+    const links = [];
+    FIG.forEach(f => {
+      (f.relations || []).forEach(r => {
+        if (by.has(r.target)) links.push({ s: f.id, t: r.target, kind: 'rel', label: REL_LABEL[r.type] || r.type });
+      });
+      (f.kin || []).forEach(k => {
+        if (by.has(k.target)) links.push({ s: f.id, t: k.target, kind: 'kin', label: k.label });
+      });
+    });
+    links.forEach(l => { by.get(l.s).deg++; by.get(l.t).deg++; });
+    return { nodes, links, by };
+  }
+
+  function startRelNet(host) {
+    stopNet();
+    const canvas = host.querySelector('#sj-relnet');
+    if (!canvas || !canvas.getContext) return;
+    const ctx2d = canvas.getContext('2d');
+    const tip = host.querySelector('#sj-net-tip');
+    const G = relNetData();
+    const W = canvas.clientWidth || 900, H = canvas.clientHeight || 560;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx2d.scale(dpr, dpr);
+    const N = G.nodes.length;
+    G.nodes.forEach((n, i) => {
+      const a = (i / N) * Math.PI * 2;
+      n.x = W / 2 + Math.cos(a) * Math.min(W, H) * 0.34;
+      n.y = H / 2 + Math.sin(a) * Math.min(W, H) * 0.34;
+    });
+    let hover = null, alpha = 1;
+    const R = 120 * 120;
+
+    function step() {
+      // 斥力（两两）
+      for (let i = 0; i < N; i++) {
+        const a = G.nodes[i];
+        for (let j = i + 1; j < N; j++) {
+          const b = G.nodes[j];
+          let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || 0.01;
+          if (d2 > R * 6) continue;
+          const f = R / d2;
+          const d = Math.sqrt(d2);
+          dx /= d; dy /= d;
+          a.vx += dx * f; a.vy += dy * f;
+          b.vx -= dx * f; b.vy -= dy * f;
+        }
+      }
+      // 弹簧（边）
+      G.links.forEach(l => {
+        const a = G.by.get(l.s), b = G.by.get(l.t);
+        let dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        const rest = l.kind === 'kin' ? 46 : 66;
+        const f = (d - rest) * 0.035;
+        dx /= d; dy /= d;
+        a.vx += dx * f; a.vy += dy * f;
+        b.vx -= dx * f; b.vy -= dy * f;
+      });
+      // 向心 + 阻尼
+      G.nodes.forEach(n => {
+        n.vx += (W / 2 - n.x) * 0.0016;
+        n.vy += (H / 2 - n.y) * 0.0016;
+        n.vx *= 0.86; n.vy *= 0.86;
+        n.x += n.vx; n.y += n.vy;
+        n.x = Math.max(8, Math.min(W - 8, n.x));
+        n.y = Math.max(8, Math.min(H - 8, n.y));
+      });
+      alpha *= 0.995;
+
+      ctx2d.clearRect(0, 0, W, H);
+      // 边
+      G.links.forEach(l => {
+        const a = G.by.get(l.s), b = G.by.get(l.t);
+        const on = hover && (l.s === hover.id || l.t === hover.id);
+        ctx2d.strokeStyle = on ? (l.kind === 'kin' ? '#8b0000' : '#1d4ed8')
+          : (l.kind === 'kin' ? 'rgba(139,69,19,.32)' : 'rgba(29,78,216,.22)');
+        ctx2d.lineWidth = on ? 1.6 : 0.8;
+        ctx2d.beginPath(); ctx2d.moveTo(a.x, a.y); ctx2d.lineTo(b.x, b.y); ctx2d.stroke();
+      });
+      // 节点
+      G.nodes.forEach(n => {
+        const r = 2.6 + Math.min(4, n.deg * 0.5) + (n === hover ? 2 : 0);
+        ctx2d.beginPath();
+        ctx2d.fillStyle = (hover && (n === hover)) ? '#fff'
+          : (hover && (n.era === hover.era)) ? groupColor(n.role) : groupColor(n.role);
+        ctx2d.globalAlpha = (hover && !(n === hover) && n.era !== hover.era) ? 0.28 : 1;
+        ctx2d.arc(n.x, n.y, r, 0, Math.PI * 2); ctx2d.fill();
+        ctx2d.globalAlpha = 1;
+        if (hover && (n === hover || (n.deg >= 4 && alpha < 0.06))) {
+          ctx2d.fillStyle = '#3a1c00';
+          ctx2d.font = '12px system-ui,sans-serif';
+          ctx2d.fillText(n.name, n.x + r + 3, n.y + 4);
+        }
+      });
+      if (alpha > 0.008) netRAF = requestAnimationFrame(step);
+    }
+    netRAF = requestAnimationFrame(step);
+
+    // 交互
+    canvas.onmousemove = function (e) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let best = null, bd = 14 * 14;
+      G.nodes.forEach(n => { const d = (n.x - mx) ** 2 + (n.y - my) ** 2; if (d < bd) { bd = d; best = n; } });
+      hover = best;
+      canvas.style.cursor = best ? 'pointer' : 'default';
+      if (tip) {
+        tip.innerHTML = best
+          ? `<b>${esc(best.name)}</b> <span class="sj-dim">${esc(ROLE_LABEL[best.role] || '')} · ${esc(best.era || '')} · ${best.deg} 度</span>`
+          : '<span class="sj-dim">悬停节点查看；点击节点打开档案卡。连线：红=亲缘，蓝=事功。</span>';
+      }
+    };
+    canvas.onclick = function () {
+      if (hover) { const id = hover.id; stopNet(); openFigureCard(id); }
+    };
+  }
+
+  /* ========================= 系列串联 · 跨史聚合 ========================= */
+  function renderSeries() {
+    const S = SERIES;
+    const slots = (S.keyPrefixes || []).map(k => `
+      <div class="card ${k.built ? '' : 'sj-dim-card'}" style="border-top:4px solid ${k.built ? '#8b0000' : '#c9b896'}">
+        <h3>${esc(k.book)} <span class="sj-chip">${esc(k.prefix)}</span></h3>
+        <p class="sj-dim">${esc(k.era)} · 第 ${k.order} 部 · ${k.chapters} 篇</p>
+        <p>ID 前缀：${(k.slots || []).map(s => '<span class="sj-chip">' + esc(s) + '###</span>').join(' ')}</p>
+        <p>${k.built ? '<span class="sj-tag sj-tag-base">已建站</span>' : '<span class="sj-chip">未建站 · 预留槽位</span>'}</p>
+      </div>`).join('');
+
+    const anchorStats = [
+      ['人物', FIG.length, FIG.filter(f => f.sameAs).length],
+      ['事件', EV.events.length, EV.events.filter(e => e.sameAs).length],
+      ['战役', EV.battles.length, EV.battles.filter(b => b.sameAs).length],
+      ['地理', EV.places.length, EV.places.filter(g => g.sameAs).length],
+      ['世系', EV.lineages.length, EV.lineages.filter(l => l.sameAs).length]
+    ].map(r => `<div class="stat-row">
+        <span class="stat-label">${r[0]}</span>
+        <span class="stat-track"><span class="stat-bar" style="width:${Math.round(r[2] / r[1] * 100)}%;background:#8b0000"></span></span>
+        <span class="stat-value">${r[2]} / ${r[1]}</span>
+      </div>`).join('');
+
+    const cbRows = EV.crossBookMap.map(m => `
+      <tr>
+        <td><b>${esc(m.sjTitle)}</b><br><span class="sj-dim">${esc(m.sjChapter)}</span></td>
+        <td>${(m.counterparts || []).map(c => `<span class="sj-chip">${esc(BOOK_LABEL[c.bookCode] || c.bookCode)}·${esc(c.title)}</span>`).join('') || '<span class="sj-dim">他书无对应篇目</span>'}</td>
+        <td>${esc(m.note || '')}</td>
+      </tr>`).join('');
+
+    const keySamples = FIG.slice(0, 3).map(f => `<span class="sj-chip">${esc(f.sameAs || f.globalKey)}</span>`).join('');
+
+    el('main-content').innerHTML = `
+      <section class="sj-block">
+        <h2 class="ink-title">二十四史系列 · 跨史聚合</h2>
+        <p class="sj-note">${esc(S.desc || '')}</p>
+        <div class="card-grid">${slots}</div>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">跨史统一键（sameAs 锚点）</h2>
+        <p class="sj-note">同一实体在各史书子站沿用同一键，图谱即自动合并节点；下表为本站已落键的实体比例。</p>
+        <div class="sj-stats">${anchorStats}</div>
+        <p class="sj-note">键示例：${keySamples}</p>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">篇目级跨史对照</h2>
+        <table class="sj-table"><thead><tr><th>《史记》篇目</th><th>他书对应篇目</th><th>说明</th></tr></thead>
+        <tbody>${cbRows}</tbody></table>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">时代重叠说明</h2>
+        <p class="sj-note">${esc((S.overlap && S.overlap.note) || '')}</p>
+        <p class="sj-note">${esc((S.overlap && S.overlap.figureBasis) || '')}</p>
+        <p class="sj-dim">登记日期：${esc((S.overlap && S.overlap.asOf) || '')}</p>
+      </section>`;
+  }
+
+  /* ========================= 数据加载（JSON 主数据源 / JS 兜底） ========================= */
+  async function loadJson() {
+    if (typeof fetch !== 'function') return;
+    const J = './data/json/';
+    try {
+      const names = ['schema.json', 'catalog.json', 'figures.json', 'events.json', 'series.json'];
+      const res = await Promise.all(names.map(n => fetch(J + n).then(r => {
+        if (!r.ok) throw new Error(n);
+        return r.text();
+      }).then(t => JSON.parse(t))));
+      SHIJI_ONTOLOGY = res[0];
+      SHIJI_DATA = res[1];
+      FIG = res[2].items;
+      EV = res[3];
+      SERIES = res[4];
+      IDX = buildIdx();
+    } catch (e) { /* 保留全局兜底数据 */ }
+  }
+
   /* ========================= 入口 ========================= */
   function appInit(page) {
     if (page === 'home') renderHome();
@@ -1076,7 +1314,17 @@ const SHIJI_APP = (function () {
     else if (page === 'entities') renderEntities();
     else if (page === 'ontology') renderOntology();
     else if (page === 'corpus') renderCorpus();
+    else if (page === 'series') renderSeries();
   }
 
-  return { appInit, openFigureCard, openEventCard, stats: { figures: FIG.length, events: EV.events.length, battles: EV.battles.length, places: EV.places.length, lineages: EV.lineages.length } };
+  async function boot(page) {
+    await loadJson();
+    appInit(page);
+    return { figures: FIG.length, events: EV.events.length };
+  }
+
+  return {
+    appInit, boot, loadJson, openFigureCard, openEventCard,
+    stats: { figures: FIG.length, events: EV.events.length, battles: EV.battles.length, places: EV.places.length, lineages: EV.lineages.length }
+  };
 })();

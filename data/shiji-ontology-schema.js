@@ -22,7 +22,7 @@
  *  4. 版本对齐：以修订本篇目为主干，各本单元经 UnitMapping 对齐，异文挂于对齐单元。
  *  5. 系列可扩展：顶层 series 预留二十四史总库接口，新增史书只需追加数据文件。
  */
-const SHIJI_ONTOLOGY = {
+var SHIJI_ONTOLOGY = {
 
   meta: {
     id: 'shiji-ontology',
@@ -361,6 +361,7 @@ const SHIJI_ONTOLOGY = {
         { k: 'nativePlace', t: 'string', def: '籍贯、封地或国别' },
         { k: 'title', t: 'string', def: '官职、爵位' },
         { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键（sameAs 取值）' },
+        { k: 'sameAs', t: 'string', def: '跨史书统一键：取 globalKey，他史同指实体引用同键即自动挂接' },
         { k: 'chapters', t: 'object[]', req: true, def: '见于篇目：[{ id, role }]，role 取 main/support/minor' },
         { k: 'kin', t: 'object[]', def: '亲缘：[{ target, label }]，label 如 父·兄·妻·子·宗亲' },
         { k: 'relations', t: 'object[]', def: '非亲缘关系：[{ type, target, label }]，type 取 relationType 词表' },
@@ -378,6 +379,7 @@ const SHIJI_ONTOLOGY = {
         { k: 'places', t: 'string[]', def: '涉及地理 ID' },
         { k: 'chapters', t: 'string[]', def: '载于篇目 ID' },
         { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键' },
+        { k: 'sameAs', t: 'string', def: '跨史书统一键：取 globalKey' },
         { k: 'crossRefs', t: 'object[]', def: '跨史书对应' },
         { k: 'note', t: 'string', def: '提要' }
       ],
@@ -390,6 +392,8 @@ const SHIJI_ONTOLOGY = {
         { k: 'result', t: 'string', def: '结果' },
         { k: 'chapters', t: 'string[]', def: '载于篇目 ID' },
         { k: 'globalKey', t: 'string', req: true, def: '跨史书全局键' },
+        { k: 'sameAs', t: 'string', def: '跨史书统一键：取 globalKey' },
+        { k: 'crossRefs', t: 'object[]', def: '跨史书对应' },
         { k: 'note', t: 'string', def: '提要' }
       ],
       Place: [
@@ -398,6 +402,8 @@ const SHIJI_ONTOLOGY = {
         { k: 'level', t: 'string', def: '地名层级：都/郡/县/关/山/川/国' },
         { k: 'modernName', t: 'string', def: '今地名' },
         { k: 'capitalOf', t: 'string', def: '为都之诸侯国 ID 或朝代' },
+        { k: 'globalKey', t: 'string', def: '跨史书全局键（place:<id>）' },
+        { k: 'sameAs', t: 'string', def: '跨史书统一键：取 globalKey' },
         { k: 'battles', t: 'string[]', def: '于此发生之战役 ID' },
         { k: 'note', t: 'string', def: '简注' }
       ],
@@ -407,6 +413,8 @@ const SHIJI_ONTOLOGY = {
         { k: 'ancestor', t: 'string', def: '宗祖人物 ID' },
         { k: 'members', t: 'string[]', def: '成员人物 ID' },
         { k: 'polity', t: 'string', def: '对应诸侯方国或朝代' },
+        { k: 'globalKey', t: 'string', def: '跨史书全局键（lineage:<id>）' },
+        { k: 'sameAs', t: 'string', def: '跨史书统一键：取 globalKey' },
         { k: 'note', t: 'string', def: '简注' }
       ]
     }
