@@ -7,7 +7,7 @@
  * ============================================================ */
 const SHIJI_CORPUS = {
   updated: '2026-12-17',
-  note: '《史记》公开语料与影印资料。正文含白文、白话以外，另收「三家注」（集解·索隐·正义）合编全文，注文可在阅读页分家显示；十表（sj013–sj022）表体六版本齐备，白文本、白话本原有缺表的 sj014–sj019 已据三家注同源本补入；影印件已随站入库，可就地查阅与下载。',
+  note: '《史记》公开语料与影印资料。站内可读七本：白文繁简二本、白话今译，Kanripo 校本繁简二本，及「三家注」（集解·索隐·正义）合编繁体与简体二本，注文可在阅读页分家显示；十表（sj013–sj022）表体在含表诸本中齐备，白文本、白话本原有缺表的 sj014–sj019 已据三家注同源本补入；影印件已随站入库，可就地查阅与下载，残缺者按实况标注。',
 
   /* ---- 已入库、可在站内逐篇阅读的版本 ---- */
   texts: [
@@ -19,7 +19,7 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_baiwen_tw.txt',
       chapterDir: 'corpus/texts/chapters/baiwen',
       units: 130,
-      chars: 613756,
+      chars: 694873,
       kind: '整理本（白文无注）',
       dynasty: '现代录入本',
       editor: '维基文库/公开电子本',
@@ -36,7 +36,7 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_baiwen_cn.txt',
       chapterDir: 'corpus/texts/chapters/baiwen_cn',
       units: 130,
-      chars: 613756,
+      chars: 695111,
       kind: '整理本（白文无注·简体）',
       dynasty: '现代录入本',
       editor: '据白文本排版自动繁转简',
@@ -53,7 +53,7 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_baiwen_zh.txt',
       chapterDir: 'corpus/texts/chapters/zh',
       units: 130,
-      chars: 836912,
+      chars: 918113,
       kind: '今译本（白话·本站自产）',
       dynasty: '现代今译',
       editor: '本站组织今译',
@@ -70,12 +70,29 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_kanripo_tw.txt',
       chapterDir: 'corpus/texts/chapters/kanripo',
       units: 130,
-      chars: 785792,
+      chars: 750714,
       kind: '整理本（校本，附校记来源）',
       dynasty: '现代录入本',
       editor: 'Kanripo 汉籍リポジトリ（KR2a0001）',
       source: 'Kanripo KR2a0001《史記》，base edition = tls',
       note: '逐句录入并附「篇.段.句」编号与中华书局1959、王利器、泷川资言、Nienhauser 等参校出处，可与他本对读。',
+      license: 'CC BY-SA / Kanripo 开放文本',
+      primary: false
+    },
+    {
+      id: 'kanripo_cn',
+      title: '史记·Kanripo 校本（简体）',
+      abbr: 'Kanripo本·简',
+      lang: 'zh-Hans',
+      file: 'corpus/texts/shiji_kanripo_cn.txt',
+      chapterDir: 'corpus/texts/chapters/kanripo_cn',
+      units: 130,
+      chars: 750952,
+      kind: '整理本（校本，附校记来源·简体）',
+      dynasty: '现代录入本',
+      editor: '据站内 Kanripo 校本繁体本经 OpenCC tw→cn 转换',
+      source: '以站内 Kanripo KR2a0001 校本繁体本为底，经 OpenCC tw→cn 转换，篇篇段段对应。',
+      note: 'Kanripo 校本的简体本，便于大陆读者与他本对读；校记来源仍以繁体本为准。',
       license: 'CC BY-SA / Kanripo 开放文本',
       primary: false
     },
@@ -87,13 +104,13 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_sanjiazhu_tw.txt',
       chapterDir: 'corpus/texts/chapters/sanjiazhu',
       units: 137,
-      chars: 1309262,
+      chars: 1341444,
       kind: '注疏本（三家注合编·繁体）',
       dynasty: '南朝宋—唐（注），现代整理本',
       editor: '据公开电子本《史記三家注》整理（原据「汉川草庐」重制）',
       source: '公开电子本《史記三家注》：正文逐句夹注，〔集解〕裴骃、〔索隱〕司马贞、〔正義〕张守节三家注文齐备，十表表体亦以原表格入篇；另含集解序、补史记序、索隐序及后序、正义序与论例、补史记·三皇本纪，共 137 篇。',
       note: '百三十篇正文与三家注逐句合编，十表（sj013–sj022）表体以表格入篇，表内注文同受分家显示；注文以〔集解〕〔索隱〕〔正義〕标记，可在阅读页按家显示或隐藏；序例七篇附于篇末。注文合计 18642 条（集解 6889、索隐 6659、正义 5094）。', 
-      caveat: '本本为公开电子整理本，与中华书局点校本《史记》修订本（2014）在断句、用字、注文详略上或有出入，宜作参校本与注疏通读之用。',
+      caveat: '本本为公开电子整理本，与中华书局点校本《史记》修订本（2014）在断句、用字、注文详略上或有出入，宜作参校本与注疏通读之用。《正义》单行本明代已亡佚，宋人合刻三家注时于《正义》删削独多，故 sj019–sj022（四表）与 sj120（汲郑列传）等篇原即无正义注，正文各篇注数多寡不一，非本站漏收。',
       license: '公有领域（古籍原文 PD-old，电子整理本供研究通读）',
       primary: false
     },
@@ -105,7 +122,7 @@ const SHIJI_CORPUS = {
       file: 'corpus/texts/shiji_sanjiazhu_cn.txt',
       chapterDir: 'corpus/texts/chapters/sanjiazhu_cn',
       units: 137,
-      chars: 1309262,
+      chars: 1342014,
       kind: '注疏本（三家注合编·简体）',
       dynasty: '南朝宋—唐（注），现代整理本',
       editor: '据站内三家注繁体本经 OpenCC tw→cn 转换',
@@ -217,14 +234,14 @@ const SHIJI_CORPUS = {
     },
     {
       id: "vbooks",
-      title: "史记·刻本复刻",
+      title: "史记·刻本复刻（武英殿本选印）",
       author: "汉·司马迁 撰",
       form: "PDF 影印",
-      extent: "8 册",
+      extent: "选印 8 册（存约 90 页 · 第 4 册损坏）",
       size: "11 MB",
-      edition: "刻本复刻（vBooks）",
+      edition: "武英殿本《史记》复刻（选印）",
       source: "vBooks 公开复刻件",
-      status: "facsimile",
+      status: "excerpt",
       hosted: true,
       files: [
         { label: "vBooks_01.pdf", path: "sources/B_影印复刻PDF/vBooks_史记_刻本复刻/vBooks_01.pdf" },
@@ -236,7 +253,7 @@ const SHIJI_CORPUS = {
         { label: "vBooks_07.pdf", path: "sources/B_影印复刻PDF/vBooks_史记_刻本复刻/vBooks_07.pdf" },
         { label: "vBooks_08.pdf", path: "sources/B_影印复刻PDF/vBooks_史记_刻本复刻/vBooks_08.pdf" },
       ],
-      note: "旧刻本影印复刻 8 册，可据以见古刻行款。"
+      note: "据卷首「武英殿二十四史·史記」款识，考定为《史记》武英殿本复刻；然所获 8 册合计仅约 90 页（01 册 26、02 册 17、03 册 9、05 册 13、06 册 16、07 册 5、08 册 4 页），属选印（非全帙）。第 4 册文件截断损坏（xref/trailer 缺失、解析器无法打开），页数无从考，已如实标注而未计入。可据以见武英殿本行款与三家注合刻样式。"
     },
     {
       id: "kaozheng",
@@ -272,6 +289,7 @@ const SHIJI_CORPUS = {
   statusVocab: [
     { id: 'readable', label: '全文入库', desc: '已在站内接入逐篇阅读' },
     { id: 'partial', label: '残卷入藏', desc: '仅获部分卷次或残卷，影印件已随站入库' },
+    { id: 'excerpt', label: '选印入藏', desc: '仅获部分页面的选印件，影印件已随站入库' },
     { id: 'facsimile', label: '影印入藏', desc: '影印件已随站入库，可在线查阅与下载' },
     { id: 'absent', label: '未获', desc: '未获可入库文本' }
   ]

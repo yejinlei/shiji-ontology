@@ -1,4 +1,4 @@
-@@META@shiji-corpus@shiji_baiwen_tw.txt
+@@META@shiji-corpus@shiji_baiwen_cn.txt
 @@CH@sj001@五帝本纪
 
 黄帝者，少典之子，姓公孙，名曰轩辕。生而神灵，弱而能言，幼而徇齐，长而敦敏，成而聦明。
