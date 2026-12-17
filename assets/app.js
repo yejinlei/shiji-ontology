@@ -130,6 +130,10 @@ const SHIJI_APP = (function () {
             <h3>本体架构</h3>
             <p>4 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制四轴与七层抽象阶梯。</p>
           </a>
+          <a class="card sj-navcard" href="themes.html">
+            <h3>主题研究</h3>
+            <p>天人之际、通古今之变等八个思想史议题，据本文与三家注立说；附人物群像、十七役编年与世系结构。</p>
+          </a>
           <a class="card sj-navcard" href="series.html">
             <h3>系列串联</h3>
             <p>二十四史统一命名空间与跨史统一键；本书实体已落锚点，四史同指即自动挂接成图。</p>
@@ -461,9 +465,29 @@ const SHIJI_APP = (function () {
     const cqRows = o.competencyQuestions.map(q => `
       <tr><td class="sj-layer-id">${q.id}</td><td>${esc(q.q)}</td><td><span class="sj-dim">${esc(q.by)}</span></td></tr>`).join('');
 
-    const specRows = (o.instanceSpec && o.instanceSpec.fields)
-      ? Object.keys(o.instanceSpec.fields).map(k => `<tr><td><b>${esc(k)}</b></td><td>${esc(o.instanceSpec.fields[k])}</td></tr>`).join('')
-      : '';
+    const CLASS_LABEL = { Figure: '人物 Figure', Event: '事件 Event', Battle: '战役 Battle', Place: '地理 Place', Lineage: '世系 Lineage' };
+    const specFields = (o.instanceSpec && o.instanceSpec.fields) ? o.instanceSpec.fields : {};
+    const specSections = Object.keys(specFields).map(function (cls) {
+      const rows = specFields[cls].map(function (r) {
+        const req = r.req ? '<span class="sj-req">必填</span>' : '<span class="sj-dim">选填</span>';
+        return `<tr>
+          <td><code class="sj-code">${esc(r.k)}</code></td>
+          <td><span class="sj-type">${esc(r.t || '')}</span></td>
+          <td>${req}</td>
+          <td>${esc(r.def || '')}</td>
+        </tr>`;
+      }).join('');
+      return `<h3 class="sj-spec-class">${esc(CLASS_LABEL[cls] || cls)}<span class="sj-dim"> · ${specFields[cls].length} 字段</span></h3>
+        <table class="sj-table"><thead><tr><th>字段</th><th>类型</th><th>必选</th><th>说明</th></tr></thead>
+        <tbody>${rows}</tbody></table>`;
+    }).join('');
+
+    const specIntro = (o.instanceSpec && o.instanceSpec.note)
+      ? `<p class="sj-note">${esc(o.instanceSpec.note)}</p>` : '';
+    const specIdScheme = (o.instanceSpec && o.instanceSpec.idScheme)
+      ? `<p class="sj-note"><b>ID 规则：</b>${esc(o.instanceSpec.idScheme.pattern)}　例：${esc(o.instanceSpec.idScheme.example)}</p>` : '';
+    const specGlobalKey = (o.instanceSpec && o.instanceSpec.globalKey)
+      ? `<p class="sj-note"><b>跨史键：</b>${esc(o.instanceSpec.globalKey.pattern)}　例：${esc(o.instanceSpec.globalKey.example)}</p>` : '';
 
     el('main-content').innerHTML = `
       <section class="sj-block">
@@ -490,9 +514,10 @@ const SHIJI_APP = (function () {
         <tbody>${propRows}</tbody></table>
       </section>
 
-      ${specRows ? `<section class="sj-block">
+      ${specSections ? `<section class="sj-block">
         <h2 class="ink-title">实例字段规范（Instance Spec）</h2>
-        <table class="sj-table"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>${specRows}</tbody></table>
+        ${specIntro}${specIdScheme}${specGlobalKey}
+        <div class="sj-spec-sections">${specSections}</div>
       </section>` : ''}
 
       <section class="sj-block">
@@ -1288,7 +1313,205 @@ const SHIJI_APP = (function () {
       </section>`;
   }
 
+  /* ========================= 主题研究 ========================= */
+  /* 议题卡片据 themes.json 的学术论述渲染；群像/战争/世系虽来自同一份数据，
+   * 但成员姓名、年序、世系统计均由 build_themes.py 从实体库客观派生。
+   * 人物 / 事件点击复用实体档案卡（data-fig / data-ev 委托）。 */
+  function figChip(id) {
+    const f = IDX.fig.get(id);
+    return f ? `<span class="th-chip sj-jump" data-fig="${id}" title="${esc(f.id)}">${esc(f.name)}</span>` : '';
+  }
+  function evChip(id) {
+    const e = IDX.ev.get(id);
+    return e ? `<span class="th-chip th-chip-ev sj-jump" data-ev="${id}" title="${esc(e.id)}">${esc(e.name)}</span>` : '';
+  }
+  function chapterRef(cid) {
+    const c = IDX.ch.get(cid);
+    return c ? `<span class="th-chip th-chip-ch" title="${esc(c.id)}">《${esc(c.title)}》</span>` : '';
+  }
+
+  /* 事件类型分布：纯 Canvas 横向条形图（零依赖，配色沿用站点五体色） */
+  function drawKindBar(host, dist) {
+    const wrap = document.createElement('div');
+    wrap.className = 'th-bars';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'th-bars-canvas';
+    wrap.appendChild(canvas);
+    host.appendChild(wrap);
+    requestAnimationFrame(function () {
+      const cssW = wrap.clientWidth || 720;
+      const W = Math.round(cssW * 2), H = Math.max(40 * dist.length + 20, 120) * 2;
+      canvas.width = W; canvas.height = H;
+      canvas.style.width = (W / 2) + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      const cw = W / 2, rowH = (H / 2 - 20) / dist.length;
+      const max = Math.max.apply(null, dist.map(d => d.count));
+      const labelW = 64, padR = 48, barH = 18;
+      const colors = ['#8b0000', '#8b6914', '#0f6b52', '#1d4ed8', '#7c2d12', '#5b4636', '#4a4a4a', '#2f4f7a'];
+      ctx.font = '13px serif';
+      ctx.textBaseline = 'middle';
+      dist.forEach(function (d, i) {
+        const y = 10 + i * rowH + rowH / 2;
+        ctx.fillStyle = '#5b4636';
+        ctx.textAlign = 'right';
+        ctx.fillText(d.label, labelW - 8, y);
+        const x0 = labelW, w = (cw - labelW - padR) * d.count / max;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fillRect(x0, y - barH / 2, w, barH);
+        ctx.fillStyle = '#8b0000';
+        ctx.textAlign = 'left';
+        ctx.fillText(String(d.count), x0 + w + 6, y);
+      });
+    });
+  }
+
+  function renderThemes() {
+    if (!THEMES) {
+      el('main-content').innerHTML = '<section class="sj-block"><p class="sj-note">主题数据载入中；若直开本地文件，请改用 HTTP 访问或确认 data/shiji-themes.js 存在。</p></section>';
+      return;
+    }
+    const M = THEMES.meta;
+    const c = M.counts;
+
+    /* 议题导航 */
+    const nav = THEMES.themes.map((t, i) =>
+      `<a class="th-anchor" href="#${esc(t.id)}"><span class="th-anchor-no">${String(i + 1).padStart(2, '0')}</span>${esc(t.title.split('：')[0])}</a>`
+    ).join('');
+
+    /* 议题正文 */
+    const cards = THEMES.themes.map((t, i) => {
+      const paras = t.paras.map(p => `<p>${esc(p)}</p>`).join('');
+      const evi = (t.evidence || []).map(q => `<li>${esc(q)}</li>`).join('');
+      const refs = (t.refs || []).map(figChip).join('');
+      const evs = (t.evs || []).map(evChip).join('');
+      const chs = (t.chapters || []).map(chapterRef).join('');
+      return `
+      <article class="th-card" id="${esc(t.id)}">
+        <header class="th-card-head">
+          <span class="th-no">${String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="th-title">${esc(t.title)}</h3>
+            <p class="th-thesis">${esc(t.thesis)}</p>
+          </div>
+        </header>
+        <div class="th-body">${paras}</div>
+        ${evi ? `<div class="th-evidence"><b>原文据</b><ul>${evi}</ul></div>` : ''}
+        <div class="th-links">
+          ${refs ? `<div class="th-link-row"><span>相关人物</span><div>${refs}</div></div>` : ''}
+          ${evs ? `<div class="th-link-row"><span>相关事件</span><div>${evs}</div></div>` : ''}
+          ${chs ? `<div class="th-link-row"><span>本证篇目</span><div>${chs}</div></div>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+
+    /* 人物群像：按 role 分组 */
+    const groupHtml = THEMES.groups.map(g => {
+      const chips = g.members.map(m =>
+        `<span class="th-chip sj-jump" data-fig="${m.id}" title="${esc(m.id)}">${esc(m.name)}</span>`).join('');
+      return `<div class="th-group">
+        <div class="th-group-head"><b>${esc(g.title)}</b><span class="th-group-count">${g.count} 人</span></div>
+        <p class="th-group-intro">${esc(g.intro)}</p>
+        <div class="th-group-chips">${chips}</div>
+      </div>`;
+    }).join('');
+
+    /* 战争长编 */
+    const battleRows = THEMES.battles.map(b => `
+      <tr>
+        <td class="th-year">${esc(b.year)}</td>
+        <td>${b.eventId ? `<span class="sj-jump th-evlink" data-ev="${b.eventId}">${esc(b.name)}</span>` : esc(b.name)}</td>
+        <td>${esc(b.placeName || '—')}</td>
+        <td class="th-result">${esc(b.result || '—')}</td>
+      </tr>`).join('');
+
+    /* 王朝世系（ancestor 为人物 ID，转姓名） */
+    const lnRows = THEMES.lineages.map(l => {
+      const anc = l.ancestor ? (IDX.fig.get(l.ancestor) ? IDX.fig.get(l.ancestor).name : l.ancestor) : '—';
+      return `
+      <tr>
+        <td><b>${esc(l.name)}</b></td>
+        <td>${esc(l.polity || '—')}</td>
+        <td>${esc(anc)}</td>
+        <td>${l.members} 人</td>
+        <td class="sj-dim">${esc(l.note || '')}</td>
+      </tr>`;
+    }).join('');
+
+    const method = M.method.map(x => `<li>${esc(x)}</li>`).join('');
+
+    el('main-content').innerHTML = `
+      <section class="sj-block th-hero">
+        <h2 class="ink-title">${esc(M.title)}</h2>
+        <p class="sj-note">${esc(M.subtitle)}</p>
+        <div class="sj-stats">
+          <div class="stat-pill"><b>${c.themes}</b><span>思想议题</span></div>
+          <div class="stat-pill"><b>${c.figures}</b><span>库内人物</span></div>
+          <div class="stat-pill"><b>${c.events}</b><span>大事</span></div>
+          <div class="stat-pill"><b>${c.battles}</b><span>战役</span></div>
+          <div class="stat-pill"><b>${c.lineages}</b><span>世系</span></div>
+        </div>
+        <nav class="th-nav">${nav}</nav>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">议题：司马迁的八个核心追问</h2>
+        ${cards}
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">事件类型分布</h2>
+        <p class="sj-note">库内 ${c.events} 件大事按本体 eventKind 词表统计；战争与嗣统两类最密，正见三千年"国之大事在祀与戎"。</p>
+        <div id="th-kind-host"></div>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">人物群像：十五类入史者</h2>
+        <p class="sj-note">依本体身份词表自动分组，点击姓名可开人物档案卡；分组口径即《史记》列传的社会覆盖面。</p>
+        <div class="th-groups">${groupHtml}</div>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">战争长编：十七役编年</h2>
+        <table class="sj-table">
+          <thead><tr><th>时间</th><th>战役</th><th>地</th><th>结局</th></tr></thead>
+          <tbody>${battleRows}</tbody>
+        </table>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">王朝世系：二十家</h2>
+        <table class="sj-table">
+          <thead><tr><th>世系</th><th>国 / 朝</th><th>始祖或首封</th><th>入谱</th><th>说明</th></tr></thead>
+          <tbody>${lnRows}</tbody>
+        </table>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">方法与依据</h2>
+        <ul class="th-method">${method}</ul>
+        <p class="sj-dim">${esc(M.sourceNote)}</p>
+      </section>`;
+
+    drawKindBar(document.getElementById('th-kind-host'), THEMES.eventKindDist);
+
+    if (!thBound) {
+      thBound = true;
+      el('main-content').addEventListener('click', function (e) {
+        const figEl = e.target.closest('[data-fig]');
+        if (figEl) { openFigureCard(figEl.dataset.fig); return; }
+        const evEl = e.target.closest('[data-ev]');
+        if (evEl) { openEventCard(evEl.dataset.ev); }
+      });
+    }
+  }
+  let thBound = false;
+
   /* ========================= 数据加载（JSON 主数据源 / JS 兜底） ========================= */
+  /* 主题研究数据（独立于五件套，缺失时主题页退化为空态） */
+  let THEMES = (typeof window !== 'undefined' && window.SHIJI_THEMES)
+    ? window.SHIJI_THEMES : null;
+
   async function loadJson() {
     if (typeof fetch !== 'function') return;
     const J = './data/json/';
@@ -1305,6 +1528,12 @@ const SHIJI_APP = (function () {
       SERIES = res[4];
       IDX = buildIdx();
     } catch (e) { /* 保留全局兜底数据 */ }
+    try {
+      if (typeof fetch === 'function' && !THEMES) {
+        const r = await fetch(J + 'themes.json');
+        if (r.ok) THEMES = await r.json();
+      }
+    } catch (e) { /* 主题兜底缺失时主题页显示空态 */ }
   }
 
   /* ========================= 入口 ========================= */
@@ -1315,6 +1544,7 @@ const SHIJI_APP = (function () {
     else if (page === 'ontology') renderOntology();
     else if (page === 'corpus') renderCorpus();
     else if (page === 'series') renderSeries();
+    else if (page === 'themes') renderThemes();
   }
 
   async function boot(page) {
