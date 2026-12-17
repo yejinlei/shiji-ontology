@@ -697,3 +697,13 @@ blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
   .ref-parallel { grid-template-columns: 1fr; }
   .ref-layer-tag { min-width: 0; }
 }
+
+/* ============ 关系图谱（力导向） ============ */
+.sj-net-wrap { position: relative; border: 1px solid #c9b896; border-radius: 6px; background: #fffdf8; padding: 8px; }
+.sj-net-wrap .relnet-chart { width: 100%; height: 560px; display: block; }
+.sj-net-tip { min-height: 22px; font-size: 12.5px; color: #5a3a1a; padding: 8px 4px 2px; }
+.sj-net-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 4px; border-top: 1px dashed #e8dcc2; margin-top: 6px; }
+.sj-net-key { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #5a3a1a; }
+.sj-net-key i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.sj-dim-card { opacity: .72; }
+@media (max-width: 760px) { .sj-net-wrap .relnet-chart { height: 420px; } }

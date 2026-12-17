@@ -8,9 +8,10 @@
 
 - `index.html` 导论·总览：版本体系、五体结构、实体规模
 - `chapters.html` 篇目·五体：130 篇分类浏览（本纪 / 表 / 书 / 世家 / 列传）
-- `entities.html` 实体·索引：人物、事件、战役、地理、世系、跨史书对照，点开即看档案卡
+- `entities.html` 实体·索引：人物、关系图谱、事件、战役、地理、世系、跨史书对照，点开即看档案卡；「关系图谱」子页以力导向呈现 245 人的亲缘与事功网络，点节点即开档案卡
 - `corpus.html` 版本阅读：百三十篇（另附序例 7 篇）逐篇阅读，仿《世说新语》本体论的版本阅读版式——子页签分「全本阅读器 / 百三十篇目录 / 版本源流与入藏状况」；正文四态单选（繁体白文 / 简体白文 / 白话今译 / 简白对照），另设 Kanripo 校本（繁、简二本）与序例七篇、影印·考订资料入口；三家注（集解·索隐·正义）可叠加按家显隐；配篇目/人物/事件检索与单篇前后翻篇
 - `ontology.html` 本体架构：4 轴 × 7 层 + 类 + 对象属性 + 实例字段规范 + 能力问题
+- `series.html` 系列串联：二十四史统一命名空间、跨史统一键（`sameAs` 锚点）落键统计、篇目级跨史对照、时代重叠说明
 
 ## 目录结构
 
@@ -21,6 +22,7 @@ shiji-ontology/
 ├── corpus.html                    版本阅读（多版本对读）
 ├── entities.html
 ├── ontology.html
+├── series.html                     系列串联（二十四史跨史聚合）
 ├── corpus/texts/                  整卷正文（供整卷下载与离线对照）
 │   ├── shiji_baiwen_tw.txt        白文本（维基文库本，繁体 130 篇）
 │   ├── shiji_baiwen_cn.txt        白文本·简体（130 篇，繁转简）
@@ -37,7 +39,7 @@ shiji-ontology/
 │   └── D_影印善本/                史记索隐 7 册 · 史记志疑 24 册 · 史记探源 5 册
 ├── assets/
 │   ├── style.css                  古籍风样式（米黄底 / 褐色双线 / 朱红点缀）
-│   ├── app.js                     五页渲染逻辑（SHIJI_APP）
+│   ├── app.js                     六页渲染逻辑（SHIJI_APP：含力导向关系图谱与异步 JSON 加载）
 │   └── vendor/opencc-t2cn.js      OpenCC 繁转简（Apache-2.0）
 └── data/
     ├── shiji-ontology-schema.js   本体规范（SHIJI_ONTOLOGY）
@@ -46,7 +48,11 @@ shiji-ontology/
     ├── shiji-figures-2.js         人物卷二 战国—秦（sjp080–sjp148）
     ├── shiji-figures-3.js         人物卷三 秦末—西汉（sjp149–sjp245）
     ├── shiji-events.js            事件 + 战役 + 地理 + 世系 + 跨史对照
-    └── shiji-corpus-manifest.js   语料清单（SHIJI_CORPUS：入库正文 + 影印资料）
+    ├── shiji-corpus-manifest.js   语料清单（SHIJI_CORPUS：入库正文 + 影印资料）
+    └── json/                      JSON 主数据源（页面经 fetch 加载；data/*.js 为同源离线兜底副本）
+        ├── schema.json  catalog.json
+        ├── figures.json  events.json
+        └── series.json            二十四史统一命名空间、跨史槽位与重叠说明
 ```
 
 ## 正文语料
@@ -84,6 +90,8 @@ python3 -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```
 
+> 数据层经 `fetch` 加载 JSON，请以 HTTP 服务打开；直接 `file://` 打开时页面会回退到 `data/*.js` 离线副本，功能可用、`sameAs` 等增强字段除外。
+
 ## 部署到 GitHub Pages
 
 1. 推送本目录到 `main` 分支；
@@ -96,10 +104,14 @@ python3 -m http.server 8080
 - **主干** `shiji-data.js`：12 种版本谱系、五体（12/10/8/30/70）、130 篇篇目。
 - **人物** 245 位：按时代分三卷；每位含身分、生卒、籍贯、出处篇目（role 分 main / support / minor）、亲属、关系、事件与跨史书对照。
 - **事件** 63 起、**战役** 17 场、**地理** 35 处、**世系** 20 系、**跨史书对照** 10 组。
+- **跨史统一键** `sameAs`：人物 / 事件 / 战役 / 地理 / 世系五类共 380 项实体全部落键（245 + 63 + 17 + 35 + 20），键值即 `globalKey`。
+- **数据分层**：`data/json/*.json` 为唯一真源，页面经 `fetch` 加载；`data/*.js` 为同源离线兜底副本（由 `research/export_data.js` 生成），供 `file://` 直开与校验脚本使用。
 
 ## 跨史书统一命名空间
 
-实体全局锚点用 `globalKey`，形如 `figure:xiangyu`、`event:hongmenyan`、`battle:gaixia`；史书前缀 `sj_`（史记）、`hs_`（汉书）、`hhs_`（后汉书）、`sgz_`（三国志）。`sameAs` 声明同人，`crossBookRef` 与 `crossBookMap` 记录他书对应篇目，`seriesSlot` 标明本史在系列中的次序——后续《汉书》《后汉书》《三国志》按同一规范接入即可整串成「二十四史深度本体论」。
+实体全局锚点用 `globalKey`，形如 `figure:xiangyu`、`event:hongmenyan`、`battle:gaixia`，并以同值 `sameAs` 声明跨史统一键；史书前缀 `sj_`（史记）、`hs_`（汉书）、`hhs_`（后汉书）、`sgz_`（三国志），槽位与重叠说明见 `data/json/series.json`。`crossRefs` 记录他书对应篇目，`crossBookMap` 记录篇目级对照。四史共用同一套坐标与键，他史同指实体引用同键即自动挂接成图。
+
+《史记》叙事下限止于汉武帝太初年间，与《后汉书》《三国志》人物无时代重叠；可跨史同指者主要是与《汉书》对应的秦末至西汉人物，及同名地名与制度，故 `sameAs` 为锚点声明（他史子站建成即合并节点），而非对他书实体的引用。
 
 ## 实体 ID 规范
 
