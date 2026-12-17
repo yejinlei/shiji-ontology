@@ -515,7 +515,7 @@ const SHIJI_APP = (function () {
     ['sjz07', '補史記・三皇本紀']
   ];
 
-  const BODY_MODE_LABEL = { fan: '繁体白文', jian: '简体白文', baihua: '白话今译', parallel: '简白对照', kanripo: 'Kanripo 校本' };
+  const BODY_MODE_LABEL = { fan: '繁体白文', jian: '简体白文', baihua: '白话今译', parallel: '简白对照', kanripo: 'Kanripo 校本', kanripo_cn: 'Kanripo 校本·简' };
   const BODY_MODES = ['fan', 'jian', 'baihua', 'parallel'];
 
   /* ---- 阅读状态（正文四态单选 + 三家注可叠加 + 面板，localStorage 持久化） ---- */
@@ -551,7 +551,7 @@ const SHIJI_APP = (function () {
       else if (k === 't') { refState.tab = (v === 'catalog' || v === 'editions') ? v : 'reader'; }
       else if (k === 'panel') { refState.panel = (v === 'appendix' || v === 'materials') ? v : ''; }
       else if (k === 'ed') {
-        const map = { baiwen: 'fan', baiwen_cn: 'jian', zh: 'baihua', kanripo: 'kanripo' };
+        const map = { baiwen: 'fan', baiwen_cn: 'jian', zh: 'baihua', kanripo: 'kanripo', kanripo_cn: 'kanripo_cn' };
         if (map[v]) refState.body = map[v];
         else if (v === 'sanjiazhu') { refState.body = 'fan'; refState.houses = { jj: true, sy: true, zy: true }; }
         else if (v === 'sanjiazhu_cn') { refState.body = 'jian'; refState.houses = { jj: true, sy: true, zy: true }; }
@@ -717,6 +717,7 @@ const SHIJI_APP = (function () {
     const any = refAnyHouse(houses);
     if (isApp) return [mode === 'fan' ? 'sanjiazhu' : 'sanjiazhu_cn'];
     if (mode === 'kanripo') return ['kanripo'];
+    if (mode === 'kanripo_cn') return ['kanripo_cn'];
     if (mode === 'baihua') return ['zh'];
     if (mode === 'parallel') return [any ? 'sanjiazhu_cn' : 'baiwen_cn', 'zh'];
     if (mode === 'jian') return [any ? 'sanjiazhu_cn' : 'baiwen_cn'];
@@ -922,7 +923,7 @@ const SHIJI_APP = (function () {
       + REF_HOUSES.map(function (h) {
         const dis = !housesApply, on = refState.houses[h.k];
         return '<button class="ref-layer-btn' + (on && !dis ? ' on' : '') + '" data-house="' + h.k + '"'
-          + (dis ? ' disabled aria-disabled="true" title="白话今译／Kanripo 校本为独立无注本，切回原文态即可按家显示注文"' : '')
+          + (dis ? ' disabled aria-disabled="true" title="白话今译／Kanripo 校本（繁简）为独立无注本，切回原文态即可按家显示注文"' : '')
           + '>' + h.label + '</button>';
       }).join('')
       + '</div><span class="ref-layer-note">' + (housesApply
@@ -930,6 +931,7 @@ const SHIJI_APP = (function () {
         : '当前「' + BODY_MODE_LABEL[refState.body] + '」为独立无注本，注疏开关暂不生效') + '</span></div>'
       + '<div class="ref-layer-row"><span class="ref-layer-tag">参校本 · 附录与资料</span><div class="ref-layer-group">'
       + '<button class="ref-layer-btn' + (refState.body === 'kanripo' ? ' on' : '') + '" data-body="kanripo">Kanripo 校本</button>'
+      + '<button class="ref-layer-btn' + (refState.body === 'kanripo_cn' ? ' on' : '') + '" data-body="kanripo_cn">Kanripo 校本·简</button>'
       + '<button class="ref-layer-btn' + (refState.panel === 'appendix' ? ' on' : '') + '" data-panel="appendix">序例七篇</button>'
       + '<button class="ref-layer-btn' + (refState.panel === 'materials' ? ' on' : '') + '" data-panel="materials">影印·考订资料</button>'
       + '</div></div>'
@@ -1010,16 +1012,26 @@ const SHIJI_APP = (function () {
         + '</div>';
     }).join('');
     const rows = SHIJI_DATA.editions.map(function (e) {
-      return '<tr><td><b>' + esc(e.name) + '</b></td><td>' + esc(e.role || '') + '</td><td>' + esc(e.dynasty || e.publisher || '') + (e.year ? ' ' + e.year : '') + '</td><td>' + esc(e.note || '') + '</td></tr>';
+      const h = ED_HOST[e.id] || 'listed';
+      return '<tr><td><b>' + esc(e.name) + '</b></td><td>' + esc(e.role || '') + '</td><td>' + esc(e.dynasty || e.publisher || '') + (e.year ? ' ' + e.year : '') + '</td><td>' + esc(ED_HOST_LABEL[h] || h) + '</td><td>' + esc(e.note || '') + '</td></tr>';
     }).join('');
     return '<div class="ancient-border ref-panel">'
-      + '<h2 class="ink-title">文本版本 · 站内可读六种</h2>'
-      + '<p class="sj-note">繁体白文、简体白文、白话今译、Kanripo 校本，及「三家注」（集解·索隐·正义）合编本繁体与简体二本；底本仍以中华书局点校本《史记》修订本（2014）为准。</p>'
+      + '<h2 class="ink-title">文本版本 · 站内可读七种</h2>'
+      + '<p class="sj-note">繁体白文、简体白文、白话今译，Kanripo 校本繁体与简体二本，及「三家注」（集解·索隐·正义）合编本繁体与简体二本，凡七本；底本仍以中华书局点校本《史记》修订本（2014）为准。</p>'
       + '<div class="card-grid">' + cards + '</div>'
-      + '<h2 class="ink-title" style="margin-top:26px;">版本总表（校勘依据）</h2>'
-      + '<table class="sj-table"><thead><tr><th>版本</th><th>性质</th><th>时代/刊者</th><th>说明</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<h2 class="ink-title" style="margin-top:26px;">版本谱系总表（性质 · 入藏 · 出处）</h2>'
+      + '<p class="sj-note">下表为版本谱系与入藏状况：影印入藏者可就地查阅原件，「仅列目」者因在版权或未获可入库件而暂缺。本站尚未逐篇比勘异文，故以版本谱系与入藏为限，不标作「校勘依据」。</p>'
+      + '<table class="sj-table"><thead><tr><th>版本</th><th>性质</th><th>时代/刊者</th><th>入藏</th><th>说明</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '</div>';
   }
+
+  /* ---- 版本谱系 · 入藏状态（与语料清单的影印资料口径对齐） ---- */
+  const ED_HOST = {
+    revised2014: 'listed', jiaoben1959: 'listed', jinling: 'listed', huangshanfu: 'listed',
+    jingyou: 'listed', baina: 'listed', pinglin: 'facsimile', japanese: 'listed',
+    dunhuang: 'listed', kaozheng: 'absent', jinzhu: 'absent', sanquan: 'listed'
+  };
+  const ED_HOST_LABEL = { readable: '全文入库', facsimile: '影印入藏', listed: '仅列目', absent: '未获' };
 
   /* ---- 子页签分发 ---- */
   function renderRefTab() {
@@ -1043,7 +1055,7 @@ const SHIJI_APP = (function () {
       + '<div class="subtabs" id="ref-tabs">'
       + '<button class="subtab' + (refState.tab === 'reader' ? ' active' : '') + '" data-tab="reader">📖 全本阅读器（' + total + ' 篇 · 繁/简/白话/三家注）</button>'
       + '<button class="subtab' + (refState.tab === 'catalog' ? ' active' : '') + '" data-tab="catalog">📑 百三十篇目录（五体）</button>'
-      + '<button class="subtab' + (refState.tab === 'editions' ? ' active' : '') + '" data-tab="editions">📚 版本源流与校勘依据</button>'
+      + '<button class="subtab' + (refState.tab === 'editions' ? ' active' : '') + '" data-tab="editions">📚 版本源流与入藏状况</button>'
       + '</div>'
       + '<div id="ref-host"></div>'
       + '</section>';
