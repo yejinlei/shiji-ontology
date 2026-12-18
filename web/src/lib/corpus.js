@@ -103,6 +103,43 @@ export function refSplitNotes(text) {
   return segs;
 }
 
+/* ---- 简白对照左栏：三家注夹注本提纯为「干净简体白文 + 段下注疏」 ----
+ * 与右栏白话态形式统一：正文不再内联高亮注文，注文全部收到段下注卡。
+ * 返回与 blocks 同构的数组：p/q 块得 plain 文本与 notes[{h,body}]；
+ * 整段皆注（提纯后无正文）的块，其注并入前一正文段，避免空段；t 表体保持 HTML 按家过滤。 */
+export function refPurifyRows(unit, houses) {
+  const rows = [];
+  const pushNotes = (notes) => {
+    if (!notes || !notes.length) return;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      if (rows[i].kind === 'p' || rows[i].kind === 'q') { rows[i].notes.push(...notes); return; }
+    }
+  };
+  (unit.blocks || []).forEach((b) => {
+    if (b.t === 't') {
+      rows.push({ kind: 't', html: refTableHtml(b.v, houses) });
+      return;
+    }
+    let plain = '';
+    const notes = [];
+    refSplitNotes(b.v).forEach((s) => {
+      if (s.p != null) plain += s.p;
+      else if (s.mark != null) plain += s.mark;
+      else notes.push({ h: s.note.k, t: s.note.body });
+    });
+    plain = plain.replace(/[ \t\r\u3000]+/g, '').trim();
+    const isOrphan = !plain
+      || /^(礼云|正义云|正義云|集解|索隱|索隐|正義|正义|案[:：])/.test(plain)
+      || /^太史公曰[:：]?$/.test(plain);
+    if (isOrphan) {
+      pushNotes(notes);
+      return;
+    }
+    rows.push({ kind: b.t === 'q' ? 'q' : 'p', text: plain, notes });
+  });
+  return rows;
+}
+
 /* ---- 十表表体（HTML 表格）内的注文按家过滤：逐个文本节点改写，不动标签结构 ---- */
 export function refTableHtml(html, houses) {
   try {

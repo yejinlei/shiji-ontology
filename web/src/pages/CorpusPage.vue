@@ -6,13 +6,14 @@ import { ref, reactive, computed, watch, onMounted, onUnmounted, shallowRef } fr
 import TopNav from '../components/TopNav.vue';
 import AppFooter from '../components/AppFooter.vue';
 import BlockList from '../components/BlockList.vue';
+import ParallelRows from '../components/ParallelRows.vue';
 import ArchiveOverlay from '../components/ArchiveOverlay.vue';
 import { loadCore, buildIdx } from '../lib/data.js';
 import { BODY_LABEL, BODY_ORDER, BODY_COLOR, termLabels } from '../lib/labels.js';
 import {
   REF_HOUSES, SJZ_UNITS, BODY_MODE_LABEL, BODY_MODES,
   refHousesApply, refEditionIds, refCountChars, refTableHtml, refHouseKeys, refAnyHouse,
-  loadCorpusManifest, loadCorpusUnit, loadChapterNotes, buildRefSeq,
+  loadCorpusManifest, loadCorpusUnit, loadChapterNotes, buildRefSeq, refPurifyRows,
 } from '../lib/corpus.js';
 
 const REF_LS = 'shiji_ref_reader_v1';
@@ -195,8 +196,12 @@ async function loadReader() {
     const hints = [];
     if (isApp) {
       hints.push('附录·序例七篇无独立白文本，此处径以完整三家注本（集解·索隐·正义）呈现。');
-    } else if (ann && nSel > 0 && nSel < 3) {
+    } else if (ann && nSel > 0 && nSel < 3 && mode !== 'parallel') {
       hints.push('三家注本中注文与正文交错编排、原书未加分隔：收起某家时，该家所辖段落内的文字（含夹带的正文）会一并收起。欲读完整白文，可切到「繁体白文」「简体白文」，或把三家一齐点开。');
+    } else if (mode === 'parallel' && nSel > 0) {
+      hints.push('简白对照下两栏形式一致：左为纯净简体原文、右为现代白话，三家注均收在<strong>段下注疏卡</strong>——左卡是文言原注、右卡是白话今译，按上方集解·索隐·正义开关显隐，不再插入正文。');
+    } else if (mode === 'parallel') {
+      hints.push('左为纯净简体原文、右为现代白话，逐段对照；打开上方集解·索隐·正义任一开关，段下即出现对应注疏卡（左文言原注、右白话今译）。');
     } else if (isBh) {
       hints.push('当前为本站白话今译；每一段之下按家嵌入该处注疏的<strong>白话今译</strong>，点开「原注」可对照三家注文言原文。三家注开关在此态下控制白话注的显隐，与原文态各自独立。');
     } else if (nSel > 0 && !apply) {
@@ -221,11 +226,19 @@ async function loadReader() {
     view.next = (i >= 0 && i < seq.value.length - 1) ? seq.value[i + 1] : null;
 
     if (mode === 'parallel' && !isApp) {
+      /* 两栏形式统一：均为「纯净正文 + 段下注疏卡」。左栏三家注夹注本现场提纯，
+       * 注文收到段下（文言原注）；右栏白话用按段今注（白话今译 + 原注展开）。 */
+      const zhRows = zhC ? zhC.blocks.map((b, i) => ({
+        kind: b.t,
+        text: b.v,
+        html: null,
+        notes: (notesMap && notesMap[i]) ? notesMap[i] : [],
+      })) : null;
       view.parallel = {
         ann,
         nSel,
-        src: buildBlocks(c, useHouses, false, null),
-        zh: zhC ? buildBlocks(zhC, (notesMap ? hs : {}), false, notesMap) : null,
+        srcRows: refPurifyRows(c, hs),
+        zhRows,
       };
       view.blocks = [];
     } else {
@@ -465,12 +478,23 @@ onUnmounted(() => { if (onHashChange) window.removeEventListener('hashchange', o
 
               <div v-if="view.mode === 'parallel' && view.parallel" class="ref-parallel">
                 <div class="ref-pcol ref-pcol-src">
-                  <div class="ref-pcol-h">简体原文<span v-if="view.parallel.ann && view.parallel.nSel">（三家注）</span></div>
-                  <BlockList :blocks="view.parallel.src" />
+                  <div class="ref-pcol-h">简体原文<span v-if="view.parallel.nSel">（三家注：{{ view.parallel.nSel }} 家）</span></div>
+                  <ParallelRows
+                    v-if="view.parallel.srcRows && view.parallel.srcRows.length"
+                    :rows="view.parallel.srcRows"
+                    :houses="houses"
+                    variant="src"
+                  />
+                  <div v-else class="ref-layer-empty">本篇原文暂缺。</div>
                 </div>
                 <div class="ref-pcol ref-pcol-zh">
-                  <div class="ref-pcol-h">现代白话（本站今译）</div>
-                  <BlockList v-if="view.parallel.zh" :blocks="view.parallel.zh" />
+                  <div class="ref-pcol-h">现代白话（本站今译）<span v-if="view.parallel.nSel">（注疏今译随开关）</span></div>
+                  <ParallelRows
+                    v-if="view.parallel.zhRows && view.parallel.zhRows.length"
+                    :rows="view.parallel.zhRows"
+                    :houses="houses"
+                    variant="zh"
+                  />
                   <div v-else class="ref-layer-empty">本篇白话今译暂缺。</div>
                 </div>
               </div>
