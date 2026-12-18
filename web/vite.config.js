@@ -12,24 +12,27 @@ const MIME = {
   '.geojson': 'application/json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 /**
- * 开发期把 /data/* 映射到站点根的 data/ 目录。
- * 生产构建时页面本身就在站点根，相对路径 ./data/json/ 直接命中，无需该插件。
+ * 开发期把 /data/* 与 /corpus/* 映射到站点根的同名目录。
+ * 只读映射，不写盘；生产构建时页面本身就在站点根，相对路径直接命中，无需该插件。
  */
-function siteDataPlugin() {
+function siteStaticPlugin() {
   return {
-    name: 'shiji-site-data',
+    name: 'shiji-site-static',
     configureServer(server) {
-      const root = join(site, 'data');
-      server.middlewares.use('/data', (req, res, next) => {
-        const rel = decodeURIComponent((req.url || '/').split('?')[0]);
-        const file = normalize(join(root, rel));
-        if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return next();
-        res.setHeader('Content-Type', MIME[extname(file)] || 'application/octet-stream');
-        res.setHeader('Cache-Control', 'no-store');
-        createReadStream(file).pipe(res);
+      ['data', 'corpus'].forEach((dir) => {
+        const root = join(site, dir);
+        server.middlewares.use('/' + dir, (req, res, next) => {
+          const rel = decodeURIComponent((req.url || '/').split('?')[0]);
+          const file = normalize(join(root, rel));
+          if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return next();
+          res.setHeader('Content-Type', MIME[extname(file)] || 'application/octet-stream');
+          res.setHeader('Cache-Control', 'no-store');
+          createReadStream(file).pipe(res);
+        });
       });
     },
   };
@@ -37,7 +40,7 @@ function siteDataPlugin() {
 
 export default defineConfig({
   base: './',
-  plugins: [vue(), siteDataPlugin()],
+  plugins: [vue(), siteStaticPlugin()],
   build: {
     // 产物直接落站点根，覆盖同名页面；不清理，以免误删老页面与 assets/
     outDir: site,
@@ -53,6 +56,8 @@ export default defineConfig({
         series: resolve(here, 'series.html'),
         themes: resolve(here, 'themes.html'),
         map: resolve(here, 'map.html'),
+        corpus: resolve(here, 'corpus.html'),
+        cq: resolve(here, 'cq.html'),
       },
       output: {
         // 固定文件名，重复构建覆盖而非堆积带 hash 的历史产物
