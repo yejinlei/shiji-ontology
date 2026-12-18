@@ -555,7 +555,7 @@ const SHIJI_APP = (function () {
      附录·序例七篇恒以三家注合编本呈现，恒可显示。 */
   function refHousesApply(mode, chapter) {
     if (/^sjz/.test(chapter)) return true;
-    return mode === 'fan' || mode === 'jian' || mode === 'parallel';
+    return mode === 'fan' || mode === 'jian' || mode === 'parallel' || mode === 'baihua';
   }
 
   /* ---- 附录·序例七篇（仅三家注合编本增收） ---- */
@@ -698,6 +698,39 @@ const SHIJI_APP = (function () {
     if (last < text.length) segs.push({ p: text.slice(last) });
     return segs;
   }
+
+  /* ---- 白话注疏（三家注今译，按篇自 data/notes/chapters/<篇id>.json 拉取） ---- */
+  const NOTES_CACHE = {};
+  function loadChapterNotes(chapter) {
+    if (Object.prototype.hasOwnProperty.call(NOTES_CACHE, chapter)) return Promise.resolve(NOTES_CACHE[chapter]);
+    if (/^sjz/.test(chapter)) { NOTES_CACHE[chapter] = null; return Promise.resolve(null); }
+    const url = 'data/notes/chapters/' + chapter + '.json';
+    return fetch(url).then(function (res) { return res.ok ? res.json() : null; }).then(function (o) {
+      NOTES_CACHE[chapter] = (o && o.notes) ? o.notes : null;
+      return NOTES_CACHE[chapter];
+    }).catch(function () { NOTES_CACHE[chapter] = null; return null; });
+  }
+  function refHouseLabel(k) {
+    const h = REF_HOUSES.filter(function (x) { return x.k === k; })[0];
+    return h ? h.label : k;
+  }
+  /* 段落下方的注疏块：先按开关过滤家别，白话今译常显，文言原注可折叠 */
+  function refNoteBoxHtml(items, houses) {
+    if (!items || !items.length) return '';
+    const sel = items.filter(function (x) { return houses && houses[x.h]; });
+    if (!sel.length) return '';
+    const list = sel.map(function (x) {
+      const tr = (x.tr && x.tr.replace(/\s+/g, '')) ? x.tr : '（此条注本站未作今译）';
+      return '<div class="rd-bnote rd-bn-' + x.h + '">'
+        + '<span class="rd-bn-label">' + esc(refHouseLabel(x.h)) + '</span>'
+        + '<div class="rd-bn-body"><div class="rd-bn-zh">' + esc(tr) + '</div>'
+        + (x.t ? '<details class="rd-bn-src"><summary>原注</summary><div>' + esc(x.t) + '</div></details>' : '')
+        + '</div></div>';
+    }).join('');
+    return '<div class="rd-notebox"><div class="rd-notebox-h">注疏 · 白话今译'
+      + '<button class="rd-nb-toggle" type="button" aria-expanded="true">收起</button></div>'
+      + '<div class="rd-nb-list">' + list + '</div></div>';
+  }
   function refParaHtml(text, houses) {
     return refSplitNotes(text).map(function (s) {
       if (s.p != null) return esc(s.p);
@@ -739,11 +772,14 @@ const SHIJI_APP = (function () {
       return root.innerHTML;
     } catch (e) { return html; }
   }
-  function refBlocksHtml(unit, houses, plain) {
-    return unit.blocks.map(function (b) {
-      if (b.t === 'q') return '<blockquote class="rd-quote">' + (plain ? esc(b.v) : refParaHtml(b.v, houses)) + '</blockquote>';
-      if (b.t === 't') return '<div class="rd-table-wrap">' + (plain ? b.v : refTableHtml(b.v, houses)) + '</div>';
-      return '<p>' + (plain ? esc(b.v) : refParaHtml(b.v, houses)) + '</p>';
+  function refBlocksHtml(unit, houses, plain, notesMap) {
+    return unit.blocks.map(function (b, i) {
+      let base;
+      if (b.t === 'q') base = '<blockquote class="rd-quote">' + (plain ? esc(b.v) : refParaHtml(b.v, houses)) + '</blockquote>';
+      else if (b.t === 't') base = '<div class="rd-table-wrap">' + (plain ? b.v : refTableHtml(b.v, houses)) + '</div>';
+      else base = '<p>' + (plain ? esc(b.v) : refParaHtml(b.v, houses)) + '</p>';
+      if (notesMap) base += refNoteBoxHtml(notesMap[i], houses);
+      return base;
     }).join('');
   }
 
@@ -784,7 +820,9 @@ const SHIJI_APP = (function () {
     const isApp = /^sjz/.test(chapter);
     const ids = refEditionIds(mode, houses, chapter);
     host.innerHTML = '<div class="rd-loading">正在载入《' + esc(meta.title) + '》…</div>';
-    Promise.all(ids.map(function (id) { return loadCorpusUnit(id, chapter); })).then(function (res) {
+    const notesP = ((mode === 'baihua' || mode === 'parallel') && !isApp) ? loadChapterNotes(chapter) : Promise.resolve(null);
+    Promise.all([Promise.all(ids.map(function (id) { return loadCorpusUnit(id, chapter); })), notesP]).then(function (r) {
+      const res = r[0], notes = r[1];
       const c = res[0], zhC = res[1] || null;
       if (!c) { host.innerHTML = '<div class="empty-state"><p>该篇在本版本文本中暂缺。</p></div>'; return; }
       const ann = (ids[0] === 'sanjiazhu' || ids[0] === 'sanjiazhu_cn');
@@ -794,19 +832,25 @@ const SHIJI_APP = (function () {
       const chars = refCountChars(c, useHouses);
       const ed = (CORPUS.texts || []).find(function (t) { return t.id === ids[0]; }) || {};
       const housesApply = refHousesApply(mode, chapter);
+      const isBh = (mode === 'baihua') || (mode === 'parallel' && !ann);
       const noteLabel = !housesApply ? '无注疏'
         : (isApp ? '三家注全编'
-          : (nSel ? '三家注：' + REF_HOUSES.filter(function (h) { return houses[h.k]; }).map(function (h) { return h.label; }).join('·') : '白文无注'));
+          : (nSel ? (isBh ? '白话注：' : '三家注：') + REF_HOUSES.filter(function (h) { return houses[h.k]; }).map(function (h) { return h.label; }).join('·') : (isBh ? '白话无注' : '白文无注')));
 
+      let notesMap = null;
+      if (notes && notes.length) {
+        notesMap = {};
+        notes.forEach(function (x) { (notesMap[x.b] = notesMap[x.b] || []).push(x); });
+      }
       let article = '';
       if (mode === 'parallel' && !isApp) {
         article = '<div class="ref-parallel">'
           + '<div class="ref-pcol ref-pcol-src"><div class="ref-pcol-h">简体原文' + (ann && nSel ? '（三家注）' : '') + '</div>' + refBlocksHtml(c, useHouses, false) + '</div>'
           + '<div class="ref-pcol ref-pcol-zh"><div class="ref-pcol-h">现代白话（本站今译）</div>'
-          + (zhC ? refBlocksHtml(zhC, {}, false) : '<div class="ref-layer-empty">本篇白话今译暂缺。</div>') + '</div>'
+          + (zhC ? refBlocksHtml(zhC, (notesMap ? houses : {}), false, notesMap) : '<div class="ref-layer-empty">本篇白话今译暂缺。</div>') + '</div>'
           + '</div>';
       } else {
-        article = '<article class="reader-content ancient-text">' + refBlocksHtml(c, useHouses, !ann) + '</article>';
+        article = '<article class="reader-content ancient-text">' + refBlocksHtml(c, (notesMap ? houses : useHouses), !ann, notesMap) + '</article>';
       }
 
       let hint = '';
@@ -814,6 +858,8 @@ const SHIJI_APP = (function () {
         hint += '<div class="ref-hint">附录·序例七篇无独立白文本，此处径以完整三家注本（集解·索隐·正义）呈现。</div>';
       } else if (ann && nSel > 0 && nSel < 3) {
         hint += '<div class="ref-hint">三家注本中注文与正文交错编排、原书未加分隔：收起某家时，该家所辖段落内的文字（含夹带的正文）会一并收起。欲读完整白文，可切到「繁体白文」「简体白文」，或把三家一齐点开。</div>';
+      } else if (isBh) {
+        hint += '<div class="ref-hint">当前为本站白话今译；每一段之下按家嵌入该处注疏的<strong>白话今译</strong>，点开「原注」可对照三家注文言原文。三家注开关在此态下控制白话注的显隐，与原文态各自独立。</div>';
       } else if (nSel > 0 && !housesApply) {
         hint += '<div class="ref-hint">当前正文为「' + BODY_MODE_LABEL[mode] + '」，不含注文；注疏开关已置灰。切到「繁体白文」「简体白文」或「简白对照」，即可按家显示或隐藏注文。</div>';
       }
@@ -901,6 +947,15 @@ const SHIJI_APP = (function () {
     });
     scope.querySelectorAll('[data-ev]').forEach(function (b) {
       b.onclick = function () { openEventCard(b.dataset.ev); };
+    });
+    scope.querySelectorAll('.rd-nb-toggle').forEach(function (b) {
+      b.onclick = function () {
+        const box = b.closest ? b.closest('.rd-notebox') : null;
+        if (!box) return;
+        const off = box.classList.toggle('collapsed');
+        b.textContent = off ? '展开' : '收起';
+        b.setAttribute('aria-expanded', off ? 'false' : 'true');
+      };
     });
   }
 
