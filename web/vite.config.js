@@ -47,6 +47,12 @@ export default defineConfig({
       input: {
         entities: resolve(here, 'entities.html'),
         atlas: resolve(here, 'atlas.html'),
+        home: resolve(here, 'index.html'),
+        chapters: resolve(here, 'chapters.html'),
+        ontology: resolve(here, 'ontology.html'),
+        series: resolve(here, 'series.html'),
+        themes: resolve(here, 'themes.html'),
+        map: resolve(here, 'map.html'),
       },
       output: {
         // 固定文件名，重复构建覆盖而非堆积带 hash 的历史产物

@@ -1,14 +1,20 @@
 # 历史地图数据来源与许可
 
-本站「时空」一层的疆域轮廓数据取自开源项目 **江山时序 Jiangshan Atlas**
-（<https://github.com/DeanChensj/jiangshan-map>），按阶段快照存放于本目录各子目录。
+本站「时空」一层的矢量数据取自开源项目 **江山时序 Jiangshan Atlas**
+（<https://github.com/DeanChensj/jiangshan-map>），由 `research/build_geo_layers.py`
+统一做 Douglas-Peucker 几何简化（容差 0.008°，约 800 米）后存放于本目录。
 
-## 收录范围
+## 收录图层
 
-- **政权疆域轮廓（polity）**：GPL-3.0。以 aourednik/historical-basemaps 为起点，此后依据史籍手工重绘。
-- **周边政权（neighbors.geojson）**：公有领域数据（现代周边国家参考）。
-- **古地名对照（topics/places.json）**、**疆域校订说明（topics/dynasty_notes.json）**：GPL-3.0，本项目依据史籍整理。
-- **史料来源索引（sources/\*.json）**：GPL-3.0，索引体例，指向史籍卷次与维基文库原文。
+| 图层 | 路径 | 来源 | 许可 |
+| :-- | :-- | :-- | :-- |
+| 历朝疆域快照（政权疆域 polity + 一级政区 region） | `snapshots/*.geojson` | 江山时序自绘 | GPL-3.0 |
+| 长城 · 运河 · 道路 · 海路 | `corridors.geojson` | 江山时序自绘 | GPL-3.0 |
+| 历代聚落 | `settlements.geojson` | 江山时序自绘 | GPL-3.0 |
+| 编年大事 | `milestones.geojson` | 江山时序自绘 | GPL-3.0 |
+| 周边政权 | `neighbors.geojson` | 公有领域（现代周边国家参考） | 公有领域 |
+| 现代河湖水系 | `modern/rivers.geojson`、`modern/lakes.geojson`、`modern/hydro_labels.geojson` | 公有领域 | 公有领域 |
+| 现代省级边界 | `base/provinces.geojson` | 阿里 DataV GeoAtlas | 以 DataV 条款为准 |
 
 ## 未收录
 
@@ -22,10 +28,13 @@
 
 - 疆域与政区边界均为**示意性近似**，并非测绘成果，不得作为精确或权威依据引用。
 - 复用本站政权疆域图层时，请注明「江山时序 Jiangshan Atlas」并附仓库地址。
-- 数据仅覆盖公元前 403 年（三家分晋）以降；《史记》所记五帝、夏、商、西周部分不在其范围内，
-  该段地理信息由本站依据史籍自建，与 CHGIS V6 点位互校后随 `data/json/places.json` 下发（库内为 `place_norm` 表）。
+- 数据覆盖公元前 403 年（三家分晋）至 1948 年；《史记》所记五帝、夏、商、西周（前 403 年以前）
+  不在其范围内，该段仅以站内 `data/json/places.json` 点位与史籍校订呈现，无疆域快照。
 
-## 后处理记录
+## 渲染与后处理记录
 
-- 坐标精度核查：源数据小数点后最多 2 位（约 1 公里级），已无压缩空间，站内 polity 层实际体量约 11.4 MB，按需单文件加载。
-- `s_donghan_e1`、`s_donghan_e2` 两条快照原始数据未标年份与说明，已据同阶段相邻快照推定并标注 `captionProvenance: 推定`。
+- `atlas.html` 在 canvas 上按 **Albers 等积圆锥投影**（中央经线 105°E，标准纬线 25°N / 47°N）绘制；
+  `map.html` 由 Leaflet 以 WGS84 经纬度直投，支持缩放平移。
+- 索引 `index.json` 按朝代归并阶段，提供每个快照的年份区间与文件路径，供按年按需加载。
+- `s_donghan_e1`、`s_donghan_e2` 两条快照原始数据未标年份与说明，已据同阶段相邻快照推定标注。
+- 坐标精度：源数据小数点后最多 4 位，本次统一简化至 0.008° 容差后再落盘。

@@ -7,6 +7,7 @@ const NAV = [
   ['corpus.html', 'corpus', '版本阅读'],
   ['entities.html', 'entities', '实体·索引'],
   ['atlas.html', 'atlas', '时空地图'],
+  ['map.html', 'map', '历朝舆图'],
   ['ontology.html', 'ontology', '本体架构'],
   ['cq.html', 'cq', '能力问题'],
   ['themes.html', 'themes', '主题研究'],

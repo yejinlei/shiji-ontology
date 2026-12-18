@@ -34,3 +34,6 @@ export function buildIdx({ figures, events, catalog }) {
     ch: new Map((catalog.chapters || []).map((x) => [x.id, x])),
   };
 }
+
+/* 主题研究数据（独立于五件套） */
+export async function loadThemes() { return pick('themes.json'); }

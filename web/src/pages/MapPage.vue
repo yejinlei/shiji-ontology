@@ -1,0 +1,317 @@
+<script setup>
+import { ref, shallowRef, computed, onMounted, watch } from 'vue';
+import TopNav from '../components/TopNav.vue';
+import AppFooter from '../components/AppFooter.vue';
+import ArchiveOverlay from '../components/ArchiveOverlay.vue';
+import { loadCore, loadAtlas, buildIdx } from '../lib/data.js';
+import { atYear, qualityLabel } from '../lib/labels.js';
+
+const ready = ref(false);
+const errorMsg = ref('');
+const atlas = shallowRef(null);
+const places = ref([]);
+const idx = shallowRef({ fig: new Map(), ev: new Map(), bt: new Map(), pl: new Map(), ln: new Map(), ch: new Map() });
+const labels = ref({ role: {}, kind: {}, rel: {} });
+const geoIdx = shallowRef(null);
+const stack = ref([]);
+const t = ref(-300);
+const showOnline = ref(false);
+const showTerrain = ref(true);
+const showSnap = ref(true);
+const showCorridor = ref(true);
+const showSettle = ref(true);
+const showPins = ref(true);
+const visibleCount = ref(0);
+const mapEl = ref(null);
+const placeQuery = ref('');
+
+let map = null;
+const ly = { osm: null, terrain: null, snap: null, corridor: null, settle: null, pins: null };
+const snapCache = new Map();
+let curSnapId = '';
+const terrain = ref({ provinces: null, rivers: null, lakes: null, neighbors: null });
+const corridor = shallowRef(null);
+const settlement = shallowRef(null);
+
+const PIN_COLOR = { figure: '#8b5a2b', event: '#b03a2c', battle: '#6a3d9a' };
+
+const S = computed(() => (atlas.value && atlas.value.stats)
+  || { figures: 0, events: 0, battles: 0, figuresLocated: 0, eventsLocated: 0, battlesLocated: 0 });
+const filteredPlaces = computed(() => {
+  const k = placeQuery.value.trim();
+  return places.value.filter((x) => !k || (x.key || '').indexOf(k) >= 0 || (x.modern || '').indexOf(k) >= 0);
+});
+
+function phaseAt(v) {
+  const G = geoIdx.value;
+  if (!G) return null;
+  for (const dy of G.dynasties || []) {
+    for (const ph of dy.phases || []) {
+      const lo = ph.from == null ? -99999 : ph.from;
+      const hi = ph.to == null ? 99999 : ph.to;
+      if (v >= lo && v <= hi) return ph;
+    }
+  }
+  return null;
+}
+function dynTitle(v) {
+  const G = geoIdx.value;
+  if (!G) return '—';
+  for (const dy of G.dynasties || []) {
+    const lo = dy.from == null ? -99999 : dy.from;
+    const hi = dy.to == null ? 99999 : dy.to;
+    if (v >= lo && v <= hi) return dy.title;
+  }
+  return v < -403 ? '上古 · 无疆域快照' : '—';
+}
+const curLabel = computed(() => dynTitle(t.value));
+
+async function loadGeo(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('missing ' + url);
+  return r.json();
+}
+
+function styleSnap(f) {
+  if ((f.properties || {}).layer === 'polity') {
+    return { color: '#8b1a1a', weight: 1, fillColor: '#a03428', fillOpacity: 0.16 };
+  }
+  return { color: 'rgba(120,88,46,.5)', weight: 0.7, fill: false };
+}
+function styleCorridor(f) {
+  const k = (f.properties || {}).kind || 'wall';
+  const col = (k === 'canal' || k === 'sea') ? '#2f7f96' : (k === 'road' ? '#b07d3a' : '#7a5a2e');
+  return { color: col, weight: k === 'wall' ? 2 : 1.4, dashArray: k === 'sea' ? '6,5' : null };
+}
+function buildTerrain() {
+  const layer = L.layerGroup();
+  if (terrain.value.neighbors) layer.addLayer(L.geoJSON(terrain.value.neighbors, { style: { color: '#c3b79c', weight: 0.5, fillColor: '#e0d8c6', fillOpacity: 1 } }));
+  if (terrain.value.provinces) layer.addLayer(L.geoJSON(terrain.value.provinces, { style: { color: '#bda87e', weight: 0.6, fillColor: '#ece0c2', fillOpacity: 1 } }));
+  if (terrain.value.lakes) layer.addLayer(L.geoJSON(terrain.value.lakes, { style: { color: '#9ab8c2', weight: 0.5, fillColor: '#cfe0e6', fillOpacity: 1 } }));
+  if (terrain.value.rivers) layer.addLayer(L.geoJSON(terrain.value.rivers, { style: { color: '#7ba6b8', weight: 0.8 } }));
+  return layer;
+}
+function buildCorridor() {
+  return corridor.value ? L.geoJSON(corridor.value, { style: styleCorridor }) : null;
+}
+function buildSettle() {
+  if (!settlement.value) return null;
+  const p = (f) => f.properties || {};
+  return L.geoJSON(settlement.value, {
+    pointToLayer: (f, ll) => L.circleMarker(ll, {
+      radius: p(f).capital ? 4 : 2.4,
+      color: p(f).capital ? '#8b1a1a' : '#a08a5a',
+      weight: 1,
+      fillColor: p(f).capital ? '#8b1a1a' : '#c9b98a',
+      fillOpacity: 0.9,
+    }),
+    onEachFeature: (f, lyr) => { if (p(f).ancient) lyr.bindTooltip(p(f).ancient); },
+  });
+}
+function settleOn(f) {
+  const q = f.properties || {};
+  if (q.appear != null && t.value < q.appear) return false;
+  if (q.vanish != null && t.value > q.vanish) return false;
+  if (q.from != null && q.to != null) return t.value >= q.from - 1 && t.value <= q.to + 1;
+  return true;
+}
+function pinsData() {
+  const out = [];
+  const A = atlas.value;
+  if (!A) return out;
+  const span = (a, b) => { const lo = a == null ? -99999 : a, hi = b == null ? 99999 : b; return t.value >= lo && t.value <= hi; };
+  (A.figures || []).forEach((f) => { if (span(f.tFrom, f.tTo) && f.lon != null) out.push({ k: 'figure', id: f.id, name: f.name, lon: f.lon, lat: f.lat, sub: f.era + ' · ' + (f.nativePlace || '籍贯未详') }); });
+  (A.events || []).forEach((e) => { if (span(e.tFrom, e.tTo) && e.lon != null) out.push({ k: 'event', id: e.id, name: e.name, lon: e.lon, lat: e.lat, sub: e.year + ' · ' + (e.placeNames || '') }); });
+  (A.battles || []).forEach((b) => { if (b.yearNum != null && Math.abs(b.yearNum - t.value) <= 30 && b.lon != null) out.push({ k: 'battle', id: b.id, name: b.name, lon: b.lon, lat: b.lat, sub: b.year + ' · ' + (b.result || '') }); });
+  return out;
+}
+function buildPins() {
+  const list = pinsData();
+  const layer = L.layerGroup();
+  list.forEach((p) => {
+    const m = L.circleMarker([p.lat, p.lon], {
+      radius: p.k === 'battle' ? 6 : 4.5, color: PIN_COLOR[p.k], weight: 1,
+      fillColor: PIN_COLOR[p.k], fillOpacity: 0.85,
+    });
+    m.bindTooltip('<b>' + p.name + '</b><br>' + p.sub);
+    m.on('click', () => open(p.k === 'figure' ? 'figure' : 'event', p.id));
+    layer.addLayer(m);
+  });
+  visibleCount.value = list.length;
+  return layer;
+}
+
+async function refreshSnap() {
+  const ph = phaseAt(t.value);
+  if (!ph) {
+    if (ly.snap) { map.removeLayer(ly.snap); ly.snap = null; }
+    curSnapId = '';
+    return;
+  }
+  if (curSnapId === ph.snapshot && ly.snap) return;
+  let gj = snapCache.get(ph.snapshot);
+  if (!gj) { gj = await loadGeo('./data/geo/' + ph.file); snapCache.set(ph.snapshot, gj); }
+  if (ly.snap) map.removeLayer(ly.snap);
+  ly.snap = L.geoJSON(gj, { style: styleSnap });
+  curSnapId = ph.snapshot;
+  if (showSnap.value) ly.snap.addTo(map);
+}
+function refreshPins() {
+  if (ly.pins) { map.removeLayer(ly.pins); ly.pins = null; }
+  if (showPins.value) ly.pins = buildPins().addTo(map);
+  else visibleCount.value = 0;
+}
+function applyVisibility() {
+  const setL = (key, on) => {
+    const lyr = ly[key];
+    if (!lyr || !map) return;
+    if (on) { if (!map.hasLayer(lyr)) map.addLayer(lyr); }
+    else if (map.hasLayer(lyr)) map.removeLayer(lyr);
+  };
+  setL('terrain', showTerrain.value);
+  setL('snap', showSnap.value);
+  setL('corridor', showCorridor.value);
+  setL('settle', showSettle.value);
+  setL('pins', showPins.value);
+  if (ly.osm) {
+    if (showOnline.value) { if (!map.hasLayer(ly.osm)) { ly.osm.addTo(map); ly.osm.bringToBack(); } }
+    else if (map.hasLayer(ly.osm)) map.removeLayer(ly.osm);
+  }
+}
+
+function open(kind, id) { stack.value = stack.value.concat([{ kind, id }]); }
+function back() { stack.value = stack.value.slice(0, -1); }
+function close() { stack.value = []; }
+
+const eraFigCount = (era) => ((atlas.value && atlas.value.figures) || []).filter((f) => f.era === era).length;
+const eraEvCount = (era) => ((atlas.value && atlas.value.events) || []).filter((e) => e.era === era).length;
+const qualityTip = (x) => ((x.quality === 'conflict' && x.conflictKm != null)
+  ? '与史籍坐标约差 ' + Math.round(x.conflictKm) + ' km，已取史籍坐标为准' : '');
+
+let timer = null;
+watch(t, () => { clearTimeout(timer); timer = setTimeout(() => { refreshSnap(); refreshPins(); }, 180); });
+watch([showTerrain, showSnap, showCorridor, showSettle, showPins, showOnline], () => applyVisibility());
+
+onMounted(async () => {
+  try {
+    const [core, a, gi] = await Promise.all([loadCore(), loadAtlas(), loadGeo('./data/geo/index.json')]);
+    atlas.value = a.atlas;
+    places.value = a.places;
+    idx.value = buildIdx(core);
+    geoIdx.value = gi;
+    if (!window.L) throw new Error('地图库未载入');
+    L = window.L;
+    const [prov, rivers, lakes, neigh, corr, settle] = await Promise.all([
+      loadGeo('./data/geo/base/provinces.geojson').catch(() => null),
+      loadGeo('./data/geo/modern/rivers.geojson').catch(() => null),
+      loadGeo('./data/geo/modern/lakes.geojson').catch(() => null),
+      loadGeo('./data/geo/neighbors.geojson').catch(() => null),
+      loadGeo('./data/geo/corridors.geojson').catch(() => null),
+      loadGeo('./data/geo/settlements.geojson').catch(() => null),
+    ]);
+    terrain.value = { provinces: prov, rivers, lakes, neighbors: neigh };
+    corridor.value = corr;
+    settlement.value = settle;
+    map = L.map(mapEl.value, { center: [35, 106], zoom: 4, minZoom: 3, maxZoom: 9, zoomControl: true });
+    ly.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 9, attribution: '© OpenStreetMap' });
+    ly.terrain = buildTerrain().addTo(map);
+    await refreshSnap();
+    ly.corridor = buildCorridor(); if (ly.corridor) ly.corridor.addTo(map);
+    ly.settle = buildSettle(); if (ly.settle) ly.settle.addTo(map);
+    refreshPins();
+    applyVisibility();
+    ready.value = true;
+  } catch (e) {
+    errorMsg.value = String((e && e.message) || e);
+  }
+});
+</script>
+
+<template>
+  <TopNav active="map" />
+  <main class="main-container">
+    <section class="sj-block">
+      <h2 class="ink-title">历朝舆图 · 可缩放交互地图</h2>
+      <p class="sj-note">在 Leaflet 上按年叠加历朝政权疆域与一级政区；可缩放、平移，悬停查看、点击开档案。</p>
+      <div class="at-stats">
+        <div class="stat-pill"><b>{{ S.figuresLocated }}</b><span>人物落点 / {{ S.figures }}</span></div>
+        <div class="stat-pill"><b>{{ S.eventsLocated }}</b><span>事件落点 / {{ S.events }}</span></div>
+        <div class="stat-pill"><b>{{ S.battlesLocated }}</b><span>战役落点 / {{ S.battles }}</span></div>
+        <div class="stat-pill"><b>{{ visibleCount }}</b><span>当前时段可见</span></div>
+      </div>
+      <div class="at-controls">
+        <label class="at-tl">时间轴 <input type="range" min="-2900" max="25" step="5" v-model.number="t"></label>
+        <span class="at-tnow">当前 <b>{{ atYear(t) }}</b> · 底图 <b>{{ curLabel }}</b></span>
+      </div>
+      <div class="at-toggles">
+        <label><input type="checkbox" v-model="showTerrain"> 自然底图</label>
+        <label><input type="checkbox" v-model="showSnap"> 历朝疆域</label>
+        <label><input type="checkbox" v-model="showCorridor"> 长城运河</label>
+        <label><input type="checkbox" v-model="showSettle"> 历代聚落</label>
+        <label><input type="checkbox" v-model="showPins"> 站内点位</label>
+        <label><input type="checkbox" v-model="showOnline"> 在线底图</label>
+      </div>
+      <div class="mp-wrap">
+        <div ref="mapEl" class="mp-map"></div>
+        <p v-if="!ready" class="mp-load">{{ errorMsg || '数据载入中……' }}</p>
+      </div>
+      <div class="at-legend">
+        <span><i style="background:#8b5a2b"></i>人物</span>
+        <span><i style="background:#b03a2c"></i>事件</span>
+        <span><i style="background:#6a3d9a"></i>战役</span>
+        <span class="at-tip-inline">缩放看细节，点击开档案</span>
+      </div>
+    </section>
+
+    <section v-if="ready" class="sj-block">
+      <h2 class="ink-title">时代分布 · 时间维一览</h2>
+      <table class="sj-table">
+        <thead><tr><th>时代</th><th>纪年区间</th><th>人物</th><th>事件</th></tr></thead>
+        <tbody>
+          <tr v-for="er in atlas.era" :key="er.era">
+            <td>{{ er.era }}</td>
+            <td>{{ atYear(er.fromYear) }} — {{ atYear(er.toYear) }}</td>
+            <td>{{ eraFigCount(er.era) }}</td>
+            <td>{{ eraEvCount(er.era) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section v-if="ready" class="sj-block">
+      <h2 class="ink-title">地名规范化 · 古名与今地对照</h2>
+      <p class="sj-note">共 {{ places.length }} 条地名，按 CHGIS V6 点位与史注核定今地、经纬与依据。</p>
+      <div class="sj-ef-bar">
+        <input class="sj-input" v-model="placeQuery" placeholder="搜古名 / 今地，如：平阳、洛阳、邯郸">
+        <span class="sj-count">共 {{ filteredPlaces.length }} / {{ places.length }} 条</span>
+      </div>
+      <div class="sj-tablewrap">
+        <table class="sj-table">
+          <thead><tr><th>古名</th><th>类型</th><th>今地</th><th>经纬</th><th>互校</th><th>依据</th></tr></thead>
+          <tbody>
+            <tr v-for="(x, i) in filteredPlaces" :key="(x.key || '') + '#' + i">
+              <td><b>{{ x.key }}</b></td>
+              <td>{{ x.locType }}</td>
+              <td>{{ x.modern }}</td>
+              <td>{{ x.lon != null && x.lat != null ? x.lon.toFixed(3) + ', ' + x.lat.toFixed(3) : '—' }}</td>
+              <td>
+                <b v-if="x.quality === 'conflict'" :title="qualityTip(x)">{{ qualityLabel(x.quality) }}</b>
+                <span v-else class="sj-dim" :title="qualityTip(x)">{{ qualityLabel(x.quality) }}</span>
+              </td>
+              <td class="sj-dim">{{ x.src }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <AppFooter extra="政权疆域与一级政区底图引自「江山时序 Jiangshan Atlas」（GPL-3.0，https://github.com/DeanChensj/jiangshan-map）；交互地图由 Leaflet 渲染，可选叠加 OpenStreetMap 在线底图。" />
+  <ArchiveOverlay :stack="stack" :idx="idx" :labels="labels" @close="close" @back="back" @jump="(j) => open(j.kind, j.id)" />
+</template>
+
+<style scoped>
+.mp-wrap { position: relative; margin: 8px 0; }
+.mp-map { height: 640px; width: 100%; border: 1px solid #d8c9a3; border-radius: 6px; background: #fbf6ea; z-index: 1; }
+.mp-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #8b6914; background: rgba(251, 246, 234, .86); z-index: 2; font-size: 14px; }
+</style>

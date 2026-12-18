@@ -919,6 +919,9 @@ blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
 .at-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
   vertical-align: middle; }
 .at-legend .at-tip-inline { color: #8b6914; font-style: italic; }
+.at-toggles { display: flex; flex-wrap: wrap; gap: 20px; margin: 2px 0 10px; font-size: 13px; color: #6b4a1e; }
+.at-toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.at-toggles input[type=checkbox] { accent-color: #8b0000; }
 
 .sj-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 4px; }
 .sj-chip-warn { border-color: #b03a2c; color: #b03a2c; }

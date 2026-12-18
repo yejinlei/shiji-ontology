@@ -4,37 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>《史记》深度本体论 · 系列串联</title>
-  <link rel="stylesheet" href="./assets/style.css">
-  <script src="./data/shiji-ontology-schema.js"></script>
-  <script src="./data/shiji-data.js"></script>
-  <script src="./data/shiji-figures-1.js"></script>
-  <script src="./data/shiji-figures-2.js"></script>
-  <script src="./data/shiji-figures-3.js"></script>
-  <script src="./data/shiji-events.js"></script>
-  <script src="./assets/app.js"></script>
+  <meta name="description" content="《史记》深度本体论 · 系列串联：二十四史统一命名空间与跨史统一键，本站实体锚点比例与篇目级跨史对照。">
+  <script type="module" crossorigin src="./vue/series.js"></script>
+  <link rel="modulepreload" crossorigin href="./vue/data.js">
+  <link rel="modulepreload" crossorigin href="./vue/labels.js">
+  <link rel="stylesheet" crossorigin href="./vue/data.css">
 </head>
 <body>
-  <nav class="topnav">
-    <div class="topnav-inner">
-      <a class="topnav-brand" href="index.html">《史记》深度本体论</a>
-      <span class="topnav-sub">OWL 2 DL · 六轴七层 · 纪传之祖</span>
-      <div class="topnav-links">
-        <a href="index.html">导论·总览</a>
-        <a href="chapters.html">篇目·五体</a>
-        <a href="corpus.html">版本阅读</a>
-        <a href="entities.html">实体·索引</a>
-        <a href="atlas.html">时空地图</a>
-        <a href="ontology.html">本体架构</a>
-        <a href="cq.html">能力问题</a>
-        <a href="themes.html">主题研究</a>
-        <a href="series.html" class="active">系列串联</a>
-      </div>
-    </div>
-  </nav>
-  <main class="main-container" id="main-content"></main>
-  <footer class="footer">
-    《史记》深度本体论 · 纯静态站 · 底本为中华书局点校本《史记》修订本（2014）· 二十四史系列之一
-  </footer>
-  <script>document.addEventListener('DOMContentLoaded', () => SHIJI_APP.boot('series'));</script>
+  <div id="app"></div>
 </body>
 </html>
