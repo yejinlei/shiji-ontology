@@ -37,6 +37,7 @@ const SHIJI_APP = (function () {
 
   /* 系列命名空间（跨史聚合依据），随 JSON 一并加载，此处给缺省 */
   let SERIES = { keyPrefixes: [], overlap: {}, aggregators: {} };
+  let ATLAS = null, PLACES = null, NAMES = null;
 
   function buildIdx() {
     return {
@@ -122,13 +123,17 @@ const SHIJI_APP = (function () {
             <h3>实体 · 索引</h3>
             <p>${FIG.length} 位人物、${EV.events.length} 起事件、${EV.battles.length} 场战役，兼及地理、世系与跨史书对照；附力导向关系图谱。</p>
           </a>
+          <a class="card sj-navcard" href="atlas.html">
+            <h3>时空地图</h3>
+            <p>时间轴与地理坐标两轴定位全部实体，底图随时代切换；人物、事件、战役各自落到现代经纬度。</p>
+          </a>
           <a class="card sj-navcard" href="corpus.html">
             <h3>版本阅读</h3>
-            <p>一百三十篇逐篇阅读，正文繁 / 简 / 白话多态，三家注按家显隐，并附影印与考订资料。</p>
+            <p>一百三十篇逐篇阅读，顶部分层开关条四层：正文四态·繁简白话对照、三家注按家切换、序例七篇入口、影印与考订资料索引。</p>
           </a>
           <a class="card sj-navcard" href="ontology.html">
             <h3>本体架构</h3>
-            <p>4 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制四轴与七层抽象阶梯。</p>
+            <p>6 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制、时间、地理六轴与七层抽象阶梯。</p>
           </a>
           <a class="card sj-navcard" href="themes.html">
             <h3>主题研究</h3>
@@ -288,7 +293,7 @@ const SHIJI_APP = (function () {
         <input class="sj-input" id="sj-fig-search" placeholder="搜人物名 / 字 / 别名，如：项羽、孔丘" value="${esc(q)}">
         <span class="sj-count">共 ${list.length} / ${FIG.length} 位</span>
       </div>`;
-      body = `<div class="sj-grid">${list.map(figureCard).join('')}</div>`;
+      body = namePanel() + `<div class="sj-grid">${list.map(figureCard).join('')}</div>`;
     } else if (entTab === 'event') {
       bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.events.length} 起 · 依纪年先后排列</span></div>`;
       body = `<div class="sj-grid">${EV.events.map(eventCard).join('')}</div>`;
@@ -1004,6 +1009,55 @@ const SHIJI_APP = (function () {
   }
 
   /* ---- 阅读器外壳 ---- */
+  /* 分层开关条：层1 正文四态·繁简白话对照 / 层2 三家注按家切换 /
+     层3 序例七篇入口 / 层4 影印·考订资料索引，另附参校本一行 */
+  function refLayerBarHtml() {
+    const housesApply = refHousesApply(refState.body, refState.chapter);
+    const nMats = (CORPUS.materials || []).length;
+    return '<div class="ref-layer-bar" id="ref-layer-bar">'
+      /* 层 1 · 正文四态 */
+      + '<div class="ref-layer-row is-layer" data-layer="L1">'
+      + '<span class="ref-layer-idx">层 1</span><span class="ref-layer-tag">正文四态</span>'
+      + '<div class="ref-layer-group">'
+      + BODY_MODES.map(function (k) { return '<button class="ref-layer-btn' + (refState.body === k ? ' on' : '') + '" data-body="' + k + '">' + BODY_MODE_LABEL[k] + '</button>'; }).join('')
+      + '</div><span class="ref-layer-note">繁·简·白话·对照，四态互斥单选；三家注附于繁体·简体原文</span></div>'
+      /* 层 2 · 三家注按家 */
+      + '<div class="ref-layer-row is-layer" data-layer="L2">'
+      + '<span class="ref-layer-idx">层 2</span><span class="ref-layer-tag">三家注按家</span>'
+      + '<div class="ref-layer-group">'
+      + REF_HOUSES.map(function (h) {
+        const dis = !housesApply, on = refState.houses[h.k];
+        return '<button class="ref-layer-btn' + (on && !dis ? ' on' : '') + '" data-house="' + h.k + '"'
+          + (dis ? ' disabled aria-disabled="true" title="白话今译／Kanripo 校本（繁简）为独立无注本，切回原文态即可按家显示注文"' : '')
+          + '>' + h.label + '</button>';
+      }).join('')
+      + '</div><span class="ref-layer-note">' + (housesApply
+        ? '可按家叠加显隐：集解·索隐·正义各自独立开关'
+        : '当前「' + BODY_MODE_LABEL[refState.body] + '」为独立无注本，注疏开关暂不生效') + '</span></div>'
+      /* 层 3 · 序例七篇入口 */
+      + '<div class="ref-layer-row is-layer" data-layer="L3">'
+      + '<span class="ref-layer-idx">层 3</span><span class="ref-layer-tag">序例七篇</span>'
+      + '<div class="ref-layer-group">'
+      + SJZ_UNITS.map(function (u) {
+        return '<button class="ref-layer-btn' + (u[0] === refState.chapter ? ' on' : '') + '" data-c="' + u[0] + '">' + esc(u[1]) + '</button>';
+      }).join('')
+      + '<button class="ref-layer-btn' + (refState.panel === 'appendix' ? ' on' : '') + '" data-panel="appendix">七篇说明</button>'
+      + '</div><span class="ref-layer-note">集解序·补史记序·索隐序与后序·正义序与论例·三皇本纪，共 ' + SJZ_UNITS.length + ' 篇，点击即读</span></div>'
+      /* 层 4 · 影印·考订资料索引 */
+      + '<div class="ref-layer-row is-layer" data-layer="L4">'
+      + '<span class="ref-layer-idx">层 4</span><span class="ref-layer-tag">影印·考订</span>'
+      + '<div class="ref-layer-group">'
+      + '<button class="ref-layer-btn' + (refState.panel === 'materials' ? ' on' : '') + '" data-panel="materials">资料索引（' + nMats + ' 种）</button>'
+      + '</div><span class="ref-layer-note">影印善本 · 注疏 · 考订著作，已随站入库者可在线查阅与下载</span></div>'
+      /* 附 · 参校本 */
+      + '<div class="ref-layer-row" data-layer="L0">'
+      + '<span class="ref-layer-idx">参校</span><span class="ref-layer-tag">参校本</span>'
+      + '<div class="ref-layer-group">'
+      + '<button class="ref-layer-btn' + (refState.body === 'kanripo' ? ' on' : '') + '" data-body="kanripo">Kanripo 校本</button>'
+      + '<button class="ref-layer-btn' + (refState.body === 'kanripo_cn' ? ' on' : '') + '" data-body="kanripo_cn">Kanripo 校本·简</button>'
+      + '</div><span class="ref-layer-note">独立无注校本，繁简两态，供异文比勘</span></div>'
+      + '</div>';
+  }
   function refCatalogOptions() {
     let html = '<option value="">— 选择篇目，直接跳转 —</option>';
     BODY_ORDER.forEach(function (b) {
@@ -1019,30 +1073,15 @@ const SHIJI_APP = (function () {
     return html;
   }
   function refReaderShellHtml() {
-    const housesApply = refHousesApply(refState.body, refState.chapter);
     return '<div class="ancient-border ref-panel">'
-      + '<div class="ref-layer-bar">'
-      + '<div class="ref-layer-row"><span class="ref-layer-tag">正文（单选）</span><div class="ref-layer-group">'
-      + BODY_MODES.map(function (k) { return '<button class="ref-layer-btn' + (refState.body === k ? ' on' : '') + '" data-body="' + k + '">' + BODY_MODE_LABEL[k] + '</button>'; }).join('')
-      + '</div></div>'
-      + '<div class="ref-layer-row"><span class="ref-layer-tag">注疏层 · 三家注</span><div class="ref-layer-group">'
-      + REF_HOUSES.map(function (h) {
-        const dis = !housesApply, on = refState.houses[h.k];
-        return '<button class="ref-layer-btn' + (on && !dis ? ' on' : '') + '" data-house="' + h.k + '"'
-          + (dis ? ' disabled aria-disabled="true" title="白话今译／Kanripo 校本（繁简）为独立无注本，切回原文态即可按家显示注文"' : '')
-          + '>' + h.label + '</button>';
-      }).join('')
-      + '</div><span class="ref-layer-note">' + (housesApply
-        ? '可叠加，按家显示／隐藏（附于繁体·简体原文）'
-        : '当前「' + BODY_MODE_LABEL[refState.body] + '」为独立无注本，注疏开关暂不生效') + '</span></div>'
-      + '<div class="ref-layer-row"><span class="ref-layer-tag">参校本 · 附录与资料</span><div class="ref-layer-group">'
-      + '<button class="ref-layer-btn' + (refState.body === 'kanripo' ? ' on' : '') + '" data-body="kanripo">Kanripo 校本</button>'
-      + '<button class="ref-layer-btn' + (refState.body === 'kanripo_cn' ? ' on' : '') + '" data-body="kanripo_cn">Kanripo 校本·简</button>'
-      + '<button class="ref-layer-btn' + (refState.panel === 'appendix' ? ' on' : '') + '" data-panel="appendix">序例七篇</button>'
-      + '<button class="ref-layer-btn' + (refState.panel === 'materials' ? ' on' : '') + '" data-panel="materials">影印·考订资料</button>'
-      + '</div></div>'
-      + '</div>'
+      + refLayerBarHtml()
       + '<div class="ref-tools">'
+      + '<input id="ref-search" class="ref-search" value="' + esc(refState.query) + '" placeholder="检索百三十篇篇目 · 人物 · 事件（如「淮阴侯」「鸿门」）">'
+      + '<select id="ref-catalog" class="rd-select">' + refCatalogOptions() + '</select>'
+      + '</div>'
+      + '<div id="ref-reader"></div>'
+      + '<div id="ref-panels"></div>'
+      + '</div>';
       + '<input id="ref-search" class="ref-search" value="' + esc(refState.query) + '" placeholder="检索百三十篇篇目 · 人物 · 事件（如「淮阴侯」「鸿门」）">'
       + '<select id="ref-catalog" class="rd-select">' + refCatalogOptions() + '</select>'
       + '</div>'
@@ -1051,6 +1090,10 @@ const SHIJI_APP = (function () {
       + '</div>';
   }
   function bindRefReader(host) {
+    /* 层 3 · 序例七篇入口：点击即在上方阅读区翻开该篇 */
+    host.querySelectorAll('#ref-layer-bar [data-c]').forEach(function (b) {
+      b.onclick = function () { refGo({ chapter: b.dataset.c, tab: 'reader', query: '' }); };
+    });
     host.querySelectorAll('[data-body]').forEach(function (b) {
       b.onclick = function () { refGo({ body: b.dataset.body }); };
     });
@@ -1884,6 +1927,284 @@ const SHIJI_APP = (function () {
         if (r.ok) CQ = await r.json();
       }
     } catch (e) { /* 能力问题兜底缺失时作答台显示空态 */ }
+    try {
+      if (typeof fetch === 'function' && !ATLAS) {
+        const rs = await Promise.all(['atlas.json', 'places.json', 'names.json']
+          .map(n => fetch(J + n).then(r => r.ok ? r.json() : null)));
+        ATLAS = rs[0] || (typeof window !== 'undefined' ? window.SHIJI_ATLAS : null) || null;
+        PLACES = rs[1] || (typeof window !== 'undefined' ? window.SHIJI_PLACES : null) || null;
+        NAMES = rs[2] || (typeof window !== 'undefined' ? window.SHIJI_NAMES : null) || null;
+      }
+    } catch (e) { /* 时空数据缺失时地图页显示空态 */ }
+  }
+
+
+  /* ========================= 时空地图（atlas） ========================= */
+  const ATLAS_VIEW = { lon0: 96, lon1: 135, lat0: 16, lat1: 49 };
+  /* 底图阶段表：18 阶段（政权疆域层 polity），年份区间用于时间轴定位 */
+  const AT_PERIOD = [
+    ['zhanguo', '战国', -403, -222, 'zhanguo/s_zhanguo_a.geojson'],
+    ['qin', '秦', -221, -202, 'qin/s_qin.geojson'],
+    ['xihan', '西汉', -202, 24, 'xihan/s_xihan_a.geojson'],
+    ['donghan', '东汉', 25, 220, 'donghan/s_donghan.geojson'],
+    ['sanguo', '三国', 220, 280, 'sanguo/s_sanguo.geojson'],
+    ['xijin', '西晋', 280, 316, 'xijin/s_xijin.geojson'],
+    ['dongjin', '东晋', 317, 420, 'dongjin/s_dongjin_317.geojson'],
+    ['nanbei', '南北朝', 420, 581, 'nanbei/s_nanbei_0.geojson'],
+    ['sui', '隋', 581, 618, 'sui/s_sui.geojson'],
+    ['tang', '唐', 618, 907, 'tang/s_tang_0.geojson'],
+    ['wudai', '五代十国', 907, 960, 'wudai/s_wudai_955.geojson'],
+    ['beisong', '北宋', 960, 1127, 'beisong/s_beisong_a.geojson'],
+    ['nansong', '南宋', 1127, 1279, 'nansong/s_nansong_1127.geojson'],
+    ['yuan', '元', 1279, 1367, 'yuan/s_yuan.geojson'],
+    ['ming', '明', 1368, 1644, 'ming/s_ming_0a.geojson'],
+    ['qing', '清', 1644, 1912, 'qing/s_qing_1652.geojson'],
+    ['roc', '民国', 1912, 1949, 'roc/s_roc.geojson'],
+    ['prc', '当代', 1949, 9999, 'prc/s_prc.geojson']
+  ];
+  const AT_PERIOD_LABEL = {}, AT_PERIOD_FILE = {};
+  AT_PERIOD.forEach(r => { AT_PERIOD_LABEL[r[0]] = r[1]; AT_PERIOD_FILE[r[0]] = r[4]; });
+  const AT_COLOR = { figure: '#8b5a2b', event: '#b03a2c', battle: '#6a3d9a' };
+  let ATLAS_STATE = { t: -1000, base: null, basePeriod: null, pts: [] };
+
+  function atPeriod(t) {
+    if (t == null) return 'xihan';
+    for (const r of AT_PERIOD) { if (t <= r[3]) return r[0]; }
+    return 'prc';
+  }
+  function atInSpan(t, a, b) {
+    if (t == null) return false;
+    const lo = (a == null ? -99999 : a), hi = (b == null ? 99999 : b);
+    return t >= lo && t <= hi;
+  }
+  function atYear(v) {
+    if (v == null) return '—';
+    return v < 0 ? '前' + (-v) : String(v);
+  }
+  function atProj(W, H, lon, lat) {
+    const v = ATLAS_VIEW;
+    return [(lon - v.lon0) / (v.lon1 - v.lon0) * W,
+            (v.lat1 - lat) / (v.lat1 - v.lat0) * H];
+  }
+
+  async function atLoadBase(period) {
+    if (ATLAS_STATE.basePeriod === period && ATLAS_STATE.base) return ATLAS_STATE.base;
+    try {
+      const r = await fetch('./data/geo/' + AT_PERIOD_FILE[period]);
+      if (r.ok) { ATLAS_STATE.base = await r.json(); ATLAS_STATE.basePeriod = period; }
+    } catch (e) { /* 底图缺失时仅绘点位 */ }
+    return ATLAS_STATE.base;
+  }
+
+  function atDrawBase(ctx, W, H, gj) {
+    if (!gj) return;
+    (gj.features || []).forEach(f => {
+      const g = f.geometry; if (!g) return;
+      const role = (f.properties || {}).role;
+      const polys = g.type === 'Polygon' ? [g.coordinates]
+        : (g.type === 'MultiPolygon' ? g.coordinates : []);
+      polys.forEach(rings => {
+        ctx.beginPath();
+        rings.forEach(ring => {
+          ring.forEach((c, i) => {
+            const pt = atProj(W, H, c[0], c[1]);
+            i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+          });
+          ctx.closePath();
+        });
+        ctx.fillStyle = role === 'main' ? 'rgba(176,58,44,.15)' : 'rgba(188,172,140,.20)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(122,90,50,.38)'; ctx.lineWidth = .6; ctx.stroke();
+      });
+    });
+  }
+
+  function atCollect(t) {
+    const out = [];
+    (ATLAS.figures || []).forEach(f => {
+      if (atInSpan(t, f.tFrom, f.tTo) && f.lon != null)
+        out.push({ k: 'figure', id: f.id, name: f.name, lon: f.lon, lat: f.lat,
+                   sub: f.era + ' · ' + (f.nativePlace || '籍贯未详') });
+    });
+    (ATLAS.events || []).forEach(e => {
+      if (atInSpan(t, e.tFrom, e.tTo) && e.lon != null)
+        out.push({ k: 'event', id: e.id, name: e.name, lon: e.lon, lat: e.lat,
+                   sub: e.year + ' · ' + (e.placeNames || '') });
+    });
+    (ATLAS.battles || []).forEach(b => {
+      if (b.yearNum != null && Math.abs(b.yearNum - t) <= 30 && b.lon != null)
+        out.push({ k: 'battle', id: b.id, name: b.name, lon: b.lon, lat: b.lat,
+                   sub: b.year + ' · ' + (b.result || '') });
+    });
+    return out;
+  }
+
+  function atRender() {
+    const cv = document.getElementById('at-canvas'); if (!cv) return;
+    const W = cv.width, H = cv.height, ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fbf6ea'; ctx.fillRect(0, 0, W, H);
+    atDrawBase(ctx, W, H, ATLAS_STATE.base);
+    ctx.strokeStyle = 'rgba(120,90,50,.12)'; ctx.lineWidth = .5;
+    for (let lon = 100; lon <= 130; lon += 5) {
+      const x = atProj(W, H, lon, 0)[0];
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let lat = 20; lat <= 45; lat += 5) {
+      const y = atProj(W, H, 0, lat)[1];
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    const pts = atCollect(ATLAS_STATE.t);
+    ATLAS_STATE.pts = [];
+    pts.forEach(p => {
+      const xy = atProj(W, H, p.lon, p.lat);
+      ATLAS_STATE.pts.push({ x: xy[0], y: xy[1], p: p });
+      ctx.beginPath();
+      ctx.arc(xy[0], xy[1], p.k === 'battle' ? 4.6 : 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = AT_COLOR[p.k]; ctx.globalAlpha = .82; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,.72)'; ctx.lineWidth = .8; ctx.stroke();
+    });
+    const lab = document.getElementById('at-count');
+    if (lab) lab.textContent = pts.length;
+  }
+
+  function atHit(cv, ev) {
+    const r = cv.getBoundingClientRect();
+    const x = (ev.clientX - r.left) * cv.width / r.width;
+    const y = (ev.clientY - r.top) * cv.height / r.height;
+    let best = null, bd = 1e9;
+    ATLAS_STATE.pts.forEach(o => {
+      const d = (o.x - x) * (o.x - x) + (o.y - y) * (o.y - y);
+      if (d < bd) { bd = d; best = o; }
+    });
+    return (best && bd < 90) ? best : null;
+  }
+
+  function atBind() {
+    const cv = document.getElementById('at-canvas'); if (!cv) return;
+    const tip = document.getElementById('at-tip');
+    cv.onmousemove = ev => {
+      const hit = atHit(cv, ev);
+      if (hit) {
+        const r = cv.getBoundingClientRect();
+        tip.style.display = 'block';
+        tip.style.left = (ev.clientX - r.left + 12) + 'px';
+        tip.style.top = (ev.clientY - r.top + 12) + 'px';
+        tip.innerHTML = '<b>' + hit.p.name + '</b><br>' + hit.p.sub;
+        cv.style.cursor = 'pointer';
+      } else { tip.style.display = 'none'; cv.style.cursor = 'default'; }
+    };
+    cv.onmouseleave = () => { tip.style.display = 'none'; };
+    cv.onclick = ev => {
+      const hit = atHit(cv, ev);
+      if (!hit) return;
+      if (hit.p.k === 'figure') openFigureCard(hit.p.id);
+      else openEventCard(hit.p.id);
+    };
+    const rg = document.getElementById('at-range');
+    if (rg) {
+      rg.oninput = () => {
+        ATLAS_STATE.t = parseInt(rg.value, 10);
+        const t = document.getElementById('at-tval');
+        if (t) t.textContent = atYear(ATLAS_STATE.t);
+        const p = atPeriod(ATLAS_STATE.t);
+        const bp = document.getElementById('at-period');
+        if (bp) bp.textContent = AT_PERIOD_LABEL[p];
+        atRender();
+        atLoadBase(p).then(() => atRender());
+      };
+    }
+  }
+
+  /* 地名规范化表：数据来自 places.json（DuckDB 导出） */
+  function atPlacesInit() {
+    const body = document.getElementById('at-place-body');
+    if (!body || !PLACES) return;
+    const q = document.getElementById('at-place-q');
+    const render = () => {
+      const key = (q ? q.value : '').trim();
+      const list = (PLACES.places || []).filter(x => !key || (x.key || '').indexOf(key) >= 0 || (x.key || '').indexOf(key) >= 0 || (x.modern || '').indexOf(key) >= 0);
+      const cnt = document.getElementById('at-place-n');
+      if (cnt) cnt.textContent = '共 ' + list.length + ' / ' + PLACES.places.length + ' 条';
+      body.innerHTML = list.map(x => {
+        const ql = ({ unique: '双源一致', multi: '多候选同址', diverge: '多候选取近', conflict: '史籍为准', stated: '史籍独证' })[x.quality] || x.quality || '—';
+        const tip = (x.quality === 'conflict' && x.conflictKm != null) ? ' title="与史籍坐标约差 ' + Math.round(x.conflictKm) + ' km，已取史籍坐标为准"' : '';
+        const qcell = x.quality === 'conflict' ? '<b' + tip + '>' + ql + '</b>' : '<span class="sj-dim"' + tip + '>' + ql + '</span>';
+        return '<tr><td><b>' + esc(x.key || '') + '</b></td><td>' + esc(x.locType || '') + '</td><td>' + esc(x.modern || '') + '</td>'
+          + '<td>' + (x.lon != null && x.lat != null ? x.lon.toFixed(3) + ', ' + x.lat.toFixed(3) : '—') + '</td>'
+          + '<td>' + qcell + '</td>'
+          + '<td class="sj-dim">' + esc(x.src || '') + '</td></tr>';
+      }).join('');
+    };
+    if (q) q.addEventListener('input', render);
+    render();
+  }
+
+  /* 称谓清洗与同名消歧：数据来自 names.json（DuckDB 导出） */
+  function namePanel() {
+    if (!NAMES) return '';
+    const ts = NAMES.typeStats || [];
+    const cf = NAMES.conflicts || [];
+    return '<div class="sj-block sj-name-panel">'
+      + '<p class="sj-note">称谓清洗：' + NAMES.stats.figures + ' 位人物共 ' + NAMES.stats.tokens + ' 个称谓，按 ' + ts.length + ' 类归一（主名 · 身份 · 号／别称 · 封爵 · 称号 · 名 · 字 · 官称 · 子称 · 氏族称 · 关系）。</p>'
+      + '<div class="sj-chips">' + ts.map(t => '<span class="sj-chip">' + esc(t.type) + ' <b>' + t.n + '</b></span>').join('') + '</div>'
+      + (cf.length ? '<p class="sj-note">同名封号 ' + cf.length + ' 组已标消歧：'
+          + cf.map(c => '<span class="sj-chip sj-chip-warn">' + esc(c.token) + ' × ' + c.nFigures + '（' + esc(String(c.figureIds)) + '）</span>').join('') + '</p>' : '')
+      + '</div>';
+  }
+
+  function renderAtlas() {
+    const host = document.getElementById('main-content');
+    if (!ATLAS) {
+      host.innerHTML = '<section class="sj-block"><p class="sj-note">时空数据载入中；若直开本地文件，请改用 HTTP 方式访问，或确认 data/shiji-atlas.js 存在。</p></section>';
+      return;
+    }
+    const S = ATLAS.stats;
+    ATLAS_STATE.t = -1000;
+    host.innerHTML = ''
+      + '<section class="sj-block">'
+      + '<h2 class="ink-title">时空地图 · 时间与地理两轴</h2>'
+      + '<p class="sj-note">以时间轴（前 2900 — 公元 25）与地理坐标两轴定位站内实体；底图取历朝政区面，随时代自动切换。点位可悬停查看、点击开实体档案。</p>'
+      + '<div class="at-stats">'
+      + '<div class="stat-pill"><b>' + S.figuresLocated + '</b><span>人物落点 / ' + S.figures + '</span></div>'
+      + '<div class="stat-pill"><b>' + S.eventsLocated + '</b><span>事件落点 / ' + S.events + '</span></div>'
+      + '<div class="stat-pill"><b>' + S.battlesLocated + '</b><span>战役落点 / ' + S.battles + '</span></div>'
+      + '<div class="stat-pill"><b id="at-count">0</b><span>当前时段可见</span></div>'
+      + '</div>'
+      + '<div class="at-controls">'
+      + '<label class="at-tl">时间轴 <input type="range" id="at-range" min="-2900" max="25" step="5" value="-1000"></label>'
+      + '<span class="at-tnow">当前 <b id="at-tval">前1000</b> · 底图 <b id="at-period">战国</b></span>'
+      + '</div>'
+      + '<div class="at-mapwrap"><canvas id="at-canvas" width="1180" height="560"></canvas>'
+      + '<div id="at-tip" class="at-tip"></div></div>'
+      + '<div class="at-legend">'
+      + '<span><i style="background:#8b5a2b"></i>人物</span>'
+      + '<span><i style="background:#b03a2c"></i>事件</span>'
+      + '<span><i style="background:#6a3d9a"></i>战役</span>'
+      + '<span class="at-tip-inline">悬停看点名，点击开档案</span></div>'
+      + '</section>'
+      + '<section class="sj-block">'
+      + '<h2 class="ink-title">时代分布 · 时间维一览</h2>'
+      + '<table class="sj-table"><thead><tr><th>时代</th><th>纪年区间</th><th>人物</th><th>事件</th></tr></thead><tbody id="at-era-body"></tbody></table>'
+      + '</section>'
+      + '<section class="sj-block">'
+      + '<h2 class="ink-title">地名规范化 · 古名与今地对照</h2>'
+      + '<p class="sj-note">共 ' + (PLACES ? PLACES.places.length : 0) + ' 条地名，按 CHGIS V6 点位与史注核定今地、经纬与依据；区域型地名（匈奴、漠北、狄等）无点坐标，不落点。</p>'
+      + '<div class="sj-ef-bar"><input class="sj-input" id="at-place-q" placeholder="搜古名 / 今地，如：平阳、洛阳、邯郸"><span class="sj-count" id="at-place-n">共 ' + (PLACES ? PLACES.places.length : 0) + ' 条</span></div>'
+      + '<div class="sj-tablewrap"><table class="sj-table"><thead><tr><th>古名</th><th>类型</th><th>今地</th><th>经纬</th><th>互校</th><th>依据</th></tr></thead><tbody id="at-place-body"></tbody></table></div>'
+      + '</section>';
+    const tbody = document.getElementById('at-era-body');
+    (ATLAS.era || []).forEach(er => {
+      const nf = (ATLAS.figures || []).filter(f => f.era === er.era).length;
+      const ne = (ATLAS.events || []).filter(e => e.era === er.era).length;
+      tbody.insertAdjacentHTML('beforeend',
+        '<tr><td>' + er.era + '</td><td>' + atYear(er.fromYear) + ' — ' + atYear(er.toYear)
+        + '</td><td>' + nf + '</td><td>' + ne + '</td></tr>');
+    });
+    atBind();
+    atPlacesInit();
+    atRender();
+    atLoadBase(atPeriod(ATLAS_STATE.t)).then(() => atRender());
   }
 
   /* ========================= 入口 ========================= */
@@ -1896,6 +2217,7 @@ const SHIJI_APP = (function () {
     else if (page === 'series') renderSeries();
     else if (page === 'themes') renderThemes();
     else if (page === 'cq') renderCq();
+    else if (page === 'atlas') renderAtlas();
   }
 
   async function boot(page) {
