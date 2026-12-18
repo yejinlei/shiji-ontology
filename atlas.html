@@ -4,41 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>《史记》深度本体论 · 时空地图</title>
-  <link rel="stylesheet" href="./assets/style.css">
-  <script src="./data/shiji-ontology-schema.js"></script>
-  <script src="./data/shiji-data.js"></script>
-  <script src="./data/shiji-figures-1.js"></script>
-  <script src="./data/shiji-figures-2.js"></script>
-  <script src="./data/shiji-figures-3.js"></script>
-  <script src="./data/shiji-events.js"></script>
-  <script src="./data/shiji-atlas.js"></script>
-  <script src="./data/shiji-places.js"></script>
-  <script src="./data/shiji-names.js"></script>
-  <script src="./assets/app.js"></script>
+  <meta name="description" content="《史记》深度本体论 · 时空地图：以时间轴与地理坐标两轴定位站内实体，底图取历朝政区面，随时代切换。">
+  <script type="module" crossorigin src="./vue/atlas.js"></script>
+  <link rel="modulepreload" crossorigin href="./vue/data.js">
+  <link rel="stylesheet" crossorigin href="./vue/data.css">
 </head>
 <body>
-  <nav class="topnav">
-    <div class="topnav-inner">
-      <a class="topnav-brand" href="index.html">《史记》深度本体论</a>
-      <span class="topnav-sub">OWL 2 DL · 六轴七层 · 纪传之祖</span>
-      <div class="topnav-links">
-        <a href="index.html">导论·总览</a>
-        <a href="chapters.html">篇目·五体</a>
-        <a href="corpus.html">版本阅读</a>
-        <a href="entities.html">实体·索引</a>
-        <a href="atlas.html" class="active">时空地图</a>
-        <a href="ontology.html">本体架构</a>
-        <a href="cq.html">能力问题</a>
-        <a href="themes.html">主题研究</a>
-        <a href="series.html">系列串联</a>
-      </div>
-    </div>
-  </nav>
-  <main class="main-container" id="main-content"></main>
-  <footer class="footer">
-    《史记》深度本体论 · 纯静态站 · 底本为中华书局点校本《史记》修订本（2014）· 二十四史系列之一<br>
-    政权疆域底图引自「江山时序 Jiangshan Atlas」（GPL-3.0，https://github.com/DeanChensj/jiangshan-map），仅保留可再分发之 polity 层。
-  </footer>
-  <script>document.addEventListener('DOMContentLoaded', () => SHIJI_APP.boot('atlas'));</script>
+  <div id="app"></div>
 </body>
 </html>

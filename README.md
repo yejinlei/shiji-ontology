@@ -22,7 +22,7 @@ shiji-ontology/
 ├── index.html
 ├── chapters.html
 ├── corpus.html                    版本阅读（多版本对读）
-├── entities.html
+├── entities.html                   实体·索引（Vue 页，源在 web/）
 ├── ontology.html
 ├── cq.html                         能力问题作答台（CQ1–CQ8 逐条作答）
 ├── themes.html                     主题研究（八议题 + 群像 + 战争长编 + 世系）

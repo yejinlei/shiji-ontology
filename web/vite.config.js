@@ -1,0 +1,59 @@
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join, normalize, extname } from 'node:path';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+
+const here = dirname(fileURLToPath(import.meta.url)); // web/
+const site = resolve(here, '..'); // 站点根（GitHub Pages 发布目录）
+
+const MIME = {
+  '.json': 'application/json; charset=utf-8',
+  '.geojson': 'application/json; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+};
+
+/**
+ * 开发期把 /data/* 映射到站点根的 data/ 目录。
+ * 生产构建时页面本身就在站点根，相对路径 ./data/json/ 直接命中，无需该插件。
+ */
+function siteDataPlugin() {
+  return {
+    name: 'shiji-site-data',
+    configureServer(server) {
+      const root = join(site, 'data');
+      server.middlewares.use('/data', (req, res, next) => {
+        const rel = decodeURIComponent((req.url || '/').split('?')[0]);
+        const file = normalize(join(root, rel));
+        if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return next();
+        res.setHeader('Content-Type', MIME[extname(file)] || 'application/octet-stream');
+        res.setHeader('Cache-Control', 'no-store');
+        createReadStream(file).pipe(res);
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  base: './',
+  plugins: [vue(), siteDataPlugin()],
+  build: {
+    // 产物直接落站点根，覆盖同名页面；不清理，以免误删老页面与 assets/
+    outDir: site,
+    emptyOutDir: false,
+    assetsDir: 'vue',
+    rollupOptions: {
+      input: {
+        entities: resolve(here, 'entities.html'),
+        atlas: resolve(here, 'atlas.html'),
+      },
+      output: {
+        // 固定文件名，重复构建覆盖而非堆积带 hash 的历史产物
+        entryFileNames: 'vue/[name].js',
+        chunkFileNames: 'vue/[name].js',
+        assetFileNames: 'vue/[name][extname]',
+      },
+    },
+  },
+});
