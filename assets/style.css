@@ -919,3 +919,8 @@ blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
 .at-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
   vertical-align: middle; }
 .at-legend .at-tip-inline { color: #8b6914; font-style: italic; }
+
+.sj-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 4px; }
+.sj-chip-warn { border-color: #b03a2c; color: #b03a2c; }
+.sj-tablewrap { overflow-x: auto; }
+.sj-name-panel { margin-bottom: 14px; border-left: 3px solid #8b5a2b; }

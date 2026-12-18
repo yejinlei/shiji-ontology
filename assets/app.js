@@ -293,7 +293,7 @@ const SHIJI_APP = (function () {
         <input class="sj-input" id="sj-fig-search" placeholder="搜人物名 / 字 / 别名，如：项羽、孔丘" value="${esc(q)}">
         <span class="sj-count">共 ${list.length} / ${FIG.length} 位</span>
       </div>`;
-      body = `<div class="sj-grid">${list.map(figureCard).join('')}</div>`;
+      body = namePanel() + `<div class="sj-grid">${list.map(figureCard).join('')}</div>`;
     } else if (entTab === 'event') {
       bar = `<div class="sj-ef-bar"><span class="sj-count">共 ${EV.events.length} 起 · 依纪年先后排列</span></div>`;
       body = `<div class="sj-grid">${EV.events.map(eventCard).join('')}</div>`;
@@ -1933,7 +1933,7 @@ const SHIJI_APP = (function () {
           .map(n => fetch(J + n).then(r => r.ok ? r.json() : null)));
         ATLAS = rs[0] || (typeof window !== 'undefined' ? window.SHIJI_ATLAS : null) || null;
         PLACES = rs[1] || (typeof window !== 'undefined' ? window.SHIJI_PLACES : null) || null;
-        NAMES = rs[2] || null;
+        NAMES = rs[2] || (typeof window !== 'undefined' ? window.SHIJI_NAMES : null) || null;
       }
     } catch (e) { /* 时空数据缺失时地图页显示空态 */ }
   }
@@ -2116,6 +2116,43 @@ const SHIJI_APP = (function () {
     }
   }
 
+  /* 地名规范化表：数据来自 places.json（DuckDB 导出） */
+  function atPlacesInit() {
+    const body = document.getElementById('at-place-body');
+    if (!body || !PLACES) return;
+    const q = document.getElementById('at-place-q');
+    const render = () => {
+      const key = (q ? q.value : '').trim();
+      const list = (PLACES.places || []).filter(x => !key || (x.key || '').indexOf(key) >= 0 || (x.key || '').indexOf(key) >= 0 || (x.modern || '').indexOf(key) >= 0);
+      const cnt = document.getElementById('at-place-n');
+      if (cnt) cnt.textContent = '共 ' + list.length + ' / ' + PLACES.places.length + ' 条';
+      body.innerHTML = list.map(x => {
+        const ql = ({ unique: '双源一致', multi: '多候选同址', diverge: '多候选取近', conflict: '史籍为准', stated: '史籍独证' })[x.quality] || x.quality || '—';
+        const tip = (x.quality === 'conflict' && x.conflictKm != null) ? ' title="与史籍坐标约差 ' + Math.round(x.conflictKm) + ' km，已取史籍坐标为准"' : '';
+        const qcell = x.quality === 'conflict' ? '<b' + tip + '>' + ql + '</b>' : '<span class="sj-dim"' + tip + '>' + ql + '</span>';
+        return '<tr><td><b>' + esc(x.key || '') + '</b></td><td>' + esc(x.locType || '') + '</td><td>' + esc(x.modern || '') + '</td>'
+          + '<td>' + (x.lon != null && x.lat != null ? x.lon.toFixed(3) + ', ' + x.lat.toFixed(3) : '—') + '</td>'
+          + '<td>' + qcell + '</td>'
+          + '<td class="sj-dim">' + esc(x.src || '') + '</td></tr>';
+      }).join('');
+    };
+    if (q) q.addEventListener('input', render);
+    render();
+  }
+
+  /* 称谓清洗与同名消歧：数据来自 names.json（DuckDB 导出） */
+  function namePanel() {
+    if (!NAMES) return '';
+    const ts = NAMES.typeStats || [];
+    const cf = NAMES.conflicts || [];
+    return '<div class="sj-block sj-name-panel">'
+      + '<p class="sj-note">称谓清洗：' + NAMES.stats.figures + ' 位人物共 ' + NAMES.stats.tokens + ' 个称谓，按 ' + ts.length + ' 类归一（主名 · 身份 · 号／别称 · 封爵 · 称号 · 名 · 字 · 官称 · 子称 · 氏族称 · 关系）。</p>'
+      + '<div class="sj-chips">' + ts.map(t => '<span class="sj-chip">' + esc(t.type) + ' <b>' + t.n + '</b></span>').join('') + '</div>'
+      + (cf.length ? '<p class="sj-note">同名封号 ' + cf.length + ' 组已标消歧：'
+          + cf.map(c => '<span class="sj-chip sj-chip-warn">' + esc(c.token) + ' × ' + c.nFigures + '（' + esc(String(c.figureIds)) + '）</span>').join('') + '</p>' : '')
+      + '</div>';
+  }
+
   function renderAtlas() {
     const host = document.getElementById('main-content');
     if (!ATLAS) {
@@ -2149,6 +2186,12 @@ const SHIJI_APP = (function () {
       + '<section class="sj-block">'
       + '<h2 class="ink-title">时代分布 · 时间维一览</h2>'
       + '<table class="sj-table"><thead><tr><th>时代</th><th>纪年区间</th><th>人物</th><th>事件</th></tr></thead><tbody id="at-era-body"></tbody></table>'
+      + '</section>'
+      + '<section class="sj-block">'
+      + '<h2 class="ink-title">地名规范化 · 古名与今地对照</h2>'
+      + '<p class="sj-note">共 ' + (PLACES ? PLACES.places.length : 0) + ' 条地名，按 CHGIS V6 点位与史注核定今地、经纬与依据；区域型地名（匈奴、漠北、狄等）无点坐标，不落点。</p>'
+      + '<div class="sj-ef-bar"><input class="sj-input" id="at-place-q" placeholder="搜古名 / 今地，如：平阳、洛阳、邯郸"><span class="sj-count" id="at-place-n">共 ' + (PLACES ? PLACES.places.length : 0) + ' 条</span></div>'
+      + '<div class="sj-tablewrap"><table class="sj-table"><thead><tr><th>古名</th><th>类型</th><th>今地</th><th>经纬</th><th>互校</th><th>依据</th></tr></thead><tbody id="at-place-body"></tbody></table></div>'
       + '</section>';
     const tbody = document.getElementById('at-era-body');
     (ATLAS.era || []).forEach(er => {
@@ -2159,6 +2202,7 @@ const SHIJI_APP = (function () {
         + '</td><td>' + nf + '</td><td>' + ne + '</td></tr>');
     });
     atBind();
+    atPlacesInit();
     atRender();
     atLoadBase(atPeriod(ATLAS_STATE.t)).then(() => atRender());
   }
