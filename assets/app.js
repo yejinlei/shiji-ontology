@@ -522,6 +522,7 @@ const SHIJI_APP = (function () {
 
       <section class="sj-block">
         <h2 class="ink-title">能力问题（Competency Questions）</h2>
+        <p class="sj-note">下列八问即本体的验收标准，逐条作答见 <a class="cq-link" href="cq.html">能力问题 · 作答台</a>：可答者由站内数据实时计算，数据未备者如实标缺并列出所缺之类与属性。</p>
         <table class="sj-table"><thead><tr><th>编号</th><th>问题</th><th>回答路径</th></tr></thead>
         <tbody>${cqRows}</tbody></table>
       </section>`;
