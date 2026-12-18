@@ -1,0 +1,4851 @@
+{
+ "meta": {
+  "name": "《史记》地名规范与时空互校",
+  "eraSpan": [
+   -2600,
+   -87
+  ],
+  "sources": {
+   "coord": "CHGIS V6（复旦·哈佛，县治点与郡府点）",
+   "polity": "江山时序 Jiangshan Atlas（政权疆域面）",
+   "selfbuilt": "本站据史籍与今地对应自建"
+  },
+  "qualityRule": {
+   "unique": "单一命中",
+   "multi": "多候选同址（散度≤50km）",
+   "diverge": "多候选散度大，取年代最贴近者",
+   "conflict": "与本站史籍坐标分歧>50km，取史籍坐标为准",
+   "stated": "仅本站史籍坐标",
+   "none": "未落点"
+  },
+  "politySnapshot": {
+   "zhanguo": "前260年 · 长平之战与白起拔郢",
+   "qin": "前214—210年 · 秦大一统鼎盛",
+   "xihan": "前108—60年 · 武帝拓边",
+   "donghan": "91—107年 · 燕然勒石（时代对照）"
+  },
+  "caveat": "疆域面为示意性近似；五帝至春秋部分不在面数据覆盖范围，其归属记为空。"
+ },
+ "places": [
+  {
+   "key": "平阳",
+   "placeId": "=place",
+   "locType": "邑／地",
+   "modern": "山西临汾",
+   "lon": 111.302857,
+   "lat": 35.685856,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 50.7,
+   "src": "CHGIS.cnty · 今山西襄汾县西南晋城村",
+   "crossRef": {
+    "lon": 111.51,
+    "lat": 36.08,
+    "deltaKm": null,
+    "note": "尧都平阳，今山西临汾"
+   },
+   "era": {
+    "beg": -204.0,
+    "end": 444.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "沛",
+   "placeId": "=place",
+   "locType": "邑／地",
+   "modern": "江苏沛县",
+   "lon": 116.926948,
+   "lat": 34.737995,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 11.9,
+   "src": "CHGIS.cnty · 江苏沛县",
+   "crossRef": {
+    "lon": 116.93,
+    "lat": 34.74,
+    "deltaKm": null,
+    "note": "今江苏沛县"
+   },
+   "era": {
+    "beg": -223.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "洛邑",
+   "placeId": "=place",
+   "locType": "邑",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.6,
+    "lat": 34.73,
+    "deltaKm": null,
+    "note": "今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "洛阳",
+   "placeId": "=place",
+   "locType": "邑／地",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.45,
+    "lat": 34.62,
+    "deltaKm": null,
+    "note": "今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "长安",
+   "placeId": "=place",
+   "locType": "邑／地",
+   "modern": "陕西西安",
+   "lon": 109.06288,
+   "lat": 34.21341,
+   "quality": "diverge",
+   "nCand": 4,
+   "spreadKm": 54.5,
+   "src": "CHGIS.cnty · 今陕西西安市东南二十四里白鹿原上",
+   "crossRef": {
+    "lon": 108.9,
+    "lat": 34.25,
+    "deltaKm": null,
+    "note": "西汉都，今西安"
+   },
+   "era": {
+    "beg": -173.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "上蔡",
+   "placeId": "native:上蔡",
+   "locType": "邑／地",
+   "modern": "河南上蔡",
+   "lon": 114.19977,
+   "lat": 33.19308,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.2,
+   "src": "CHGIS.cnty · 今河南上蔡县西南",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 317.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "下相",
+   "placeId": "native:下相",
+   "locType": "邑／地",
+   "modern": "江苏宿迁",
+   "lon": 118.283118,
+   "lat": 33.942922,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 24.3,
+   "src": "CHGIS.cnty · 今江苏宿迁市西南古城",
+   "crossRef": null,
+   "era": {
+    "beg": -223.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "下蔡",
+   "placeId": "native:下蔡",
+   "locType": "邑／地",
+   "modern": "安徽凤台",
+   "lon": 116.720093,
+   "lat": 32.705585,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 15.4,
+   "src": "CHGIS.cnty · 安徽凤台县治",
+   "crossRef": null,
+   "era": {
+    "beg": -222.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "东周洛阳",
+   "placeId": "native:东周洛阳",
+   "locType": "邑／地",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.45,
+    "lat": 34.62,
+    "deltaKm": null,
+    "note": "今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "东海",
+   "placeId": "native:东海",
+   "locType": "邑／地",
+   "modern": "江苏连云港",
+   "lon": 119.123381,
+   "lat": 34.563102,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 33.6,
+   "src": "CHGIS.cnty · 江苏连云港市西南海州南锦屏山侧",
+   "crossRef": null,
+   "era": {
+    "beg": -223.0,
+    "end": 351.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "丰",
+   "placeId": "native:丰",
+   "locType": "邑／地",
+   "modern": "江苏丰县",
+   "lon": 116.584183,
+   "lat": 34.703617,
+   "quality": "multi",
+   "nCand": 4,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 江苏丰县",
+   "crossRef": null,
+   "era": {
+    "beg": -154.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "临菑",
+   "placeId": "native:临菑",
+   "locType": "邑／地",
+   "modern": "山东淄博",
+   "lon": 117.96095,
+   "lat": 36.63599,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 55.2,
+   "src": "CHGIS.cnty · 今山东淄博市西南淄川区",
+   "crossRef": null,
+   "era": {
+    "beg": -187.0,
+    "end": 423.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "九黎",
+   "placeId": "native:九黎",
+   "locType": "部族／政权",
+   "modern": "山东菏泽",
+   "lon": 116.0,
+   "lat": 35.2,
+   "quality": "conflict",
+   "nCand": 3,
+   "spreadKm": 0.0,
+   "src": "九黎居地，约今山东西南",
+   "crossRef": {
+    "lon": 115.44413,
+    "lat": 35.25025,
+    "deltaKm": 50.8,
+    "note": "九黎居地，约今山东西南"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "六",
+   "placeId": "native:六",
+   "locType": "邑／地",
+   "modern": "安徽六安",
+   "lon": 116.517601,
+   "lat": 31.820169,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 21.2,
+   "src": "CHGIS.cnty · 安徽六安市治北",
+   "crossRef": null,
+   "era": {
+    "beg": -223.0,
+    "end": 310.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "匈奴",
+   "placeId": "native:匈奴",
+   "locType": "部族／政权",
+   "modern": "蒙古高原",
+   "lon": 111.75,
+   "lat": 42.0,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "匈奴中心在阴山至河套以北",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": null,
+    "xihan": "匈奴",
+    "donghan": "鲜卑"
+   }
+  },
+  {
+   "key": "单父",
+   "placeId": "native:单父",
+   "locType": "邑／地",
+   "modern": "山东单县",
+   "lon": 116.07925,
+   "lat": 34.7979,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 18.8,
+   "src": "CHGIS.cnty · 今山东单县",
+   "crossRef": null,
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "南越",
+   "placeId": "native:南越",
+   "locType": "部族／政权",
+   "modern": "广东广州",
+   "lon": 113.256066,
+   "lat": 23.134624,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 21.8,
+   "src": "CHGIS.cnty · 广东省广州市",
+   "crossRef": {
+    "lon": 113.26,
+    "lat": 23.13,
+    "deltaKm": null,
+    "note": "南越都番禺，今广州"
+   },
+   "era": {
+    "beg": -214.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "卫",
+   "placeId": "native:卫",
+   "locType": "国／政权",
+   "modern": "河南濮阳",
+   "lon": 115.15228,
+   "lat": 35.70693,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 12.5,
+   "src": "CHGIS.cnty · 今河南濮阳县驻地东二十五里处",
+   "crossRef": {
+    "lon": 115.02,
+    "lat": 35.76,
+    "deltaKm": null,
+    "note": "卫都濮阳"
+   },
+   "era": {
+    "beg": 596.0,
+    "end": 624.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "吴",
+   "placeId": "native:吴",
+   "locType": "国／政权",
+   "modern": "江苏苏州",
+   "lon": 120.618622,
+   "lat": 31.31271,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今江苏苏州市城区",
+   "crossRef": {
+    "lon": 120.62,
+    "lat": 31.31,
+    "deltaKm": null,
+    "note": "吴都姑苏，今苏州"
+   },
+   "era": {
+    "beg": -222.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "周",
+   "placeId": "native:周",
+   "locType": "国／政权",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.6,
+    "lat": 34.73,
+    "deltaKm": null,
+    "note": "周都洛邑，今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "唐",
+   "placeId": "native:唐",
+   "locType": "国／政权",
+   "modern": "山西太原",
+   "lon": 112.744682,
+   "lat": 37.678467,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 37.9,
+   "src": "CHGIS.cnty · 今山西榆次区旧城",
+   "crossRef": {
+    "lon": 112.55,
+    "lat": 37.87,
+    "deltaKm": null,
+    "note": "唐国，今山西太原晋阳"
+   },
+   "era": {
+    "beg": 14.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "商",
+   "placeId": "native:商",
+   "locType": "国／政权",
+   "modern": "河南商丘",
+   "lon": 115.64607,
+   "lat": 34.44766,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 10.4,
+   "src": "CHGIS.cnty · 今河南商丘",
+   "crossRef": {
+    "lon": 115.65,
+    "lat": 34.41,
+    "deltaKm": null,
+    "note": "商族发源，今河南商丘"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "城父",
+   "placeId": "native:城父",
+   "locType": "邑／地",
+   "modern": "安徽亳州",
+   "lon": 115.770905,
+   "lat": 33.879292,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.7,
+   "src": "CHGIS.cnty · 安徽亳州市治",
+   "crossRef": null,
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "堵阳",
+   "placeId": "native:堵阳",
+   "locType": "邑／地",
+   "modern": "河南方城",
+   "lon": 113.02336,
+   "lat": 33.25974,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 30.2,
+   "src": "CHGIS.cnty · 今河南方城东六里",
+   "crossRef": null,
+   "era": {
+    "beg": -207.0,
+    "end": 452.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "夏",
+   "placeId": "native:夏",
+   "locType": "国／政权",
+   "modern": "山西夏县",
+   "lon": 111.160118,
+   "lat": 35.180275,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山西夏县禹王乡",
+   "crossRef": {
+    "lon": 111.22,
+    "lat": 35.11,
+    "deltaKm": null,
+    "note": "夏墟，今山西夏县"
+   },
+   "era": {
+    "beg": -204.0,
+    "end": 577.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "夏阳",
+   "placeId": "native:夏阳",
+   "locType": "邑／地",
+   "modern": "陕西韩城",
+   "lon": 110.42111,
+   "lat": 35.38499,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 9.1,
+   "src": "CHGIS.cnty · 今陕西韩城县南芝川镇",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 22.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "大梁",
+   "placeId": "native:大梁",
+   "locType": "邑／地",
+   "modern": "河南开封",
+   "lon": 114.34333,
+   "lat": 34.78548,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.2,
+   "src": "CHGIS.cnty · 今河南开封市",
+   "crossRef": {
+    "lon": 114.34,
+    "lat": 34.79,
+    "deltaKm": null,
+    "note": "魏都大梁，今河南开封"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "夷维",
+   "placeId": "native:夷维",
+   "locType": "邑／地",
+   "modern": "山东高密",
+   "lon": 119.75256,
+   "lat": 36.38541,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 25.1,
+   "src": "CHGIS.cnty · 今山东高密县",
+   "crossRef": null,
+   "era": {
+    "beg": -202.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "孤竹",
+   "placeId": "native:孤竹",
+   "locType": "部族／政权",
+   "modern": "河北卢龙",
+   "lon": 118.8816,
+   "lat": 40.00867,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 29.2,
+   "src": "CHGIS.cnty · 今河北卢龙县卢龙镇西北15公里",
+   "crossRef": {
+    "lon": 118.85,
+    "lat": 39.9,
+    "deltaKm": null,
+    "note": "孤竹国，今河北卢龙"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 22.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "安陵",
+   "placeId": "native:安陵",
+   "locType": "邑／地",
+   "modern": null,
+   "lon": 114.32,
+   "lat": 33.52,
+   "quality": "conflict",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "今河南商水西南安陵故城",
+   "crossRef": {
+    "lon": 112.897606,
+    "lat": 26.07406,
+    "deltaKm": 839.2,
+    "note": "今河南商水西南安陵故城"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "宋",
+   "placeId": "native:宋",
+   "locType": "国／政权",
+   "modern": "河南商丘",
+   "lon": 115.64607,
+   "lat": 34.44766,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 10.4,
+   "src": "CHGIS.cnty · 今河南商丘",
+   "crossRef": {
+    "lon": 115.65,
+    "lat": 34.41,
+    "deltaKm": null,
+    "note": "宋都商丘"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "定陶",
+   "placeId": "native:定陶",
+   "locType": "邑／地",
+   "modern": null,
+   "lon": 115.55242,
+   "lat": 35.08947,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 18.3,
+   "src": "CHGIS.cnty · 今山东定陶县西北二公里李线庄",
+   "crossRef": null,
+   "era": {
+    "beg": -242.0,
+    "end": 626.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "宛朐",
+   "placeId": "native:宛朐",
+   "locType": "邑／地",
+   "modern": "山东菏泽",
+   "lon": 115.44413,
+   "lat": 35.25025,
+   "quality": "multi",
+   "nCand": 3,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山东菏泽市",
+   "crossRef": null,
+   "era": {
+    "beg": 488.0,
+    "end": 1165.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "居鄛",
+   "placeId": "native:居鄛",
+   "locType": "邑／地",
+   "modern": "安徽巢湖",
+   "lon": 117.827042,
+   "lat": 31.712723,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 12.8,
+   "src": "CHGIS.cnty · 安徽巢湖市北柘皋镇",
+   "crossRef": null,
+   "era": {
+    "beg": -202.0,
+    "end": 29.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "岐周",
+   "placeId": "native:岐周",
+   "locType": "部族／政权",
+   "modern": "陕西岐山",
+   "lon": 107.79633,
+   "lat": 34.47827,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 17.8,
+   "src": "CHGIS.cnty · 今陕西岐山县东岐阳",
+   "crossRef": {
+    "lon": 107.62,
+    "lat": 34.44,
+    "deltaKm": null,
+    "note": "周先公居岐，今陕西岐山"
+   },
+   "era": {
+    "beg": 445.0,
+    "end": 1261.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "广川",
+   "placeId": "native:广川",
+   "locType": "邑／地",
+   "modern": null,
+   "lon": 115.56381,
+   "lat": 37.56598,
+   "quality": "diverge",
+   "nCand": 5,
+   "spreadKm": 70.6,
+   "src": "CHGIS.cnty · 今河北冀县冀州镇",
+   "crossRef": {
+    "lon": 115.91,
+    "lat": 37.56,
+    "deltaKm": null,
+    "note": "今河北景县广川村"
+   },
+   "era": {
+    "beg": -194.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "延陵",
+   "placeId": "native:延陵",
+   "locType": "邑／地",
+   "modern": null,
+   "lon": 119.48,
+   "lat": 31.88,
+   "quality": "conflict",
+   "nCand": 5,
+   "spreadKm": 1090.3,
+   "src": "吴季札封邑，今江苏丹阳延陵",
+   "crossRef": {
+    "lon": 114.078857,
+    "lat": 40.674346,
+    "deltaKm": 1090.6,
+    "note": "吴季札封邑，今江苏丹阳延陵"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "成固",
+   "placeId": "native:成固",
+   "locType": "邑／地",
+   "modern": "陕西城固",
+   "lon": 107.3716,
+   "lat": 33.14826,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.6,
+   "src": "CHGIS.cnty · 今陕西城固县东八里",
+   "crossRef": null,
+   "era": {
+    "beg": -325.0,
+    "end": 433.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "成纪",
+   "placeId": "native:成纪",
+   "locType": "邑／地",
+   "modern": "甘肃秦安",
+   "lon": 105.942442,
+   "lat": 35.002372,
+   "quality": "diverge",
+   "nCand": 3,
+   "spreadKm": 50.7,
+   "src": "CHGIS.pref · 今甘肃省秦安县五营乡蔡河村",
+   "crossRef": null,
+   "era": {
+    "beg": 417.0,
+    "end": 438.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "昌邑",
+   "placeId": "native:昌邑",
+   "locType": "邑",
+   "modern": null,
+   "lon": 116.6,
+   "lat": 35.3,
+   "quality": "conflict",
+   "nCand": 6,
+   "spreadKm": 355.6,
+   "src": "秦昌邑县，今山东巨野南",
+   "crossRef": {
+    "lon": 119.37875,
+    "lat": 36.86346,
+    "deltaKm": 304.2,
+    "note": "秦昌邑县，今山东巨野南"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "晋",
+   "placeId": "native:晋",
+   "locType": "国／政权",
+   "modern": "山西翼城",
+   "lon": 111.799144,
+   "lat": 35.67346,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 16.4,
+   "src": "CHGIS.cnty · 今山西翼城东南北绛村",
+   "crossRef": {
+    "lon": 111.5,
+    "lat": 35.6,
+    "deltaKm": null,
+    "note": "晋都绛，今山西翼城曲沃一带"
+   },
+   "era": {
+    "beg": 488.0,
+    "end": 904.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "有熊",
+   "placeId": "native:有熊",
+   "locType": "部族／政权",
+   "modern": "河南新郑",
+   "lon": 113.71909,
+   "lat": 34.39732,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 13.6,
+   "src": "CHGIS.cnty · 今河南新郑",
+   "crossRef": {
+    "lon": 113.74,
+    "lat": 34.4,
+    "deltaKm": null,
+    "note": "有熊之墟，今河南新郑"
+   },
+   "era": {
+    "beg": -230.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "杜县",
+   "placeId": "native:杜县",
+   "locType": "县",
+   "modern": "陕西西安",
+   "lon": 109.06288,
+   "lat": 34.21341,
+   "quality": "diverge",
+   "nCand": 4,
+   "spreadKm": 54.5,
+   "src": "CHGIS.cnty · 今陕西西安市东南二十四里白鹿原上",
+   "crossRef": null,
+   "era": {
+    "beg": -173.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "梁",
+   "placeId": "native:梁",
+   "locType": "国／政权",
+   "modern": "河南开封",
+   "lon": 114.34333,
+   "lat": 34.78548,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.2,
+   "src": "CHGIS.cnty · 今河南开封市",
+   "crossRef": {
+    "lon": 114.34,
+    "lat": 34.79,
+    "deltaKm": null,
+    "note": "魏又称梁，都大梁"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "梁国成安",
+   "placeId": "native:梁国成安",
+   "locType": "国／政权",
+   "modern": "河北成安",
+   "lon": 114.75715,
+   "lat": 36.40456,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 7.0,
+   "src": "CHGIS.cnty · 今河北成安县成安镇东南十余里处",
+   "crossRef": null,
+   "era": {
+    "beg": -201.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "楚",
+   "placeId": "native:楚",
+   "locType": "国／政权",
+   "modern": "湖北荆州",
+   "lon": 112.190773,
+   "lat": 30.350445,
+   "quality": "unique",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "CHGIS.pref · 今湖北省江陵县",
+   "crossRef": {
+    "lon": 112.19,
+    "lat": 30.35,
+    "deltaKm": null,
+    "note": "楚都郢，今湖北荆州"
+   },
+   "era": {
+    "beg": -278.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "沛丰邑",
+   "placeId": "native:沛丰邑",
+   "locType": "邑",
+   "modern": "江苏沛县",
+   "lon": 116.926948,
+   "lat": 34.737995,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 11.9,
+   "src": "CHGIS.cnty · 江苏沛县",
+   "crossRef": null,
+   "era": {
+    "beg": -223.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "河东平阳",
+   "placeId": "native:河东平阳",
+   "locType": "邑／地",
+   "modern": "山西临汾",
+   "lon": 111.302857,
+   "lat": 35.685856,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 50.7,
+   "src": "CHGIS.cnty · 今山西襄汾县西南晋城村",
+   "crossRef": null,
+   "era": {
+    "beg": -204.0,
+    "end": 444.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "河东杨",
+   "placeId": "native:河东杨",
+   "locType": "邑／地",
+   "modern": "山西洪洞",
+   "lon": 111.711037,
+   "lat": 36.174934,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 31.5,
+   "src": "CHGIS.cnty · 今山西洪洞县东南曲亭镇",
+   "crossRef": null,
+   "era": {
+    "beg": 441.0,
+    "end": 444.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "淮南",
+   "placeId": "native:淮南",
+   "locType": "邑／地",
+   "modern": "安徽淮南",
+   "lon": 117.28,
+   "lat": 32.58,
+   "quality": "conflict",
+   "nCand": 6,
+   "spreadKm": 167.9,
+   "src": "淮南国都寿春，今安徽寿县",
+   "crossRef": {
+    "lon": 116.790362,
+    "lat": 33.993724,
+    "deltaKm": 163.7,
+    "note": "淮南国都寿春，今安徽寿县"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "淮阴",
+   "placeId": "native:淮阴",
+   "locType": "邑／地",
+   "modern": "江苏淮安",
+   "lon": 119.141106,
+   "lat": 33.502789,
+   "quality": "multi",
+   "nCand": 4,
+   "spreadKm": 3.6,
+   "src": "CHGIS.cnty · 江苏淮安市",
+   "crossRef": null,
+   "era": {
+    "beg": 413.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "清河",
+   "placeId": "native:清河",
+   "locType": "邑／地",
+   "modern": "河北清河",
+   "lon": 115.58614,
+   "lat": 37.08367,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 10.1,
+   "src": "CHGIS.cnty · 今河北清河县西北",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 1070.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "渤海郡鄚",
+   "placeId": "native:渤海郡鄚",
+   "locType": "邑／地",
+   "modern": "河北任丘",
+   "lon": 116.10706,
+   "lat": 38.86037,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 13.8,
+   "src": "CHGIS.cnty · 今河北任丘市北鄚州镇",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "温",
+   "placeId": "native:温",
+   "locType": "邑／地",
+   "modern": "河南温县",
+   "lon": 113.14046,
+   "lat": 35.03095,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 21.9,
+   "src": "CHGIS.cnty · 今河南温县东北武德镇",
+   "crossRef": null,
+   "era": {
+    "beg": -206.0,
+    "end": 1127.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "濮阳",
+   "placeId": "native:濮阳",
+   "locType": "邑／地",
+   "modern": "河南濮阳",
+   "lon": 115.15228,
+   "lat": 35.70693,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 12.5,
+   "src": "CHGIS.cnty · 今河南濮阳县驻地东二十五里处",
+   "crossRef": null,
+   "era": {
+    "beg": 596.0,
+    "end": 624.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "灵寿",
+   "placeId": "native:灵寿",
+   "locType": "邑／地",
+   "modern": "河北灵寿",
+   "lon": 114.35564,
+   "lat": 38.31058,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 1.1,
+   "src": "CHGIS.cnty · 今河北灵寿县灵寿镇西北灵寿村",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "燕",
+   "placeId": "native:燕",
+   "locType": "国／政权",
+   "modern": "北京",
+   "lon": 116.368,
+   "lat": 39.93143,
+   "quality": "unique",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "CHGIS.pref · 今北京市",
+   "crossRef": {
+    "lon": 116.39,
+    "lat": 39.91,
+    "deltaKm": null,
+    "note": "燕都蓟，今北京"
+   },
+   "era": {
+    "beg": 1402.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "狄",
+   "placeId": "native:狄",
+   "locType": "国／政权",
+   "modern": "山西陕西一带",
+   "lon": 111.5,
+   "lat": 37.5,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "狄人活动区，山西陕西一带（推定）",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "真定",
+   "placeId": "native:真定",
+   "locType": "邑／地",
+   "modern": "河北正定",
+   "lon": 114.68176,
+   "lat": 38.26879,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 17.6,
+   "src": "CHGIS.cnty · 今河北正定县正定镇东北新城铺",
+   "crossRef": null,
+   "era": {
+    "beg": -203.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "睢阳",
+   "placeId": "native:睢阳",
+   "locType": "邑／地",
+   "modern": "河南商丘",
+   "lon": 115.64607,
+   "lat": 34.44766,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 10.4,
+   "src": "CHGIS.cnty · 今河南商丘",
+   "crossRef": null,
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "秦",
+   "placeId": "native:秦",
+   "locType": "国／政权",
+   "modern": "陕西凤翔",
+   "lon": 107.52285,
+   "lat": 34.47105,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 36.5,
+   "src": "CHGIS.cnty · 今陕西凤翔县东南横水镇",
+   "crossRef": {
+    "lon": 107.38,
+    "lat": 34.52,
+    "deltaKm": null,
+    "note": "秦都雍城，今陕西凤翔"
+   },
+   "era": {
+    "beg": 449.0,
+    "end": 560.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "管",
+   "placeId": "native:管",
+   "locType": "邑／地",
+   "modern": "河南郑州",
+   "lon": 113.53442,
+   "lat": 34.87436,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 18.3,
+   "src": "CHGIS.cnty · 今河南郑州市西北古荥镇",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "苦县",
+   "placeId": "native:苦县",
+   "locType": "县",
+   "modern": "河南鹿邑",
+   "lon": 115.48136,
+   "lat": 33.86077,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 20.4,
+   "src": "CHGIS.cnty · 今河南鹿邑",
+   "crossRef": null,
+   "era": {
+    "beg": -479.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "范阳",
+   "placeId": "native:范阳",
+   "locType": "邑／地",
+   "modern": "河北涿州",
+   "lon": 115.96815,
+   "lat": 39.48722,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.1,
+   "src": "CHGIS.cnty · 今河北涿州市",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "莘",
+   "placeId": "native:莘",
+   "locType": "邑／地",
+   "modern": "山东莘县",
+   "lon": 115.66508,
+   "lat": 36.23671,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 25.4,
+   "src": "CHGIS.cnty · 今山东莘县",
+   "crossRef": null,
+   "era": {
+    "beg": -196.0,
+    "end": 1912.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "菑川",
+   "placeId": "native:菑川",
+   "locType": "邑／地",
+   "modern": "山东寿光",
+   "lon": 118.75513,
+   "lat": 36.95964,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 38.1,
+   "src": "CHGIS.cnty · 今山东寿光县北古城",
+   "crossRef": null,
+   "era": {
+    "beg": -127.0,
+    "end": -56.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "蒙",
+   "placeId": "native:蒙",
+   "locType": "邑／地",
+   "modern": "山东蒙阴",
+   "lon": 117.86095,
+   "lat": 35.69789,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 31.9,
+   "src": "CHGIS.cnty · 今山东蒙阴县西南大城子",
+   "crossRef": null,
+   "era": {
+    "beg": -187.0,
+    "end": 265.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "蔡",
+   "placeId": "native:蔡",
+   "locType": "国／政权",
+   "modern": "河南上蔡",
+   "lon": 114.19977,
+   "lat": 33.19308,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.2,
+   "src": "CHGIS.cnty · 今河南上蔡县西南",
+   "crossRef": {
+    "lon": 114.37,
+    "lat": 33.27,
+    "deltaKm": null,
+    "note": "蔡都上蔡"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 317.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "薛",
+   "placeId": "native:薛",
+   "locType": "国／政权",
+   "modern": "山东薛城",
+   "lon": 117.25,
+   "lat": 34.79,
+   "quality": "conflict",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "薛国，今山东枣庄薛城",
+   "crossRef": {
+    "lon": 103.311737,
+    "lat": 31.550774,
+    "deltaKm": 1345.1,
+    "note": "薛国，今山东枣庄薛城"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "虞",
+   "placeId": "native:虞",
+   "locType": "国／政权",
+   "modern": "山西平陆",
+   "lon": 111.185144,
+   "lat": 34.816538,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 6.7,
+   "src": "CHGIS.cnty · 今山西省平陆县南茅津渡东",
+   "crossRef": {
+    "lon": 111.22,
+    "lat": 34.85,
+    "deltaKm": null,
+    "note": "虞国，今山西平陆"
+   },
+   "era": {
+    "beg": -204.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "蜀郡成都",
+   "placeId": "native:蜀郡成都",
+   "locType": "邑／地",
+   "modern": "四川成都",
+   "lon": 104.078,
+   "lat": 30.65038,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.9,
+   "src": "CHGIS.cnty · 今四川成都市旧城区",
+   "crossRef": null,
+   "era": {
+    "beg": -314.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "衡山",
+   "placeId": "native:衡山",
+   "locType": "邑／地",
+   "modern": "安徽六安",
+   "lon": 116.517601,
+   "lat": 31.820169,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 21.2,
+   "src": "CHGIS.cnty · 安徽六安市治北",
+   "crossRef": null,
+   "era": {
+    "beg": -223.0,
+    "end": 310.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "观津",
+   "placeId": "native:观津",
+   "locType": "邑／地",
+   "modern": "河北武邑",
+   "lon": 115.89066,
+   "lat": 37.80599,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 15.9,
+   "src": "CHGIS.cnty · 今河北武邑县武邑镇",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "赵",
+   "placeId": "native:赵",
+   "locType": "国／政权",
+   "modern": "河北邯郸",
+   "lon": 114.47204,
+   "lat": 36.59347,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 29.9,
+   "src": "CHGIS.cnty · 今河北邯郸市",
+   "crossRef": {
+    "lon": 114.47,
+    "lat": 36.59,
+    "deltaKm": null,
+    "note": "赵都邯郸"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "越",
+   "placeId": "native:越",
+   "locType": "国／政权",
+   "modern": "浙江绍兴",
+   "lon": 120.578262,
+   "lat": 30.004515,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.pref · 今浙江绍兴市",
+   "crossRef": {
+    "lon": 120.58,
+    "lat": 30.0,
+    "deltaKm": null,
+    "note": "越都会稽，今浙江绍兴"
+   },
+   "era": {
+    "beg": 129.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "轵",
+   "placeId": "native:轵",
+   "locType": "邑／地",
+   "modern": "河南济源",
+   "lon": 112.71826,
+   "lat": 35.042,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 43.7,
+   "src": "CHGIS.cnty · 今河南济源市轵城东二十五里",
+   "crossRef": null,
+   "era": {
+    "beg": -206.0,
+    "end": 265.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "轵县",
+   "placeId": "native:轵县",
+   "locType": "县",
+   "modern": "河南济源",
+   "lon": 112.71826,
+   "lat": 35.042,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 43.7,
+   "src": "CHGIS.cnty · 今河南济源市轵城东二十五里",
+   "crossRef": null,
+   "era": {
+    "beg": -206.0,
+    "end": 265.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "邰",
+   "placeId": "native:邰",
+   "locType": "邑／地",
+   "modern": "陕西武功",
+   "lon": 107.96592,
+   "lat": 34.22775,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 17.3,
+   "src": "CHGIS.cnty · 今陕西眉县东部",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "邹",
+   "placeId": "native:邹",
+   "locType": "邑／地",
+   "modern": "山东邹城",
+   "lon": 116.97,
+   "lat": 35.4,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "邹国，今山东邹城",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "郑",
+   "placeId": "native:郑",
+   "locType": "国／政权",
+   "modern": "河南新郑",
+   "lon": 113.71909,
+   "lat": 34.39732,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 13.6,
+   "src": "CHGIS.cnty · 今河南新郑",
+   "crossRef": {
+    "lon": 113.74,
+    "lat": 34.4,
+    "deltaKm": null,
+    "note": "郑都新郑"
+   },
+   "era": {
+    "beg": -230.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "郿",
+   "placeId": "native:郿",
+   "locType": "邑／地",
+   "modern": "陕西眉县",
+   "lon": 107.96592,
+   "lat": 34.22775,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 20.1,
+   "src": "CHGIS.cnty · 今陕西眉县东部",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "长陵",
+   "placeId": "native:长陵",
+   "locType": "邑／地",
+   "modern": "陕西咸阳",
+   "lon": 108.85463,
+   "lat": 34.41219,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今陕西咸阳渭城区窑店镇",
+   "crossRef": {
+    "lon": 108.85,
+    "lat": 34.41,
+    "deltaKm": null,
+    "note": "秦都，今咸阳东北窑店"
+   },
+   "era": {
+    "beg": -350.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阳城",
+   "placeId": "native:阳城",
+   "locType": "邑／地",
+   "modern": "河南登封",
+   "lon": 113.02462,
+   "lat": 34.45582,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 36.9,
+   "src": "CHGIS.cnty · 今河南登封",
+   "crossRef": null,
+   "era": {
+    "beg": -110.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阳夏",
+   "placeId": "native:阳夏",
+   "locType": "邑／地",
+   "modern": "河南太康",
+   "lon": 114.85638,
+   "lat": 34.06387,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 19.7,
+   "src": "CHGIS.cnty · 今河南太康县",
+   "crossRef": null,
+   "era": {
+    "beg": -221.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阳武",
+   "placeId": "native:阳武",
+   "locType": "邑／地",
+   "modern": "河南原阳",
+   "lon": 113.96297,
+   "lat": 35.05195,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 29.0,
+   "src": "CHGIS.cnty · 今河南原阳",
+   "crossRef": null,
+   "era": {
+    "beg": -205.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阳翟",
+   "placeId": "native:阳翟",
+   "locType": "邑／地",
+   "modern": "河南禹州",
+   "lon": 113.46706,
+   "lat": 34.16249,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 28.2,
+   "src": "CHGIS.cnty · 今河南禹州市",
+   "crossRef": null,
+   "era": {
+    "beg": -230.0,
+    "end": 1637.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阿鄄",
+   "placeId": "native:阿鄄",
+   "locType": "邑／地",
+   "modern": "山东鄄城",
+   "lon": 115.50356,
+   "lat": 35.67287,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 19.4,
+   "src": "CHGIS.cnty · 今山东鄄城县北旧城镇",
+   "crossRef": null,
+   "era": {
+    "beg": -242.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "陈",
+   "placeId": "native:陈",
+   "locType": "国／政权",
+   "modern": "河南淮阳",
+   "lon": 114.88245,
+   "lat": 33.73398,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 26.0,
+   "src": "CHGIS.cnty · 今河南淮阳",
+   "crossRef": {
+    "lon": 114.65,
+    "lat": 33.73,
+    "deltaKm": null,
+    "note": "陈都宛丘，今河南淮阳"
+   },
+   "era": {
+    "beg": -479.0,
+    "end": 1734.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "陈留",
+   "placeId": "native:陈留",
+   "locType": "邑／地",
+   "modern": null,
+   "lon": 114.52453,
+   "lat": 34.67319,
+   "quality": "diverge",
+   "nCand": 3,
+   "spreadKm": 194.7,
+   "src": "CHGIS.cnty · 今河南开封县东南陈留镇",
+   "crossRef": {
+    "lon": 114.52,
+    "lat": 34.67,
+    "deltaKm": null,
+    "note": "今河南开封东南陈留镇"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "陉城",
+   "placeId": "native:陉城",
+   "locType": "邑／地",
+   "modern": "山西曲沃",
+   "lon": 111.434052,
+   "lat": 35.628651,
+   "quality": "multi",
+   "nCand": 2,
+   "spreadKm": 3.5,
+   "src": "CHGIS.cnty · 今山西曲沃县西南1公里",
+   "crossRef": null,
+   "era": {
+    "beg": 35.0,
+    "end": 486.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "韩",
+   "placeId": "native:韩",
+   "locType": "国／政权",
+   "modern": "河南禹州",
+   "lon": 113.46706,
+   "lat": 34.16249,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 28.2,
+   "src": "CHGIS.cnty · 今河南禹州市",
+   "crossRef": {
+    "lon": 113.47,
+    "lat": 34.13,
+    "deltaKm": null,
+    "note": "韩都阳翟，今河南禹州"
+   },
+   "era": {
+    "beg": -230.0,
+    "end": 1637.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "颍上",
+   "placeId": "native:颍上",
+   "locType": "邑／地",
+   "modern": "安徽颍上",
+   "lon": 116.199021,
+   "lat": 32.789749,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 17.5,
+   "src": "CHGIS.cnty · 安徽颍上县江口镇",
+   "crossRef": null,
+   "era": {
+    "beg": -168.0,
+    "end": 412.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "颍川",
+   "placeId": "native:颍川",
+   "locType": "邑／地",
+   "modern": "河南禹州",
+   "lon": 113.46706,
+   "lat": 34.16249,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 28.2,
+   "src": "CHGIS.cnty · 今河南禹州市",
+   "crossRef": null,
+   "era": {
+    "beg": -230.0,
+    "end": 1637.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "颍阴",
+   "placeId": "native:颍阴",
+   "locType": "邑／地",
+   "modern": "河南许昌",
+   "lon": 113.81975,
+   "lat": 34.03139,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 23.5,
+   "src": "CHGIS.cnty · 今河南许昌市",
+   "crossRef": null,
+   "era": {
+    "beg": -207.0,
+    "end": 1367.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "频阳",
+   "placeId": "native:频阳",
+   "locType": "邑／地",
+   "modern": "陕西富平",
+   "lon": 108.81562,
+   "lat": 34.6385,
+   "quality": "diverge",
+   "nCand": 4,
+   "spreadKm": 62.0,
+   "src": "CHGIS.cnty · 今陕西泾阳县西北",
+   "crossRef": null,
+   "era": {
+    "beg": 111.0,
+    "end": 220.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "高辛",
+   "placeId": "native:高辛",
+   "locType": "部族／政权",
+   "modern": "河南商丘",
+   "lon": 115.64607,
+   "lat": 34.44766,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 10.4,
+   "src": "CHGIS.cnty · 今河南商丘",
+   "crossRef": {
+    "lon": 115.65,
+    "lat": 34.41,
+    "deltaKm": null,
+    "note": "帝喾高辛，今河南商丘"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "高阳",
+   "placeId": "native:高阳",
+   "locType": "部族／政权",
+   "modern": "河南杞县",
+   "lon": 114.77448,
+   "lat": 34.55351,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 24.8,
+   "src": "CHGIS.cnty · 今河南杞县",
+   "crossRef": {
+    "lon": 114.78,
+    "lat": 34.55,
+    "deltaKm": null,
+    "note": "颛顼高阳，今河南杞县"
+   },
+   "era": {
+    "beg": -242.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "魏",
+   "placeId": "native:魏",
+   "locType": "国／政权",
+   "modern": "河南开封",
+   "lon": 114.34333,
+   "lat": 34.78548,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.2,
+   "src": "CHGIS.cnty · 今河南开封市",
+   "crossRef": {
+    "lon": 114.34,
+    "lat": 34.79,
+    "deltaKm": null,
+    "note": "魏都大梁，今河南开封"
+   },
+   "era": {
+    "beg": -225.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "鲁",
+   "placeId": "native:鲁",
+   "locType": "国／政权",
+   "modern": "山东曲阜",
+   "lon": 116.98606,
+   "lat": 35.59755,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山东曲阜市",
+   "crossRef": {
+    "lon": 116.99,
+    "lat": 35.6,
+    "deltaKm": null,
+    "note": "鲁都曲阜"
+   },
+   "era": {
+    "beg": -182.0,
+    "end": 1912.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "鲁国陬邑",
+   "placeId": "native:鲁国陬邑",
+   "locType": "邑",
+   "modern": "山东曲阜",
+   "lon": 116.98606,
+   "lat": 35.59755,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山东曲阜市",
+   "crossRef": {
+    "lon": 116.99,
+    "lat": 35.6,
+    "deltaKm": null,
+    "note": "鲁都，今山东曲阜"
+   },
+   "era": {
+    "beg": -182.0,
+    "end": 1912.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "齐",
+   "placeId": "native:齐",
+   "locType": "国／政权",
+   "modern": "山东淄博",
+   "lon": 117.96095,
+   "lat": 36.63599,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 55.2,
+   "src": "CHGIS.cnty · 今山东淄博市西南淄川区",
+   "crossRef": {
+    "lon": 118.05,
+    "lat": 36.8,
+    "deltaKm": null,
+    "note": "齐国都临淄，今山东淄博"
+   },
+   "era": {
+    "beg": -187.0,
+    "end": 423.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "齐国临菑",
+   "placeId": "native:齐国临菑",
+   "locType": "国／政权",
+   "modern": "山东淄博",
+   "lon": 117.96095,
+   "lat": 36.63599,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 55.2,
+   "src": "CHGIS.cnty · 今山东淄博市西南淄川区",
+   "crossRef": null,
+   "era": {
+    "beg": -187.0,
+    "end": 423.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "涿鹿",
+   "placeId": "sjg001",
+   "locType": "地",
+   "modern": "河北涿鹿",
+   "lon": 115.18146,
+   "lat": 40.37951,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.8,
+   "src": "CHGIS.cnty · 今河北涿鹿县涿鹿镇西",
+   "crossRef": {
+    "lon": 115.2,
+    "lat": 40.38,
+    "deltaKm": null,
+    "note": "今河北涿鹿"
+   },
+   "era": {
+    "beg": -202.0,
+    "end": 219.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "阪泉",
+   "placeId": "sjg002",
+   "locType": "地",
+   "modern": "河北涿鹿东南",
+   "lon": 115.18146,
+   "lat": 40.37951,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.8,
+   "src": "CHGIS.cnty · 今河北涿鹿县涿鹿镇西",
+   "crossRef": {
+    "lon": 115.15,
+    "lat": 40.35,
+    "deltaKm": null,
+    "note": "今河北涿鹿东南"
+   },
+   "era": {
+    "beg": -202.0,
+    "end": 219.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "鸣条",
+   "placeId": "sjg003",
+   "locType": "地",
+   "modern": "山西夏县",
+   "lon": 111.160118,
+   "lat": 35.180275,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山西夏县禹王乡",
+   "crossRef": {
+    "lon": 111.22,
+    "lat": 35.11,
+    "deltaKm": null,
+    "note": "今山西夏县西"
+   },
+   "era": {
+    "beg": -204.0,
+    "end": 577.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "牧野",
+   "placeId": "sjg004",
+   "locType": "地",
+   "modern": "河南淇县南",
+   "lon": 114.19437,
+   "lat": 35.60645,
+   "quality": "multi",
+   "nCand": 3,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今河南淇县",
+   "crossRef": {
+    "lon": 114.1,
+    "lat": 35.3,
+    "deltaKm": null,
+    "note": "今河南淇县南"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 534.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "镐京",
+   "placeId": "sjg005",
+   "locType": "都",
+   "modern": "陕西西安",
+   "lon": 109.06288,
+   "lat": 34.21341,
+   "quality": "diverge",
+   "nCand": 4,
+   "spreadKm": 54.5,
+   "src": "CHGIS.cnty · 今陕西西安市东南二十四里白鹿原上",
+   "crossRef": {
+    "lon": 108.75,
+    "lat": 34.23,
+    "deltaKm": null,
+    "note": "西周都，今西安沣河一带"
+   },
+   "era": {
+    "beg": -173.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "洛邑",
+   "placeId": "sjg006",
+   "locType": "都",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.6,
+    "lat": 34.73,
+    "deltaKm": null,
+    "note": "今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "临淄",
+   "placeId": "sjg007",
+   "locType": "都",
+   "modern": "山东淄博",
+   "lon": 117.96095,
+   "lat": 36.63599,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 55.2,
+   "src": "CHGIS.cnty · 今山东淄博市西南淄川区",
+   "crossRef": {
+    "lon": 118.05,
+    "lat": 36.8,
+    "deltaKm": null,
+    "note": "齐都，今淄博临淄区"
+   },
+   "era": {
+    "beg": -187.0,
+    "end": 423.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "城濮",
+   "placeId": "sjg008",
+   "locType": "地",
+   "modern": "山东鄄城",
+   "lon": 115.50356,
+   "lat": 35.67287,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 19.4,
+   "src": "CHGIS.cnty · 今山东鄄城县北旧城镇",
+   "crossRef": {
+    "lon": 115.65,
+    "lat": 35.55,
+    "deltaKm": null,
+    "note": "今山东鄄城"
+   },
+   "era": {
+    "beg": -242.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "泓水",
+   "placeId": "sjg009",
+   "locType": "川",
+   "modern": "河南柘城",
+   "lon": 115.29646,
+   "lat": 34.07661,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 29.8,
+   "src": "CHGIS.cnty · 今河南柘城",
+   "crossRef": {
+    "lon": 115.1,
+    "lat": 34.1,
+    "deltaKm": null,
+    "note": "今河南柘城"
+   },
+   "era": {
+    "beg": -224.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "邲",
+   "placeId": "sjg010",
+   "locType": "地",
+   "modern": "河南荥阳",
+   "lon": 113.43846,
+   "lat": 34.71545,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 31.4,
+   "src": "CHGIS.cnty · 今河南荥阳东南京襄城",
+   "crossRef": {
+    "lon": 113.3,
+    "lat": 34.85,
+    "deltaKm": null,
+    "note": "今河南荥阳"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "韩",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "郢",
+   "placeId": "sjg011",
+   "locType": "都",
+   "modern": "湖北荆州",
+   "lon": 112.190773,
+   "lat": 30.350445,
+   "quality": "unique",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "CHGIS.pref · 今湖北省江陵县",
+   "crossRef": {
+    "lon": 112.19,
+    "lat": 30.35,
+    "deltaKm": null,
+    "note": "楚都，今湖北荆州"
+   },
+   "era": {
+    "beg": -278.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "姑苏",
+   "placeId": "sjg012",
+   "locType": "都",
+   "modern": "江苏苏州",
+   "lon": 120.618622,
+   "lat": 31.31271,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今江苏苏州市城区",
+   "crossRef": {
+    "lon": 120.62,
+    "lat": 31.31,
+    "deltaKm": null,
+    "note": "吴都，今苏州"
+   },
+   "era": {
+    "beg": -222.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "会稽",
+   "placeId": "sjg013",
+   "locType": "山",
+   "modern": "浙江绍兴",
+   "lon": 120.578262,
+   "lat": 30.004515,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.pref · 今浙江绍兴市",
+   "crossRef": {
+    "lon": 120.58,
+    "lat": 30.0,
+    "deltaKm": null,
+    "note": "今浙江绍兴"
+   },
+   "era": {
+    "beg": 129.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "桂陵",
+   "placeId": "sjg014",
+   "locType": "地",
+   "modern": "河南长垣",
+   "lon": 114.62229,
+   "lat": 35.14716,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 29.9,
+   "src": "CHGIS.cnty · 今河南长垣县驻地西南十里“司家坡”",
+   "crossRef": {
+    "lon": 114.9,
+    "lat": 35.25,
+    "deltaKm": null,
+    "note": "今河南长垣"
+   },
+   "era": {
+    "beg": 596.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "魏",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "马陵",
+   "placeId": "sjg015",
+   "locType": "地",
+   "modern": "山东莘县",
+   "lon": 115.66508,
+   "lat": 36.23671,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 25.4,
+   "src": "CHGIS.cnty · 今山东莘县",
+   "crossRef": {
+    "lon": 115.6,
+    "lat": 35.9,
+    "deltaKm": null,
+    "note": "今山东莘县"
+   },
+   "era": {
+    "beg": -196.0,
+    "end": 1912.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "长平",
+   "placeId": "sjg016",
+   "locType": "地",
+   "modern": "山西高平",
+   "lon": 112.919586,
+   "lat": 35.792057,
+   "quality": "multi",
+   "nCand": 4,
+   "spreadKm": 9.9,
+   "src": "CHGIS.cnty · 今山西高平市区",
+   "crossRef": {
+    "lon": 112.9,
+    "lat": 35.8,
+    "deltaKm": null,
+    "note": "今山西高平"
+   },
+   "era": {
+    "beg": -247.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "邯郸",
+   "placeId": "sjg017",
+   "locType": "都",
+   "modern": "河北邯郸",
+   "lon": 114.47204,
+   "lat": 36.59347,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 29.9,
+   "src": "CHGIS.cnty · 今河北邯郸市",
+   "crossRef": {
+    "lon": 114.47,
+    "lat": 36.59,
+    "deltaKm": null,
+    "note": "赵都，今河北邯郸"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "巨鹿",
+   "placeId": "sjg018",
+   "locType": "地",
+   "modern": "河北平乡",
+   "lon": 114.91842,
+   "lat": 36.98014,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今河北平乡县西南平乡",
+   "crossRef": {
+    "lon": 114.9,
+    "lat": 37.1,
+    "deltaKm": null,
+    "note": "今河北平乡"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "潍水",
+   "placeId": "sjg019",
+   "locType": "川",
+   "modern": "山东潍河",
+   "lon": 119.3,
+   "lat": 36.7,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "今山东潍河",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "井陉",
+   "placeId": "sjg020",
+   "locType": "关",
+   "modern": "河北井陉",
+   "lon": 114.04595,
+   "lat": 38.19603,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 41.0,
+   "src": "CHGIS.cnty · 今河北井陉县驻地微水镇北北陉一带",
+   "crossRef": {
+    "lon": 114.1,
+    "lat": 38.03,
+    "deltaKm": null,
+    "note": "今河北井陉"
+   },
+   "era": {
+    "beg": 219.0,
+    "end": 1072.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "垓下",
+   "placeId": "sjg021",
+   "locType": "地",
+   "modern": "安徽灵璧",
+   "lon": 117.552033,
+   "lat": 33.545803,
+   "quality": "multi",
+   "nCand": 2,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 安徽灵璧县治",
+   "crossRef": {
+    "lon": 117.6,
+    "lat": 33.55,
+    "deltaKm": null,
+    "note": "今安徽灵璧"
+   },
+   "era": {
+    "beg": 1092.0,
+    "end": 1911.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "咸阳",
+   "placeId": "sjg022",
+   "locType": "都",
+   "modern": "陕西咸阳",
+   "lon": 108.85463,
+   "lat": 34.41219,
+   "quality": "multi",
+   "nCand": 5,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今陕西咸阳渭城区窑店镇",
+   "crossRef": {
+    "lon": 108.85,
+    "lat": 34.41,
+    "deltaKm": null,
+    "note": "秦都，今咸阳东北窑店"
+   },
+   "era": {
+    "beg": -350.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "沛",
+   "placeId": "sjg023",
+   "locType": "县",
+   "modern": "江苏沛县",
+   "lon": 116.926948,
+   "lat": 34.737995,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 11.9,
+   "src": "CHGIS.cnty · 江苏沛县",
+   "crossRef": {
+    "lon": 116.93,
+    "lat": 34.74,
+    "deltaKm": null,
+    "note": "今江苏沛县"
+   },
+   "era": {
+    "beg": -223.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "长安",
+   "placeId": "sjg024",
+   "locType": "都",
+   "modern": "陕西西安",
+   "lon": 109.06288,
+   "lat": 34.21341,
+   "quality": "diverge",
+   "nCand": 4,
+   "spreadKm": 54.5,
+   "src": "CHGIS.cnty · 今陕西西安市东南二十四里白鹿原上",
+   "crossRef": {
+    "lon": 108.9,
+    "lat": 34.25,
+    "deltaKm": null,
+    "note": "西汉都，今西安"
+   },
+   "era": {
+    "beg": -173.0,
+    "end": 24.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "洛阳",
+   "placeId": "sjg025",
+   "locType": "都",
+   "modern": "河南洛阳",
+   "lon": 112.59556,
+   "lat": 34.92004,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 33.8,
+   "src": "CHGIS.cnty · 今河南洛阳市东北吉利区冶戍西北",
+   "crossRef": {
+    "lon": 112.45,
+    "lat": 34.62,
+    "deltaKm": null,
+    "note": "今河南洛阳"
+   },
+   "era": {
+    "beg": -206.0,
+    "end": 555.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "漠北",
+   "placeId": "sjg026",
+   "locType": "地",
+   "modern": "蒙古高原",
+   "lon": 107.5,
+   "lat": 47.5,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "漠北，约今蒙古高原（推定）",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": null,
+    "xihan": "匈奴",
+    "donghan": "鲜卑"
+   }
+  },
+  {
+   "key": "白登",
+   "placeId": "sjg027",
+   "locType": "山",
+   "modern": "山西大同",
+   "lon": 113.307537,
+   "lat": 40.105744,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 139.4,
+   "src": "CHGIS.cnty · 今山西大同市北门外",
+   "crossRef": {
+    "lon": 113.3,
+    "lat": 40.1,
+    "deltaKm": null,
+    "note": "今山西大同东"
+   },
+   "era": {
+    "beg": -221.0,
+    "end": 13.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "平阳",
+   "placeId": "sjg028",
+   "locType": "县",
+   "modern": "山西临汾",
+   "lon": 111.302857,
+   "lat": 35.685856,
+   "quality": "diverge",
+   "nCand": 6,
+   "spreadKm": 50.7,
+   "src": "CHGIS.cnty · 今山西襄汾县西南晋城村",
+   "crossRef": {
+    "lon": 111.51,
+    "lat": 36.08,
+    "deltaKm": null,
+    "note": "尧都平阳，今山西临汾"
+   },
+   "era": {
+    "beg": -204.0,
+    "end": 444.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "大泽乡",
+   "placeId": "sjg029",
+   "locType": "乡",
+   "modern": "安徽宿州",
+   "lon": 117.1,
+   "lat": 33.6,
+   "quality": "stated",
+   "nCand": 1,
+   "spreadKm": 0.0,
+   "src": "今安徽宿州东南",
+   "crossRef": null,
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "楚",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "鸿门",
+   "placeId": "sjg030",
+   "locType": "地",
+   "modern": "陕西西安临潼",
+   "lon": 109.2,
+   "lat": 34.4,
+   "quality": "conflict",
+   "nCand": 3,
+   "spreadKm": 515.9,
+   "src": "今西安临潼东",
+   "crossRef": {
+    "lon": 107.600916,
+    "lat": 37.592749,
+    "deltaKm": 383.0,
+    "note": "今西安临潼东"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "番禺",
+   "placeId": "sjg031",
+   "locType": "都",
+   "modern": "广东广州",
+   "lon": 113.256066,
+   "lat": 23.134624,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 21.8,
+   "src": "CHGIS.cnty · 广东省广州市",
+   "crossRef": {
+    "lon": 113.26,
+    "lat": 23.13,
+    "deltaKm": null,
+    "note": "南越都，今广州"
+   },
+   "era": {
+    "beg": -214.0,
+    "end": 1911.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "敦煌",
+   "placeId": "sjg032",
+   "locType": "郡",
+   "modern": "甘肃敦煌",
+   "lon": 94.66,
+   "lat": 40.14,
+   "quality": "conflict",
+   "nCand": 6,
+   "spreadKm": 106.6,
+   "src": "今甘肃敦煌",
+   "crossRef": {
+    "lon": 94.10114,
+    "lat": 39.90532,
+    "deltaKm": 54.3,
+    "note": "今甘肃敦煌"
+   },
+   "era": {
+    "beg": null,
+    "end": null,
+    "inEra": null
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "月氏",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "沙丘",
+   "placeId": "sjg033",
+   "locType": "地",
+   "modern": "河北广宗",
+   "lon": 115.15894,
+   "lat": 37.08461,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 27.7,
+   "src": "CHGIS.cnty · 今河北广宗县广宗镇东北",
+   "crossRef": {
+    "lon": 115.2,
+    "lat": 37.2,
+    "deltaKm": null,
+    "note": "今河北广宗"
+   },
+   "era": {
+    "beg": -144.0,
+    "end": 316.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": "赵",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "曲阜",
+   "placeId": "sjg034",
+   "locType": "都",
+   "modern": "山东曲阜",
+   "lon": 116.98606,
+   "lat": 35.59755,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 0.0,
+   "src": "CHGIS.cnty · 今山东曲阜市",
+   "crossRef": {
+    "lon": 116.99,
+    "lat": 35.6,
+    "deltaKm": null,
+    "note": "鲁都，今山东曲阜"
+   },
+   "era": {
+    "beg": -182.0,
+    "end": 1912.0,
+    "inEra": true
+   },
+   "polity": {
+    "zhanguo": null,
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  },
+  {
+   "key": "雍城",
+   "placeId": "sjg035",
+   "locType": "都",
+   "modern": "陕西凤翔",
+   "lon": 107.52285,
+   "lat": 34.47105,
+   "quality": "multi",
+   "nCand": 6,
+   "spreadKm": 36.5,
+   "src": "CHGIS.cnty · 今陕西凤翔县东南横水镇",
+   "crossRef": {
+    "lon": 107.38,
+    "lat": 34.52,
+    "deltaKm": null,
+    "note": "秦旧都，今陕西凤翔"
+   },
+   "era": {
+    "beg": 449.0,
+    "end": 560.0,
+    "inEra": false
+   },
+   "polity": {
+    "zhanguo": "秦",
+    "qin": "秦",
+    "xihan": "汉",
+    "donghan": "东汉"
+   }
+  }
+ ],
+ "placeAlias": [
+  {
+   "alias": "临淄",
+   "canonical": "临菑",
+   "basis": "齐都，今淄博临淄区"
+  },
+  {
+   "alias": "镐京",
+   "canonical": "宗周",
+   "basis": "西周都城，今西安沣河一带"
+  },
+  {
+   "alias": "会稽",
+   "canonical": "山阴",
+   "basis": "今浙江绍兴"
+  },
+  {
+   "alias": "洛邑",
+   "canonical": "成周",
+   "basis": "东周都城，今洛阳"
+  },
+  {
+   "alias": "郢",
+   "canonical": "江陵",
+   "basis": "楚都通称，今湖北荆州；楚迁都后另有陈、寿春称郢"
+  },
+  {
+   "alias": "长安",
+   "canonical": "沣镐",
+   "basis": "西汉都，与西周镐京同在西安"
+  },
+  {
+   "alias": "咸阳",
+   "canonical": "渭城",
+   "basis": "秦都，今咸阳"
+  },
+  {
+   "alias": "姑苏",
+   "canonical": "阖闾城",
+   "basis": "吴都，今苏州"
+  }
+ ],
+ "placeEntities": [
+  {
+   "key": "平阳",
+   "placeId": "=place",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山西临汾",
+   "note": ""
+  },
+  {
+   "key": "沛",
+   "placeId": "=place",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "江苏沛县",
+   "note": ""
+  },
+  {
+   "key": "洛邑",
+   "placeId": "=place",
+   "origin": "native",
+   "locType": "邑",
+   "modern": "河南洛阳",
+   "note": ""
+  },
+  {
+   "key": "洛阳",
+   "placeId": "=place",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南洛阳",
+   "note": ""
+  },
+  {
+   "key": "长安",
+   "placeId": "=place",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西西安",
+   "note": ""
+  },
+  {
+   "key": "上蔡",
+   "placeId": "native:上蔡",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南上蔡",
+   "note": ""
+  },
+  {
+   "key": "下相",
+   "placeId": "native:下相",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "江苏宿迁",
+   "note": ""
+  },
+  {
+   "key": "下蔡",
+   "placeId": "native:下蔡",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽凤台",
+   "note": ""
+  },
+  {
+   "key": "东周洛阳",
+   "placeId": "native:东周洛阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南洛阳",
+   "note": ""
+  },
+  {
+   "key": "东海",
+   "placeId": "native:东海",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "江苏连云港",
+   "note": ""
+  },
+  {
+   "key": "丰",
+   "placeId": "native:丰",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "江苏丰县",
+   "note": ""
+  },
+  {
+   "key": "临菑",
+   "placeId": "native:临菑",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东淄博",
+   "note": ""
+  },
+  {
+   "key": "九黎",
+   "placeId": "native:九黎",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "山东菏泽",
+   "note": ""
+  },
+  {
+   "key": "六",
+   "placeId": "native:六",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽六安",
+   "note": ""
+  },
+  {
+   "key": "匈奴",
+   "placeId": "native:匈奴",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "蒙古高原",
+   "note": ""
+  },
+  {
+   "key": "单父",
+   "placeId": "native:单父",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东单县",
+   "note": ""
+  },
+  {
+   "key": "南越",
+   "placeId": "native:南越",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "广东广州",
+   "note": ""
+  },
+  {
+   "key": "卫",
+   "placeId": "native:卫",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南濮阳",
+   "note": ""
+  },
+  {
+   "key": "吴",
+   "placeId": "native:吴",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "江苏苏州",
+   "note": ""
+  },
+  {
+   "key": "周",
+   "placeId": "native:周",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南洛阳",
+   "note": ""
+  },
+  {
+   "key": "唐",
+   "placeId": "native:唐",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山西太原",
+   "note": ""
+  },
+  {
+   "key": "商",
+   "placeId": "native:商",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南商丘",
+   "note": ""
+  },
+  {
+   "key": "城父",
+   "placeId": "native:城父",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽亳州",
+   "note": ""
+  },
+  {
+   "key": "堵阳",
+   "placeId": "native:堵阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南方城",
+   "note": ""
+  },
+  {
+   "key": "夏",
+   "placeId": "native:夏",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山西夏县",
+   "note": ""
+  },
+  {
+   "key": "夏阳",
+   "placeId": "native:夏阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西韩城",
+   "note": ""
+  },
+  {
+   "key": "大梁",
+   "placeId": "native:大梁",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南开封",
+   "note": ""
+  },
+  {
+   "key": "夷维",
+   "placeId": "native:夷维",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东高密",
+   "note": ""
+  },
+  {
+   "key": "孤竹",
+   "placeId": "native:孤竹",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "河北卢龙",
+   "note": ""
+  },
+  {
+   "key": "安陵",
+   "placeId": "native:安陵",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "宋",
+   "placeId": "native:宋",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南商丘",
+   "note": ""
+  },
+  {
+   "key": "定陶",
+   "placeId": "native:定陶",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "宛朐",
+   "placeId": "native:宛朐",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东菏泽",
+   "note": ""
+  },
+  {
+   "key": "居鄛",
+   "placeId": "native:居鄛",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽巢湖",
+   "note": ""
+  },
+  {
+   "key": "岐周",
+   "placeId": "native:岐周",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "陕西岐山",
+   "note": ""
+  },
+  {
+   "key": "广川",
+   "placeId": "native:广川",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "延陵",
+   "placeId": "native:延陵",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "成固",
+   "placeId": "native:成固",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西城固",
+   "note": ""
+  },
+  {
+   "key": "成纪",
+   "placeId": "native:成纪",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "甘肃秦安",
+   "note": ""
+  },
+  {
+   "key": "昌邑",
+   "placeId": "native:昌邑",
+   "origin": "native",
+   "locType": "邑",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "晋",
+   "placeId": "native:晋",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山西翼城",
+   "note": ""
+  },
+  {
+   "key": "有熊",
+   "placeId": "native:有熊",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "河南新郑",
+   "note": ""
+  },
+  {
+   "key": "杜县",
+   "placeId": "native:杜县",
+   "origin": "native",
+   "locType": "县",
+   "modern": "陕西西安",
+   "note": ""
+  },
+  {
+   "key": "梁",
+   "placeId": "native:梁",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南开封",
+   "note": ""
+  },
+  {
+   "key": "梁国成安",
+   "placeId": "native:梁国成安",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河北成安",
+   "note": ""
+  },
+  {
+   "key": "楚",
+   "placeId": "native:楚",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "湖北荆州",
+   "note": ""
+  },
+  {
+   "key": "沛丰邑",
+   "placeId": "native:沛丰邑",
+   "origin": "native",
+   "locType": "邑",
+   "modern": "江苏沛县",
+   "note": ""
+  },
+  {
+   "key": "河东平阳",
+   "placeId": "native:河东平阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山西临汾",
+   "note": ""
+  },
+  {
+   "key": "河东杨",
+   "placeId": "native:河东杨",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山西洪洞",
+   "note": ""
+  },
+  {
+   "key": "淮南",
+   "placeId": "native:淮南",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽淮南",
+   "note": ""
+  },
+  {
+   "key": "淮阴",
+   "placeId": "native:淮阴",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "江苏淮安",
+   "note": ""
+  },
+  {
+   "key": "清河",
+   "placeId": "native:清河",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北清河",
+   "note": ""
+  },
+  {
+   "key": "渤海郡鄚",
+   "placeId": "native:渤海郡鄚",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北任丘",
+   "note": ""
+  },
+  {
+   "key": "温",
+   "placeId": "native:温",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南温县",
+   "note": ""
+  },
+  {
+   "key": "濮阳",
+   "placeId": "native:濮阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南濮阳",
+   "note": ""
+  },
+  {
+   "key": "灵寿",
+   "placeId": "native:灵寿",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北灵寿",
+   "note": ""
+  },
+  {
+   "key": "燕",
+   "placeId": "native:燕",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "北京",
+   "note": ""
+  },
+  {
+   "key": "狄",
+   "placeId": "native:狄",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山西陕西一带",
+   "note": ""
+  },
+  {
+   "key": "真定",
+   "placeId": "native:真定",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北正定",
+   "note": ""
+  },
+  {
+   "key": "睢阳",
+   "placeId": "native:睢阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南商丘",
+   "note": ""
+  },
+  {
+   "key": "秦",
+   "placeId": "native:秦",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "陕西凤翔",
+   "note": ""
+  },
+  {
+   "key": "管",
+   "placeId": "native:管",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南郑州",
+   "note": ""
+  },
+  {
+   "key": "苦县",
+   "placeId": "native:苦县",
+   "origin": "native",
+   "locType": "县",
+   "modern": "河南鹿邑",
+   "note": ""
+  },
+  {
+   "key": "范阳",
+   "placeId": "native:范阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北涿州",
+   "note": ""
+  },
+  {
+   "key": "莘",
+   "placeId": "native:莘",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东莘县",
+   "note": ""
+  },
+  {
+   "key": "菑川",
+   "placeId": "native:菑川",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东寿光",
+   "note": ""
+  },
+  {
+   "key": "蒙",
+   "placeId": "native:蒙",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东蒙阴",
+   "note": ""
+  },
+  {
+   "key": "蔡",
+   "placeId": "native:蔡",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南上蔡",
+   "note": ""
+  },
+  {
+   "key": "薛",
+   "placeId": "native:薛",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山东薛城",
+   "note": ""
+  },
+  {
+   "key": "虞",
+   "placeId": "native:虞",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山西平陆",
+   "note": ""
+  },
+  {
+   "key": "蜀郡成都",
+   "placeId": "native:蜀郡成都",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "四川成都",
+   "note": ""
+  },
+  {
+   "key": "衡山",
+   "placeId": "native:衡山",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽六安",
+   "note": ""
+  },
+  {
+   "key": "观津",
+   "placeId": "native:观津",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河北武邑",
+   "note": ""
+  },
+  {
+   "key": "赵",
+   "placeId": "native:赵",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河北邯郸",
+   "note": ""
+  },
+  {
+   "key": "越",
+   "placeId": "native:越",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "浙江绍兴",
+   "note": ""
+  },
+  {
+   "key": "轵",
+   "placeId": "native:轵",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南济源",
+   "note": ""
+  },
+  {
+   "key": "轵县",
+   "placeId": "native:轵县",
+   "origin": "native",
+   "locType": "县",
+   "modern": "河南济源",
+   "note": ""
+  },
+  {
+   "key": "邰",
+   "placeId": "native:邰",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西武功",
+   "note": ""
+  },
+  {
+   "key": "邹",
+   "placeId": "native:邹",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东邹城",
+   "note": ""
+  },
+  {
+   "key": "郑",
+   "placeId": "native:郑",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南新郑",
+   "note": ""
+  },
+  {
+   "key": "郿",
+   "placeId": "native:郿",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西眉县",
+   "note": ""
+  },
+  {
+   "key": "长陵",
+   "placeId": "native:长陵",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西咸阳",
+   "note": ""
+  },
+  {
+   "key": "阳城",
+   "placeId": "native:阳城",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南登封",
+   "note": ""
+  },
+  {
+   "key": "阳夏",
+   "placeId": "native:阳夏",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南太康",
+   "note": ""
+  },
+  {
+   "key": "阳武",
+   "placeId": "native:阳武",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南原阳",
+   "note": ""
+  },
+  {
+   "key": "阳翟",
+   "placeId": "native:阳翟",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南禹州",
+   "note": ""
+  },
+  {
+   "key": "阿鄄",
+   "placeId": "native:阿鄄",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山东鄄城",
+   "note": ""
+  },
+  {
+   "key": "陈",
+   "placeId": "native:陈",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南淮阳",
+   "note": ""
+  },
+  {
+   "key": "陈留",
+   "placeId": "native:陈留",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": null,
+   "note": ""
+  },
+  {
+   "key": "陉城",
+   "placeId": "native:陉城",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "山西曲沃",
+   "note": ""
+  },
+  {
+   "key": "韩",
+   "placeId": "native:韩",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南禹州",
+   "note": ""
+  },
+  {
+   "key": "颍上",
+   "placeId": "native:颍上",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "安徽颍上",
+   "note": ""
+  },
+  {
+   "key": "颍川",
+   "placeId": "native:颍川",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南禹州",
+   "note": ""
+  },
+  {
+   "key": "颍阴",
+   "placeId": "native:颍阴",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "河南许昌",
+   "note": ""
+  },
+  {
+   "key": "频阳",
+   "placeId": "native:频阳",
+   "origin": "native",
+   "locType": "邑／地",
+   "modern": "陕西富平",
+   "note": ""
+  },
+  {
+   "key": "高辛",
+   "placeId": "native:高辛",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "河南商丘",
+   "note": ""
+  },
+  {
+   "key": "高阳",
+   "placeId": "native:高阳",
+   "origin": "native",
+   "locType": "部族／政权",
+   "modern": "河南杞县",
+   "note": ""
+  },
+  {
+   "key": "魏",
+   "placeId": "native:魏",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "河南开封",
+   "note": ""
+  },
+  {
+   "key": "鲁",
+   "placeId": "native:鲁",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山东曲阜",
+   "note": ""
+  },
+  {
+   "key": "鲁国陬邑",
+   "placeId": "native:鲁国陬邑",
+   "origin": "native",
+   "locType": "邑",
+   "modern": "山东曲阜",
+   "note": ""
+  },
+  {
+   "key": "齐",
+   "placeId": "native:齐",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山东淄博",
+   "note": ""
+  },
+  {
+   "key": "齐国临菑",
+   "placeId": "native:齐国临菑",
+   "origin": "native",
+   "locType": "国／政权",
+   "modern": "山东淄博",
+   "note": ""
+  },
+  {
+   "key": "涿鹿",
+   "placeId": "sjg001",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河北涿鹿",
+   "note": "黄帝擒蚩尤处。"
+  },
+  {
+   "key": "阪泉",
+   "placeId": "sjg002",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河北涿鹿东南",
+   "note": "黄帝败炎帝处。"
+  },
+  {
+   "key": "鸣条",
+   "placeId": "sjg003",
+   "origin": "place",
+   "locType": "地",
+   "modern": "山西夏县",
+   "note": "汤败桀处。"
+  },
+  {
+   "key": "牧野",
+   "placeId": "sjg004",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河南淇县南",
+   "note": "武王克商之战场。"
+  },
+  {
+   "key": "镐京",
+   "placeId": "sjg005",
+   "origin": "place",
+   "locType": "都",
+   "modern": "陕西西安",
+   "note": "西周都城，犬戎所破。"
+  },
+  {
+   "key": "洛邑",
+   "placeId": "sjg006",
+   "origin": "place",
+   "locType": "都",
+   "modern": "河南洛阳",
+   "note": "平王东迁之都。"
+  },
+  {
+   "key": "临淄",
+   "placeId": "sjg007",
+   "origin": "place",
+   "locType": "都",
+   "modern": "山东淄博",
+   "note": "齐之国都。"
+  },
+  {
+   "key": "城濮",
+   "placeId": "sjg008",
+   "origin": "place",
+   "locType": "地",
+   "modern": "山东鄄城",
+   "note": "晋楚决战地。"
+  },
+  {
+   "key": "泓水",
+   "placeId": "sjg009",
+   "origin": "place",
+   "locType": "川",
+   "modern": "河南柘城",
+   "note": "宋楚决战地。"
+  },
+  {
+   "key": "邲",
+   "placeId": "sjg010",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河南荥阳",
+   "note": "晋楚决战地。"
+  },
+  {
+   "key": "郢",
+   "placeId": "sjg011",
+   "origin": "place",
+   "locType": "都",
+   "modern": "湖北荆州",
+   "note": "楚之国都。"
+  },
+  {
+   "key": "姑苏",
+   "placeId": "sjg012",
+   "origin": "place",
+   "locType": "都",
+   "modern": "江苏苏州",
+   "note": "吴之国都。"
+  },
+  {
+   "key": "会稽",
+   "placeId": "sjg013",
+   "origin": "place",
+   "locType": "山",
+   "modern": "浙江绍兴",
+   "note": "越之都会，项梁起兵处。"
+  },
+  {
+   "key": "桂陵",
+   "placeId": "sjg014",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河南长垣",
+   "note": "围魏救赵战场。"
+  },
+  {
+   "key": "马陵",
+   "placeId": "sjg015",
+   "origin": "place",
+   "locType": "地",
+   "modern": "山东莘县",
+   "note": "孙膑破庞涓处。"
+  },
+  {
+   "key": "长平",
+   "placeId": "sjg016",
+   "origin": "place",
+   "locType": "地",
+   "modern": "山西高平",
+   "note": "白起坑赵卒处。"
+  },
+  {
+   "key": "邯郸",
+   "placeId": "sjg017",
+   "origin": "place",
+   "locType": "都",
+   "modern": "河北邯郸",
+   "note": "赵之国都。"
+  },
+  {
+   "key": "巨鹿",
+   "placeId": "sjg018",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河北平乡",
+   "note": "项羽破秦处。"
+  },
+  {
+   "key": "潍水",
+   "placeId": "sjg019",
+   "origin": "place",
+   "locType": "川",
+   "modern": "山东潍河",
+   "note": "韩信破龙且处。"
+  },
+  {
+   "key": "井陉",
+   "placeId": "sjg020",
+   "origin": "place",
+   "locType": "关",
+   "modern": "河北井陉",
+   "note": "韩信背水破赵处。"
+  },
+  {
+   "key": "垓下",
+   "placeId": "sjg021",
+   "origin": "place",
+   "locType": "地",
+   "modern": "安徽灵璧",
+   "note": "项羽败亡处。"
+  },
+  {
+   "key": "咸阳",
+   "placeId": "sjg022",
+   "origin": "place",
+   "locType": "都",
+   "modern": "陕西咸阳",
+   "note": "秦之国都。"
+  },
+  {
+   "key": "沛",
+   "placeId": "sjg023",
+   "origin": "place",
+   "locType": "县",
+   "modern": "江苏沛县",
+   "note": "汉高祖与汉初功臣之故乡。"
+  },
+  {
+   "key": "长安",
+   "placeId": "sjg024",
+   "origin": "place",
+   "locType": "都",
+   "modern": "陕西西安",
+   "note": "西汉都城，刘敬所谏定。"
+  },
+  {
+   "key": "洛阳",
+   "placeId": "sjg025",
+   "origin": "place",
+   "locType": "都",
+   "modern": "河南洛阳",
+   "note": "东周故都，秦拔宜阳通三川。"
+  },
+  {
+   "key": "漠北",
+   "placeId": "sjg026",
+   "origin": "place",
+   "locType": "地",
+   "modern": "蒙古高原",
+   "note": "卫青、霍去病决战之地。"
+  },
+  {
+   "key": "白登",
+   "placeId": "sjg027",
+   "origin": "place",
+   "locType": "山",
+   "modern": "山西大同",
+   "note": "汉高祖被围处。"
+  },
+  {
+   "key": "平阳",
+   "placeId": "sjg028",
+   "origin": "place",
+   "locType": "县",
+   "modern": "山西临汾",
+   "note": "卫青、霍去病故里。"
+  },
+  {
+   "key": "大泽乡",
+   "placeId": "sjg029",
+   "origin": "place",
+   "locType": "乡",
+   "modern": "安徽宿州",
+   "note": "陈胜吴广起义处。"
+  },
+  {
+   "key": "鸿门",
+   "placeId": "sjg030",
+   "origin": "place",
+   "locType": "地",
+   "modern": "陕西西安临潼",
+   "note": "项羽宴刘邦处。"
+  },
+  {
+   "key": "番禺",
+   "placeId": "sjg031",
+   "origin": "place",
+   "locType": "都",
+   "modern": "广东广州",
+   "note": "南越国都。"
+  },
+  {
+   "key": "敦煌",
+   "placeId": "sjg032",
+   "origin": "place",
+   "locType": "郡",
+   "modern": "甘肃敦煌",
+   "note": "通往西域之要冲。"
+  },
+  {
+   "key": "沙丘",
+   "placeId": "sjg033",
+   "origin": "place",
+   "locType": "地",
+   "modern": "河北广宗",
+   "note": "始皇崩、赵高矫诏处。"
+  },
+  {
+   "key": "曲阜",
+   "placeId": "sjg034",
+   "origin": "place",
+   "locType": "都",
+   "modern": "山东曲阜",
+   "note": "鲁之国都，孔子故里。"
+  },
+  {
+   "key": "雍城",
+   "placeId": "sjg035",
+   "origin": "place",
+   "locType": "都",
+   "modern": "陕西凤翔",
+   "note": "秦之旧都，商鞅变法之推行地。"
+  }
+ ],
+ "qualityCounts": {
+  "diverge": 16,
+  "multi": 104,
+  "conflict": 8,
+  "stated": 6,
+  "unique": 3
+ }
+}

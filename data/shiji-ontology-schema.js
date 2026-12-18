@@ -5,8 +5,8 @@
  * 三家注：南朝宋裴骃《集解》、唐司马贞《索隐》、唐张守节《正义》。
  * 覆盖：十二本纪、十表、八书、三十世家、七十列传，凡一百三十篇。
  *
- * 架构：4 轴 × 7 层 × N 实例（正交本体，兼容 OWL 2 DL）
- *  - 4 轴（横向分类，回答四类互不重叠的问题）：
+ * 架构：6 轴 × 7 层 × N 实例（正交本体，兼容 OWL 2 DL）
+ *  - 6 轴（横向分类，回答六类互不重叠的问题）：
  *      A1 版本注疏轴 Edition      —— 哪一版、谁作注、何字有异
  *      A2 篇章体例轴 Structure    —— 属五体何体、居第几篇、是何义法
  *      A3 人物谱系轴 Figure       —— 谁、属何世系、居何身份
@@ -34,7 +34,7 @@ var SHIJI_ONTOLOGY = {
     version: '0.1',
     updated: '2026-12-15',
     formalism: 'OWL 2 DL 兼容；本文件为可执行规范，可序列化为 Turtle',
-    architecture: '4 轴 × 7 层 × N 实例（正交本体）',
+    architecture: '6 轴 × 7 层 × N 实例（正交本体）',
     author: '西汉·司马迁',
     scope: '以中华书局点校本《史记》修订本（2014）为底本，汇录裴骃《集解》、司马贞《索隐》、张守节《正义》三家注，覆盖十二本纪、十表、八书、三十世家、七十列传共 130 篇。'
   },
@@ -43,7 +43,7 @@ var SHIJI_ONTOLOGY = {
   series: {
     id: 'twenty-four-histories',
     title: '二十四史深度本体论',
-    desc: '各正史共用同一套「4 轴 × 7 层」坐标：每部史书为独立子站，通过 seriesSlot 挂接到总库。新增史书只需追加 data 文件，页面与统计逻辑不变，即可整体串联。',
+    desc: '各正史共用同一套「6 轴 × 7 层」坐标：每部史书为独立子站，通过 seriesSlot 挂接到总库。新增史书只需追加 data 文件，页面与统计逻辑不变，即可整体串联。',
     slot: { order: 1, book: '史记', era: '西汉', chapters: 130 },
     aggregator: 'series-index.html'
   },
@@ -153,7 +153,8 @@ var SHIJI_ONTOLOGY = {
     }
   },
 
-  /* ============================ 四轴 ============================ */
+  /* ======================= 六轴（A1—A6） ======================= */
+  /* A5 时间轴、A6 地理轴为本轮新增，与 A1—A4 正交 */
   axes: [
     {
       id: 'A1', label: '版本注疏轴', en: 'Edition & Commentary Axis',
@@ -175,6 +176,17 @@ var SHIJI_ONTOLOGY = {
       desc: '回答「何时、何地、何制」：朝代序列（五帝→夏商周→春秋战国→秦→汉）→ 诸侯方国 → 大事战役 → 地理山川 → 典章制度（礼·乐·律·历·天官·封禅·河渠·平准）。',
       classes: ['Dynasty', 'FeudalState', 'Event', 'Battle', 'Place', 'Institution']
     }
+,
+    {
+      id: 'A5', label: '时间轴', en: 'Temporal Axis',
+      desc: '回答「在哪一段纪年」：绝对纪年（公元前/公元后）→ 时代区间（五帝→夏→商→西周→春秋→战国→秦→西汉）→ 王年与公年纪年 → 时间粒度（世、年、月、日）。与 A4 正交：A4 问「何制」，A5 问「何时」。',
+      classes: ['TemporalExtent','TimePoint','EraSpan','ChronologyScheme']
+    },
+    {
+      id: 'A6', label: '地理轴', en: 'Geospatial Axis',
+      desc: '回答「在何处」：古地名 → 今地名 → 经纬坐标 → 历代异名 → 同地关联（古今叠压与并置）→ 政权疆域快照。与 A4 交叉：Place 属 A4 之「地」，坐标、沿革与边界归 A6。',
+      classes: ['GeoEntity','GeoCoordinate','AncientPlaceName','Colocation','PolityBoundary']
+    },
   ],
 
   /* ============================ 七层 ============================ */
@@ -291,6 +303,34 @@ var SHIJI_ONTOLOGY = {
     { id: 'IntertextText', label: '互文文本', axis: 'A4', layer: 'L6', estCount: 10,
       def: '与《史记》构成互文关系的文本节点：《尚书》《左传》《战国策》《汉书》等。',
       props: ['intertextKind', 'relationKind', 'era'] }
+,
+    { id: 'TemporalExtent', label: '时间范围', axis: 'A5', layer: 'L5', estCount: 320,
+      def: '任一实体在时间轴上的起讫区间，以起年 tFrom 与止年 tTo 表示，公元前为负值。',
+      props: ['tFrom','tTo','timeGranularity','extentOf'], examples: ['孔子（前551—前479）','秦（前221—前206）'] },
+    { id: 'TimePoint', label: '时间点/系年', axis: 'A5', layer: 'L5', estCount: 120,
+      def: '事件、战役所系的确定纪年点，用于按年检索与时间轴定位。',
+      props: ['yearLabel','yearNum','inEra','calendarScheme'], examples: ['前209 陈胜起义','前202 垓下之战'] },
+    { id: 'EraSpan', label: '时代区间', axis: 'A5', layer: 'L3', estCount: 9,
+      def: '上古、夏、商、西周、春秋、战国、秦、秦末、西汉等九段时代区间，作为人物与事件的粗粒度归属。',
+      props: ['eraLabel','fromYear','toYear','nextEra'], examples: ['战国（前475—前221）','西汉（前202—25）'] },
+    { id: 'ChronologyScheme', label: '纪年法', axis: 'A5', layer: 'L4', estCount: 5,
+      def: '纪年方式：《史记》用王年与公年纪事，后世追加年号纪年与公元纪年。',
+      props: ['schemeName','epochYear','usedInEra'], examples: ['王年纪年','公年纪年','公元纪年'] },
+    { id: 'GeoEntity', label: '地理实体', axis: 'A6', layer: 'L5', estCount: 36,
+      def: '可定位的地理对象总类，下含城邑、都邑、关隘、山川与方国。Place 为其在 A4 典制轴上的投影。',
+      props: ['geoName','geoLevel','hasCoordinate','hasAncientName','colocatedWith'], examples: ['镐京','垓下','龙门'] },
+    { id: 'GeoCoordinate', label: '经纬坐标', axis: 'A6', layer: 'L5', estCount: 300,
+      def: '地理实体与人物籍贯的 WGS84 经纬度落点，供时空地图定位。',
+      props: ['lon','lat','coordinateSystem','precisionNote'], examples: ['临淄 118.31E, 36.83N','郢 112.19E, 30.35N'] },
+    { id: 'AncientPlaceName', label: '历代异名', axis: 'A6', layer: 'L4', estCount: 60,
+      def: '同一地理实体在不同时代的名称序列，含秦汉旧名与后世改称。',
+      props: ['nameValue','nameEra','modernName','isCurrentName'], examples: ['镐京→长安','郢→江陵'] },
+    { id: 'Colocation', label: '同地关联', axis: 'A6', layer: 'L3', estCount: 4,
+      def: '两处古地名在空间上叠压或并置的关系，用于古今地望辨析。',
+      props: ['colocatedWith','relationKind','evidenceNote'], examples: ['镐京 ~ 长安（同地叠压）'] },
+    { id: 'PolityBoundary', label: '政权疆域快照', axis: 'A6', layer: 'L5', estCount: 231,
+      def: '某一政权在特定年份的疆域轮廓，来自「江山时序」polity 层，作为时空地图底图。',
+      props: ['polityOf','snapshotYear','boundarySource','inStage'], examples: ['春秋·齐','西汉·汉'] },
   ],
 
   /* ============================ 属性（Properties） ============================ */
@@ -328,11 +368,45 @@ var SHIJI_ONTOLOGY = {
       def: '同一实体在其他史书中的对应篇目（如《史记·高祖本纪》↔《汉书·高帝纪》），供互见对照。' },
     { id: 'seriesSlot', label: '系列槽位', type: 'datatype',
       def: '本书在二十四史中的序号与代码，如 { order: 1, bookCode: "sj" }。' }
+,
+    { id: 'extentOf', label: '所属实体', type: 'object', domain: 'TemporalExtent', range: 'Person' },
+    { id: 'tFrom', label: '起年', type: 'integer', domain: 'TemporalExtent', range: 'xsd:integer', def: '区间起始年，公元前记负数，如孔子 tFrom = -551。' },
+    { id: 'tTo', label: '止年', type: 'integer', domain: 'TemporalExtent', range: 'xsd:integer', def: '区间终止年，公元前记负数；卒年未详者以所属时代下限填充并加 precisionNote。' },
+    { id: 'timeGranularity', label: '时间粒度', type: 'string', domain: 'TemporalExtent', range: 'xsd:string', def: '世 / 年 / 月 / 日，标注纪年的精确程度。' },
+    { id: 'yearLabel', label: '纪年原文', type: 'string', domain: 'TimePoint', range: 'xsd:string', def: '史文原样纪年写法，如「约前2700」「前209」。' },
+    { id: 'yearNum', label: '系年数值', type: 'integer', domain: 'TimePoint', range: 'xsd:integer' },
+    { id: 'inEra', label: '所属时代', type: 'object', domain: 'TimePoint', range: 'EraSpan' },
+    { id: 'calendarScheme', label: '纪年法', type: 'object', domain: 'TimePoint', range: 'ChronologyScheme' },
+    { id: 'eraLabel', label: '时代名', type: 'string', domain: 'EraSpan', range: 'xsd:string' },
+    { id: 'fromYear', label: '时代起年', type: 'integer', domain: 'EraSpan', range: 'xsd:integer' },
+    { id: 'toYear', label: '时代止年', type: 'integer', domain: 'EraSpan', range: 'xsd:integer' },
+    { id: 'nextEra', label: '次一时代', type: 'object', domain: 'EraSpan', range: 'EraSpan' },
+    { id: 'schemeName', label: '纪年法名', type: 'string', domain: 'ChronologyScheme', range: 'xsd:string' },
+    { id: 'epochYear', label: '起算之年', type: 'integer', domain: 'ChronologyScheme', range: 'xsd:integer' },
+    { id: 'geoName', label: '地名', type: 'string', domain: 'GeoEntity', range: 'xsd:string' },
+    { id: 'geoLevel', label: '地理层级', type: 'string', domain: 'GeoEntity', range: 'xsd:string', def: '都 / 郡 / 县 / 关 / 山 / 川 / 地 / 乡，对应 data/json/places.json 之 level。' },
+    { id: 'hasCoordinate', label: '有坐标', type: 'object', domain: 'GeoEntity', range: 'GeoCoordinate' },
+    { id: 'hasAncientName', label: '有历代名', type: 'object', domain: 'GeoEntity', range: 'AncientPlaceName' },
+    { id: 'lon', label: '经度', type: 'decimal', domain: 'GeoCoordinate', range: 'xsd:decimal', def: 'WGS84 经度，东经为正。' },
+    { id: 'lat', label: '纬度', type: 'decimal', domain: 'GeoCoordinate', range: 'xsd:decimal', def: 'WGS84 纬度，北纬为正。' },
+    { id: 'coordinateSystem', label: '坐标参照系', type: 'string', domain: 'GeoCoordinate', range: 'xsd:string' },
+    { id: 'precisionNote', label: '精度说明', type: 'string', domain: 'GeoCoordinate', range: 'xsd:string' },
+    { id: 'nameValue', label: '名称值', type: 'string', domain: 'AncientPlaceName', range: 'xsd:string' },
+    { id: 'nameEra', label: '名称所属时代', type: 'string', domain: 'AncientPlaceName', range: 'xsd:string' },
+    { id: 'modernName', label: '今地名', type: 'string', domain: 'AncientPlaceName', range: 'xsd:string' },
+    { id: 'isCurrentName', label: '是否为今名', type: 'boolean', domain: 'AncientPlaceName', range: 'xsd:boolean' },
+    { id: 'colocatedWith', label: '同地关联', type: 'object', domain: 'Colocation', range: 'GeoEntity' },
+    { id: 'relationKind', label: '关联类型', type: 'string', domain: 'Colocation', range: 'xsd:string', def: '叠压（古今同址）/ 并置（邻近互见）。' },
+    { id: 'evidenceNote', label: '考据说明', type: 'string', domain: 'Colocation', range: 'xsd:string' },
+    { id: 'polityOf', label: '所属政权', type: 'string', domain: 'PolityBoundary', range: 'xsd:string' },
+    { id: 'snapshotYear', label: '快照年份', type: 'integer', domain: 'PolityBoundary', range: 'xsd:integer' },
+    { id: 'boundarySource', label: '边界来源', type: 'string', domain: 'PolityBoundary', range: 'xsd:string' },
+    { id: 'inStage', label: '所属阶段', type: 'string', domain: 'PolityBoundary', range: 'xsd:string' },
   ],
 
   /* ==================== 实例字段规范（Instance Field Spec） ==================== */
   instanceSpec: {
-    note: '本规范把「4 轴 × 7 层」坐标落到可直接书写的字段上。各史书子站共用同一套字段与 ID 规则，新增史书只需追加数据文件，跨史书关联即自动生效。',
+    note: '本规范把「6 轴 × 7 层」坐标落到可直接书写的字段上。各史书子站共用同一套字段与 ID 规则，新增史书只需追加数据文件，跨史书关联即自动生效。',
 
     idScheme: {
       pattern: '<bookCode><classCode><序号>',

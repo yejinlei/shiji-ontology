@@ -620,6 +620,12 @@ blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
   border: 1px solid #c9b896; border-radius: 6px; margin-bottom: 12px;
 }
 .ref-layer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ref-layer-row.is-layer { padding-top: 7px; border-top: 1px dashed #ded4bd; }
+.ref-layer-idx {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700; color: #fffdf5;
+  background: #8b6914; border-radius: 3px; padding: 2px 6px; letter-spacing: .03em;
+}
+.ref-layer-row.is-layer .ref-layer-tag { min-width: 5.8em; }
 .ref-layer-tag {
   font-size: 11.5px; font-weight: 700; color: #8b6914;
   letter-spacing: .04em; min-width: 9.5em;
@@ -892,3 +898,24 @@ blockquote.rd-zh { border-left: 3px solid #d9c7a0; text-indent: 0; }
   .cq-select, .cq-input { min-width: 0; width: 100%; }
   .cq-pickrow label { width: 100%; }
 }
+
+/* ================= 时空地图（atlas） ================= */
+.at-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 6px; }
+.at-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 14px 0;
+  padding: 12px 16px; border: 1px solid #e0d2b4; border-radius: 6px; background: #fffdf5; }
+.at-tl { font-size: 13px; color: #6b4a1e; display: flex; align-items: center; gap: 10px; }
+.at-tl input[type=range] { width: 340px; accent-color: #8b0000; }
+.at-tnow { font-size: 13px; color: #8b6914; }
+.at-tnow b { color: #8b0000; }
+.at-mapwrap { position: relative; margin: 8px 0; border: 1px solid #d8c9a3; border-radius: 6px;
+  overflow: hidden; background: #fbf6ea; }
+.at-mapwrap canvas { display: block; width: 100%; height: auto; }
+.at-tip { position: absolute; display: none; pointer-events: none; padding: 6px 10px; font-size: 12.5px;
+  color: #3a1c00; background: #fffdf5; border: 1px solid #c9a96a; border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(80, 50, 20, .18); z-index: 5; max-width: 240px; }
+.at-tip b { color: #8b0000; }
+.at-legend { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 10px 0 0;
+  font-size: 13px; color: #6b4a1e; }
+.at-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+  vertical-align: middle; }
+.at-legend .at-tip-inline { color: #8b6914; font-style: italic; }

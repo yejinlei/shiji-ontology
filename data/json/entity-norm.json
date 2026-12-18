@@ -1,0 +1,8691 @@
+{
+ "meta": {
+  "name": "《史记》人物称谓规范与同名消歧",
+  "nameTypes": {
+   "主名": "站内通行称呼，检索入口",
+   "名": "本人之名",
+   "称号": "通行称号",
+   "字": "表字",
+   "号／别称": "号与别称",
+   "封爵": "封国加爵位",
+   "官称": "以职官代称",
+   "子称": "尊称后缀“子”",
+   "氏族称": "以氏代称",
+   "关系": "亲属关系描述",
+   "身份": "类目身份"
+  },
+  "rule": "名与字依《research/fig_name_type.json》手工核定：style 栏填本名者归“名”，填表字者归“字”。"
+ },
+ "figures": [
+  {
+   "figureId": "sjp001",
+   "names": [
+    {
+     "figureId": "sjp001",
+     "name": "黄帝",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp001",
+     "name": "轩辕",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp001",
+     "name": "有熊氏",
+     "type": "氏族称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp001",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "黄帝"
+  },
+  {
+   "figureId": "sjp002",
+   "names": [
+    {
+     "figureId": "sjp002",
+     "name": "蚩尤",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp002",
+     "name": "九黎君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp002",
+     "name": "九黎之君",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蚩尤"
+  },
+  {
+   "figureId": "sjp003",
+   "names": [
+    {
+     "figureId": "sjp003",
+     "name": "共工",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp003",
+     "name": "共工氏",
+     "type": "氏族称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp003",
+     "name": "水官",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "共工"
+  },
+  {
+   "figureId": "sjp004",
+   "names": [
+    {
+     "figureId": "sjp004",
+     "name": "颛顼",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp004",
+     "name": "高阳氏",
+     "type": "氏族称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp004",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "颛顼"
+  },
+  {
+   "figureId": "sjp005",
+   "names": [
+    {
+     "figureId": "sjp005",
+     "name": "帝喾",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp005",
+     "name": "高辛氏",
+     "type": "氏族称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp005",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "帝喾"
+  },
+  {
+   "figureId": "sjp006",
+   "names": [
+    {
+     "figureId": "sjp006",
+     "name": "尧",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp006",
+     "name": "唐尧",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp006",
+     "name": "放勋",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp006",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "尧"
+  },
+  {
+   "figureId": "sjp007",
+   "names": [
+    {
+     "figureId": "sjp007",
+     "name": "舜",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp007",
+     "name": "虞舜",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp007",
+     "name": "重华",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp007",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "舜"
+  },
+  {
+   "figureId": "sjp008",
+   "names": [
+    {
+     "figureId": "sjp008",
+     "name": "禹",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp008",
+     "name": "大禹",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp008",
+     "name": "夏后禹",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp008",
+     "name": "文命",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp008",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "禹"
+  },
+  {
+   "figureId": "sjp009",
+   "names": [
+    {
+     "figureId": "sjp009",
+     "name": "启",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp009",
+     "name": "夏后启",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp009",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "启"
+  },
+  {
+   "figureId": "sjp010",
+   "names": [
+    {
+     "figureId": "sjp010",
+     "name": "太康",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp010",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "太康"
+  },
+  {
+   "figureId": "sjp011",
+   "names": [
+    {
+     "figureId": "sjp011",
+     "name": "少康",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp011",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "少康"
+  },
+  {
+   "figureId": "sjp012",
+   "names": [
+    {
+     "figureId": "sjp012",
+     "name": "孔甲",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp012",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孔甲"
+  },
+  {
+   "figureId": "sjp013",
+   "names": [
+    {
+     "figureId": "sjp013",
+     "name": "桀",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp013",
+     "name": "夏桀",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp013",
+     "name": "履癸",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp013",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "桀"
+  },
+  {
+   "figureId": "sjp014",
+   "names": [
+    {
+     "figureId": "sjp014",
+     "name": "汤",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp014",
+     "name": "商汤",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp014",
+     "name": "成汤",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp014",
+     "name": "武汤",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp014",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "汤"
+  },
+  {
+   "figureId": "sjp015",
+   "names": [
+    {
+     "figureId": "sjp015",
+     "name": "伊尹",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp015",
+     "name": "伊挚",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp015",
+     "name": "阿衡",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp015",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "伊尹"
+  },
+  {
+   "figureId": "sjp016",
+   "names": [
+    {
+     "figureId": "sjp016",
+     "name": "太甲",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp016",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "太甲"
+  },
+  {
+   "figureId": "sjp017",
+   "names": [
+    {
+     "figureId": "sjp017",
+     "name": "盘庚",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp017",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "盘庚"
+  },
+  {
+   "figureId": "sjp018",
+   "names": [
+    {
+     "figureId": "sjp018",
+     "name": "武丁",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp018",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "武丁"
+  },
+  {
+   "figureId": "sjp019",
+   "names": [
+    {
+     "figureId": "sjp019",
+     "name": "傅说",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp019",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "傅说"
+  },
+  {
+   "figureId": "sjp020",
+   "names": [
+    {
+     "figureId": "sjp020",
+     "name": "纣",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp020",
+     "name": "商纣",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp020",
+     "name": "帝辛",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp020",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "纣"
+  },
+  {
+   "figureId": "sjp021",
+   "names": [
+    {
+     "figureId": "sjp021",
+     "name": "箕子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp021",
+     "name": "太师",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "箕子"
+  },
+  {
+   "figureId": "sjp022",
+   "names": [
+    {
+     "figureId": "sjp022",
+     "name": "比干",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp022",
+     "name": "少师",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "比干"
+  },
+  {
+   "figureId": "sjp023",
+   "names": [
+    {
+     "figureId": "sjp023",
+     "name": "微子启",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp023",
+     "name": "微子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp023",
+     "name": "宋微子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp023",
+     "name": "卿士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "微子启"
+  },
+  {
+   "figureId": "sjp024",
+   "names": [
+    {
+     "figureId": "sjp024",
+     "name": "后稷",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp024",
+     "name": "弃",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp024",
+     "name": "周后稷",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp024",
+     "name": "农官",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "后稷"
+  },
+  {
+   "figureId": "sjp025",
+   "names": [
+    {
+     "figureId": "sjp025",
+     "name": "文王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp025",
+     "name": "姬昌",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp025",
+     "name": "西伯昌",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp025",
+     "name": "西伯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "文王"
+  },
+  {
+   "figureId": "sjp026",
+   "names": [
+    {
+     "figureId": "sjp026",
+     "name": "武王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp026",
+     "name": "姬发",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp026",
+     "name": "周武王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp026",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "武王"
+  },
+  {
+   "figureId": "sjp027",
+   "names": [
+    {
+     "figureId": "sjp027",
+     "name": "周公旦",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp027",
+     "name": "周公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp027",
+     "name": "太师",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "周公旦"
+  },
+  {
+   "figureId": "sjp028",
+   "names": [
+    {
+     "figureId": "sjp028",
+     "name": "召公奭",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp028",
+     "name": "召公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp028",
+     "name": "燕召公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp028",
+     "name": "太保",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "召公奭"
+  },
+  {
+   "figureId": "sjp029",
+   "names": [
+    {
+     "figureId": "sjp029",
+     "name": "成王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp029",
+     "name": "姬诵",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp029",
+     "name": "周成王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp029",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "成王"
+  },
+  {
+   "figureId": "sjp030",
+   "names": [
+    {
+     "figureId": "sjp030",
+     "name": "康王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp030",
+     "name": "姬钊",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp030",
+     "name": "周康王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp030",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "康王"
+  },
+  {
+   "figureId": "sjp031",
+   "names": [
+    {
+     "figureId": "sjp031",
+     "name": "穆王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp031",
+     "name": "姬满",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp031",
+     "name": "周穆王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp031",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "穆王"
+  },
+  {
+   "figureId": "sjp032",
+   "names": [
+    {
+     "figureId": "sjp032",
+     "name": "厉王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp032",
+     "name": "姬胡",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp032",
+     "name": "周厉王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp032",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "厉王"
+  },
+  {
+   "figureId": "sjp033",
+   "names": [
+    {
+     "figureId": "sjp033",
+     "name": "宣王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp033",
+     "name": "姬静",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp033",
+     "name": "周宣王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp033",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "宣王"
+  },
+  {
+   "figureId": "sjp034",
+   "names": [
+    {
+     "figureId": "sjp034",
+     "name": "幽王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp034",
+     "name": "姬宫湦",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp034",
+     "name": "周幽王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp034",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "幽王"
+  },
+  {
+   "figureId": "sjp035",
+   "names": [
+    {
+     "figureId": "sjp035",
+     "name": "平王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp035",
+     "name": "姬宜臼",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp035",
+     "name": "周平王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp035",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "平王"
+  },
+  {
+   "figureId": "sjp036",
+   "names": [
+    {
+     "figureId": "sjp036",
+     "name": "周赧王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp036",
+     "name": "姬延",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp036",
+     "name": "天子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "周赧王"
+  },
+  {
+   "figureId": "sjp037",
+   "names": [
+    {
+     "figureId": "sjp037",
+     "name": "姜太公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp037",
+     "name": "吕尚",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp037",
+     "name": "姜子牙",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp037",
+     "name": "师尚父",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp037",
+     "name": "尚",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp037",
+     "name": "姜太公",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp037",
+     "name": "太师",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "姜太公"
+  },
+  {
+   "figureId": "sjp038",
+   "names": [
+    {
+     "figureId": "sjp038",
+     "name": "管叔",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp038",
+     "name": "管叔鲜",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp038",
+     "name": "监",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "管叔"
+  },
+  {
+   "figureId": "sjp039",
+   "names": [
+    {
+     "figureId": "sjp039",
+     "name": "蔡叔",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp039",
+     "name": "蔡叔度",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp039",
+     "name": "监",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蔡叔"
+  },
+  {
+   "figureId": "sjp040",
+   "names": [
+    {
+     "figureId": "sjp040",
+     "name": "卫康叔",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp040",
+     "name": "康叔封",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp040",
+     "name": "卫康叔",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp040",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "卫康叔"
+  },
+  {
+   "figureId": "sjp041",
+   "names": [
+    {
+     "figureId": "sjp041",
+     "name": "鲁隐公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp041",
+     "name": "姬息姑",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp041",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "鲁隐公"
+  },
+  {
+   "figureId": "sjp042",
+   "names": [
+    {
+     "figureId": "sjp042",
+     "name": "郑庄公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp042",
+     "name": "姬寤生",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp042",
+     "name": "郑伯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp042",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郑庄公"
+  },
+  {
+   "figureId": "sjp043",
+   "names": [
+    {
+     "figureId": "sjp043",
+     "name": "郑武公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp043",
+     "name": "姬掘突",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp043",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郑武公"
+  },
+  {
+   "figureId": "sjp044",
+   "names": [
+    {
+     "figureId": "sjp044",
+     "name": "齐桓公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp044",
+     "name": "小白",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp044",
+     "name": "姜小白",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp044",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "齐桓公"
+  },
+  {
+   "figureId": "sjp045",
+   "names": [
+    {
+     "figureId": "sjp045",
+     "name": "管仲",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp045",
+     "name": "管敬仲",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp045",
+     "name": "夷吾",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp045",
+     "name": "管子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp045",
+     "name": "管仲",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp045",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "管仲"
+  },
+  {
+   "figureId": "sjp046",
+   "names": [
+    {
+     "figureId": "sjp046",
+     "name": "鲍叔牙",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp046",
+     "name": "鲍叔",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp046",
+     "name": "大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "鲍叔牙"
+  },
+  {
+   "figureId": "sjp047",
+   "names": [
+    {
+     "figureId": "sjp047",
+     "name": "晏婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp047",
+     "name": "晏平仲",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp047",
+     "name": "晏子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp047",
+     "name": "仲",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp047",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "晏婴"
+  },
+  {
+   "figureId": "sjp048",
+   "names": [
+    {
+     "figureId": "sjp048",
+     "name": "晋文公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp048",
+     "name": "重耳",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp048",
+     "name": "晋文",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp048",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "晋文公"
+  },
+  {
+   "figureId": "sjp049",
+   "names": [
+    {
+     "figureId": "sjp049",
+     "name": "介子推",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp049",
+     "name": "介之推",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp049",
+     "name": "士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "介子推"
+  },
+  {
+   "figureId": "sjp050",
+   "names": [
+    {
+     "figureId": "sjp050",
+     "name": "宋襄公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp050",
+     "name": "宋襄",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp050",
+     "name": "兹甫",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp050",
+     "name": "宋襄公",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp050",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "宋襄公"
+  },
+  {
+   "figureId": "sjp051",
+   "names": [
+    {
+     "figureId": "sjp051",
+     "name": "楚庄王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp051",
+     "name": "熊旅",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp051",
+     "name": "楚庄",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp051",
+     "name": "旅",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp051",
+     "name": "楚庄王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp051",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "楚庄王"
+  },
+  {
+   "figureId": "sjp052",
+   "names": [
+    {
+     "figureId": "sjp052",
+     "name": "楚成王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp052",
+     "name": "熊恽",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp052",
+     "name": "恽",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp052",
+     "name": "楚成王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp052",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "楚成王"
+  },
+  {
+   "figureId": "sjp053",
+   "names": [
+    {
+     "figureId": "sjp053",
+     "name": "秦穆公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp053",
+     "name": "任好",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp053",
+     "name": "秦缪公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp053",
+     "name": "秦穆公",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp053",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦穆公"
+  },
+  {
+   "figureId": "sjp054",
+   "names": [
+    {
+     "figureId": "sjp054",
+     "name": "齐襄公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp054",
+     "name": "姜诸儿",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp054",
+     "name": "诸儿",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp054",
+     "name": "齐襄公",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp054",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "齐襄公"
+  },
+  {
+   "figureId": "sjp055",
+   "names": [
+    {
+     "figureId": "sjp055",
+     "name": "晋献公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp055",
+     "name": "姬诡诸",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp055",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "晋献公"
+  },
+  {
+   "figureId": "sjp056",
+   "names": [
+    {
+     "figureId": "sjp056",
+     "name": "太伯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp056",
+     "name": "吴太伯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp056",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "太伯"
+  },
+  {
+   "figureId": "sjp057",
+   "names": [
+    {
+     "figureId": "sjp057",
+     "name": "吴王僚",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp057",
+     "name": "姬僚",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp057",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吴王僚"
+  },
+  {
+   "figureId": "sjp058",
+   "names": [
+    {
+     "figureId": "sjp058",
+     "name": "阖闾",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp058",
+     "name": "姬光",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp058",
+     "name": "吴阖闾",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp058",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "阖闾"
+  },
+  {
+   "figureId": "sjp059",
+   "names": [
+    {
+     "figureId": "sjp059",
+     "name": "夫差",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp059",
+     "name": "吴王夫差",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp059",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "夫差"
+  },
+  {
+   "figureId": "sjp060",
+   "names": [
+    {
+     "figureId": "sjp060",
+     "name": "季札",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp060",
+     "name": "公子札",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp060",
+     "name": "延陵季子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp060",
+     "name": "公子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "季札"
+  },
+  {
+   "figureId": "sjp061",
+   "names": [
+    {
+     "figureId": "sjp061",
+     "name": "伍子胥",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp061",
+     "name": "伍员",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp061",
+     "name": "申胥",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp061",
+     "name": "员",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp061",
+     "name": "伍子胥",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp061",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "伍子胥"
+  },
+  {
+   "figureId": "sjp062",
+   "names": [
+    {
+     "figureId": "sjp062",
+     "name": "伍奢",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp062",
+     "name": "伍举之子",
+     "type": "关系",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp062",
+     "name": "太傅",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "伍奢"
+  },
+  {
+   "figureId": "sjp063",
+   "names": [
+    {
+     "figureId": "sjp063",
+     "name": "孙武",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp063",
+     "name": "孙子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp063",
+     "name": "孙武子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp063",
+     "name": "长卿",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp063",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孙武"
+  },
+  {
+   "figureId": "sjp064",
+   "names": [
+    {
+     "figureId": "sjp064",
+     "name": "勾践",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp064",
+     "name": "越王勾践",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp064",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "勾践"
+  },
+  {
+   "figureId": "sjp065",
+   "names": [
+    {
+     "figureId": "sjp065",
+     "name": "范蠡",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp065",
+     "name": "鸱夷子皮",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp065",
+     "name": "少伯",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp065",
+     "name": "陶朱公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp065",
+     "name": "上将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "范蠡"
+  },
+  {
+   "figureId": "sjp066",
+   "names": [
+    {
+     "figureId": "sjp066",
+     "name": "文种",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp066",
+     "name": "大夫种",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp066",
+     "name": "少禽",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp066",
+     "name": "大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "文种"
+  },
+  {
+   "figureId": "sjp067",
+   "names": [
+    {
+     "figureId": "sjp067",
+     "name": "陈完",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp067",
+     "name": "田完",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp067",
+     "name": "田敬仲",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp067",
+     "name": "敬仲",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp067",
+     "name": "工正",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "陈完"
+  },
+  {
+   "figureId": "sjp068",
+   "names": [
+    {
+     "figureId": "sjp068",
+     "name": "田桓子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp068",
+     "name": "田无宇",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp068",
+     "name": "无宇",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp068",
+     "name": "田桓子",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp068",
+     "name": "大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田桓子"
+  },
+  {
+   "figureId": "sjp069",
+   "names": [
+    {
+     "figureId": "sjp069",
+     "name": "孙叔敖",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp069",
+     "name": "蔿敖",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp069",
+     "name": "孙叔",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp069",
+     "name": "敖",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp069",
+     "name": "孙叔敖",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp069",
+     "name": "令尹",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孙叔敖"
+  },
+  {
+   "figureId": "sjp070",
+   "names": [
+    {
+     "figureId": "sjp070",
+     "name": "子产",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp070",
+     "name": "公孙侨",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp070",
+     "name": "郑子产",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp070",
+     "name": "子美",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp070",
+     "name": "执政",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "子产"
+  },
+  {
+   "figureId": "sjp071",
+   "names": [
+    {
+     "figureId": "sjp071",
+     "name": "老子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp071",
+     "name": "李耳",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp071",
+     "name": "老聃",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp071",
+     "name": "聃",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp071",
+     "name": "太上老君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp071",
+     "name": "守藏室之史",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "老子"
+  },
+  {
+   "figureId": "sjp072",
+   "names": [
+    {
+     "figureId": "sjp072",
+     "name": "孔子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp072",
+     "name": "孔丘",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp072",
+     "name": "仲尼",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp072",
+     "name": "至圣先师",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp072",
+     "name": "素王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp072",
+     "name": "大司寇",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孔子"
+  },
+  {
+   "figureId": "sjp073",
+   "names": [
+    {
+     "figureId": "sjp073",
+     "name": "颜回",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp073",
+     "name": "颜渊",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp073",
+     "name": "子渊",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp073",
+     "name": "复圣",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "颜回"
+  },
+  {
+   "figureId": "sjp074",
+   "names": [
+    {
+     "figureId": "sjp074",
+     "name": "子路",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp074",
+     "name": "仲由",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp074",
+     "name": "季路",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp074",
+     "name": "仲由",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp074",
+     "name": "子路",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp074",
+     "name": "蒲大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "子路"
+  },
+  {
+   "figureId": "sjp075",
+   "names": [
+    {
+     "figureId": "sjp075",
+     "name": "子贡",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp075",
+     "name": "端木赐",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp075",
+     "name": "子赣",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp075",
+     "name": "端木赐",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp075",
+     "name": "子贡",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp075",
+     "name": "大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "子贡"
+  },
+  {
+   "figureId": "sjp076",
+   "names": [
+    {
+     "figureId": "sjp076",
+     "name": "司马穰苴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp076",
+     "name": "田穰苴",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp076",
+     "name": "田穰苴",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp076",
+     "name": "司马穰苴",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp076",
+     "name": "大司马",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "司马穰苴"
+  },
+  {
+   "figureId": "sjp077",
+   "names": [
+    {
+     "figureId": "sjp077",
+     "name": "扁鹊",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp077",
+     "name": "秦越人",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp077",
+     "name": "扁鹊先生",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp077",
+     "name": "越人",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp077",
+     "name": "扁鹊",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp077",
+     "name": "神医",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "扁鹊"
+  },
+  {
+   "figureId": "sjp078",
+   "names": [
+    {
+     "figureId": "sjp078",
+     "name": "伯夷",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp078",
+     "name": "孤竹君之子",
+     "type": "关系",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp078",
+     "name": "隐士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "伯夷"
+  },
+  {
+   "figureId": "sjp079",
+   "names": [
+    {
+     "figureId": "sjp079",
+     "name": "叔齐",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp079",
+     "name": "隐士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "叔齐"
+  },
+  {
+   "figureId": "sjp080",
+   "names": [
+    {
+     "figureId": "sjp080",
+     "name": "魏文侯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp080",
+     "name": "魏斯",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp080",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "魏文侯"
+  },
+  {
+   "figureId": "sjp081",
+   "names": [
+    {
+     "figureId": "sjp081",
+     "name": "赵武灵王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp081",
+     "name": "赵雍",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp081",
+     "name": "雍",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp081",
+     "name": "赵武灵王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp081",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵武灵王"
+  },
+  {
+   "figureId": "sjp082",
+   "names": [
+    {
+     "figureId": "sjp082",
+     "name": "燕昭王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp082",
+     "name": "姬职",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp082",
+     "name": "燕昭",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp082",
+     "name": "职",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp082",
+     "name": "燕昭王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp082",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "燕昭王"
+  },
+  {
+   "figureId": "sjp083",
+   "names": [
+    {
+     "figureId": "sjp083",
+     "name": "乐毅",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp083",
+     "name": "乐卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp083",
+     "name": "上将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "乐毅"
+  },
+  {
+   "figureId": "sjp084",
+   "names": [
+    {
+     "figureId": "sjp084",
+     "name": "韩非",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp084",
+     "name": "非",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp084",
+     "name": "韩非子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp084",
+     "name": "韩非",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp084",
+     "name": "公子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "韩非"
+  },
+  {
+   "figureId": "sjp085",
+   "names": [
+    {
+     "figureId": "sjp085",
+     "name": "齐威王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp085",
+     "name": "田因齐",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp085",
+     "name": "因齐",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp085",
+     "name": "齐威王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp085",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "齐威王"
+  },
+  {
+   "figureId": "sjp086",
+   "names": [
+    {
+     "figureId": "sjp086",
+     "name": "庄子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp086",
+     "name": "庄周",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp086",
+     "name": "南华真人",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp086",
+     "name": "子休",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp086",
+     "name": "漆园吏",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "庄子"
+  },
+  {
+   "figureId": "sjp087",
+   "names": [
+    {
+     "figureId": "sjp087",
+     "name": "孙膑",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp087",
+     "name": "孙伯灵",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp087",
+     "name": "军师",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孙膑"
+  },
+  {
+   "figureId": "sjp088",
+   "names": [
+    {
+     "figureId": "sjp088",
+     "name": "吴起",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp088",
+     "name": "吴子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp088",
+     "name": "令尹",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吴起"
+  },
+  {
+   "figureId": "sjp089",
+   "names": [
+    {
+     "figureId": "sjp089",
+     "name": "庞涓",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp089",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "庞涓"
+  },
+  {
+   "figureId": "sjp090",
+   "names": [
+    {
+     "figureId": "sjp090",
+     "name": "商鞅",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp090",
+     "name": "公孙鞅",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp090",
+     "name": "卫鞅",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp090",
+     "name": "卫鞅",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp090",
+     "name": "商君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp090",
+     "name": "商鞅",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp090",
+     "name": "大良造",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "商鞅"
+  },
+  {
+   "figureId": "sjp091",
+   "names": [
+    {
+     "figureId": "sjp091",
+     "name": "苏秦",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp091",
+     "name": "苏子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp091",
+     "name": "季子",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp091",
+     "name": "纵约长",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "苏秦"
+  },
+  {
+   "figureId": "sjp092",
+   "names": [
+    {
+     "figureId": "sjp092",
+     "name": "张仪",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp092",
+     "name": "张子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp092",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张仪"
+  },
+  {
+   "figureId": "sjp093",
+   "names": [
+    {
+     "figureId": "sjp093",
+     "name": "樗里子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp093",
+     "name": "严君疾",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp093",
+     "name": "樗里疾",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp093",
+     "name": "疾",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp093",
+     "name": "樗里子",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp093",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "樗里子"
+  },
+  {
+   "figureId": "sjp094",
+   "names": [
+    {
+     "figureId": "sjp094",
+     "name": "甘茂",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp094",
+     "name": "左丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "甘茂"
+  },
+  {
+   "figureId": "sjp095",
+   "names": [
+    {
+     "figureId": "sjp095",
+     "name": "甘罗",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp095",
+     "name": "甘罗君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp095",
+     "name": "上卿",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "甘罗"
+  },
+  {
+   "figureId": "sjp096",
+   "names": [
+    {
+     "figureId": "sjp096",
+     "name": "魏冉",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp096",
+     "name": "穰侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp096",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "魏冉"
+  },
+  {
+   "figureId": "sjp097",
+   "names": [
+    {
+     "figureId": "sjp097",
+     "name": "白起",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp097",
+     "name": "公孙起",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp097",
+     "name": "武安君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp097",
+     "name": "武安君",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "白起"
+  },
+  {
+   "figureId": "sjp098",
+   "names": [
+    {
+     "figureId": "sjp098",
+     "name": "王翦",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp098",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "王翦"
+  },
+  {
+   "figureId": "sjp099",
+   "names": [
+    {
+     "figureId": "sjp099",
+     "name": "孟子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp099",
+     "name": "孟轲",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp099",
+     "name": "亚圣",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp099",
+     "name": "轲",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp099",
+     "name": "孟子",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp099",
+     "name": "亚圣",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孟子"
+  },
+  {
+   "figureId": "sjp100",
+   "names": [
+    {
+     "figureId": "sjp100",
+     "name": "荀子",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp100",
+     "name": "卿",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp100",
+     "name": "荀卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp100",
+     "name": "孙卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp100",
+     "name": "兰陵令",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "荀子"
+  },
+  {
+   "figureId": "sjp101",
+   "names": [
+    {
+     "figureId": "sjp101",
+     "name": "邹衍",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp101",
+     "name": "驺衍",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp101",
+     "name": "邹子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp101",
+     "name": "稷下先生",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "邹衍"
+  },
+  {
+   "figureId": "sjp102",
+   "names": [
+    {
+     "figureId": "sjp102",
+     "name": "孟尝君",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp102",
+     "name": "田文",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp102",
+     "name": "田文",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp102",
+     "name": "薛公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp102",
+     "name": "孟尝君",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp102",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "孟尝君"
+  },
+  {
+   "figureId": "sjp103",
+   "names": [
+    {
+     "figureId": "sjp103",
+     "name": "冯驩",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp103",
+     "name": "冯谖",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp103",
+     "name": "冯煖",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp103",
+     "name": "舍人",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "冯驩"
+  },
+  {
+   "figureId": "sjp104",
+   "names": [
+    {
+     "figureId": "sjp104",
+     "name": "平原君",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp104",
+     "name": "赵胜",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp104",
+     "name": "赵胜",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp104",
+     "name": "平原君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp104",
+     "name": "平原君",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp104",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "平原君"
+  },
+  {
+   "figureId": "sjp105",
+   "names": [
+    {
+     "figureId": "sjp105",
+     "name": "毛遂",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp105",
+     "name": "门客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "毛遂"
+  },
+  {
+   "figureId": "sjp106",
+   "names": [
+    {
+     "figureId": "sjp106",
+     "name": "虞卿",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp106",
+     "name": "虞庆",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp106",
+     "name": "上卿",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "虞卿"
+  },
+  {
+   "figureId": "sjp107",
+   "names": [
+    {
+     "figureId": "sjp107",
+     "name": "侯嬴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp107",
+     "name": "侯生",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp107",
+     "name": "大梁夷门监",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "侯嬴"
+  },
+  {
+   "figureId": "sjp108",
+   "names": [
+    {
+     "figureId": "sjp108",
+     "name": "朱亥",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp108",
+     "name": "屠者",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "朱亥"
+  },
+  {
+   "figureId": "sjp109",
+   "names": [
+    {
+     "figureId": "sjp109",
+     "name": "信陵君",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp109",
+     "name": "魏无忌",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp109",
+     "name": "公子无忌",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp109",
+     "name": "魏无忌",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp109",
+     "name": "信陵君",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp109",
+     "name": "公子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "信陵君"
+  },
+  {
+   "figureId": "sjp110",
+   "names": [
+    {
+     "figureId": "sjp110",
+     "name": "春申君",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp110",
+     "name": "黄歇",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp110",
+     "name": "黄歇",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp110",
+     "name": "春申君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp110",
+     "name": "春申君",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp110",
+     "name": "令尹",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "春申君"
+  },
+  {
+   "figureId": "sjp111",
+   "names": [
+    {
+     "figureId": "sjp111",
+     "name": "李园",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp111",
+     "name": "外戚",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "李园"
+  },
+  {
+   "figureId": "sjp112",
+   "names": [
+    {
+     "figureId": "sjp112",
+     "name": "范雎",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp112",
+     "name": "范睢",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp112",
+     "name": "叔",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp112",
+     "name": "应侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp112",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "范雎"
+  },
+  {
+   "figureId": "sjp113",
+   "names": [
+    {
+     "figureId": "sjp113",
+     "name": "蔡泽",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp113",
+     "name": "刚成君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp113",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蔡泽"
+  },
+  {
+   "figureId": "sjp114",
+   "names": [
+    {
+     "figureId": "sjp114",
+     "name": "廉颇",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp114",
+     "name": "上卿",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "廉颇"
+  },
+  {
+   "figureId": "sjp115",
+   "names": [
+    {
+     "figureId": "sjp115",
+     "name": "蔺相如",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp115",
+     "name": "上卿",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蔺相如"
+  },
+  {
+   "figureId": "sjp116",
+   "names": [
+    {
+     "figureId": "sjp116",
+     "name": "赵奢",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp116",
+     "name": "马服君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp116",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵奢"
+  },
+  {
+   "figureId": "sjp117",
+   "names": [
+    {
+     "figureId": "sjp117",
+     "name": "李牧",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp117",
+     "name": "武安君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp117",
+     "name": "武安君",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "李牧"
+  },
+  {
+   "figureId": "sjp118",
+   "names": [
+    {
+     "figureId": "sjp118",
+     "name": "田单",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp118",
+     "name": "相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田单"
+  },
+  {
+   "figureId": "sjp119",
+   "names": [
+    {
+     "figureId": "sjp119",
+     "name": "鲁仲连",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp119",
+     "name": "鲁连",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp119",
+     "name": "布衣",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "鲁仲连"
+  },
+  {
+   "figureId": "sjp120",
+   "names": [
+    {
+     "figureId": "sjp120",
+     "name": "邹阳",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp120",
+     "name": "文学之士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "邹阳"
+  },
+  {
+   "figureId": "sjp121",
+   "names": [
+    {
+     "figureId": "sjp121",
+     "name": "程婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp121",
+     "name": "门客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "程婴"
+  },
+  {
+   "figureId": "sjp122",
+   "names": [
+    {
+     "figureId": "sjp122",
+     "name": "公孙杵臼",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp122",
+     "name": "门客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "公孙杵臼"
+  },
+  {
+   "figureId": "sjp123",
+   "names": [
+    {
+     "figureId": "sjp123",
+     "name": "屈原",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp123",
+     "name": "屈平",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp123",
+     "name": "原",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp123",
+     "name": "三闾大夫",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp123",
+     "name": "左徒",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "屈原"
+  },
+  {
+   "figureId": "sjp124",
+   "names": [
+    {
+     "figureId": "sjp124",
+     "name": "秦孝公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp124",
+     "name": "嬴渠梁",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp124",
+     "name": "渠梁",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp124",
+     "name": "秦孝公",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp124",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦孝公"
+  },
+  {
+   "figureId": "sjp125",
+   "names": [
+    {
+     "figureId": "sjp125",
+     "name": "秦昭襄王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp125",
+     "name": "嬴稷",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp125",
+     "name": "稷",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp125",
+     "name": "昭襄王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp125",
+     "name": "秦昭襄王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp125",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦昭襄王"
+  },
+  {
+   "figureId": "sjp126",
+   "names": [
+    {
+     "figureId": "sjp126",
+     "name": "秦始皇",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp126",
+     "name": "嬴政",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp126",
+     "name": "赵政",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp126",
+     "name": "始皇帝",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp126",
+     "name": "政",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp126",
+     "name": "秦始皇",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp126",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦始皇"
+  },
+  {
+   "figureId": "sjp127",
+   "names": [
+    {
+     "figureId": "sjp127",
+     "name": "吕不韦",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp127",
+     "name": "吕子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp127",
+     "name": "文信侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp127",
+     "name": "相国",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吕不韦"
+  },
+  {
+   "figureId": "sjp128",
+   "names": [
+    {
+     "figureId": "sjp128",
+     "name": "嫪毐",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp128",
+     "name": "长信侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "嫪毐"
+  },
+  {
+   "figureId": "sjp129",
+   "names": [
+    {
+     "figureId": "sjp129",
+     "name": "赵括",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp129",
+     "name": "马服子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp129",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵括"
+  },
+  {
+   "figureId": "sjp130",
+   "names": [
+    {
+     "figureId": "sjp130",
+     "name": "赵孝成王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp130",
+     "name": "赵丹",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp130",
+     "name": "丹",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp130",
+     "name": "赵孝成王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp130",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵孝成王"
+  },
+  {
+   "figureId": "sjp131",
+   "names": [
+    {
+     "figureId": "sjp131",
+     "name": "燕王哙",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp131",
+     "name": "哙",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp131",
+     "name": "燕王哙",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp131",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "燕王哙"
+  },
+  {
+   "figureId": "sjp132",
+   "names": [
+    {
+     "figureId": "sjp132",
+     "name": "齐湣王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp132",
+     "name": "田地",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp132",
+     "name": "地",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp132",
+     "name": "齐闵王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp132",
+     "name": "齐湣王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp132",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "齐湣王"
+  },
+  {
+   "figureId": "sjp133",
+   "names": [
+    {
+     "figureId": "sjp133",
+     "name": "楚怀王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp133",
+     "name": "熊槐",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp133",
+     "name": "槐",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp133",
+     "name": "楚怀王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp133",
+     "name": "诸侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "楚怀王"
+  },
+  {
+   "figureId": "sjp134",
+   "names": [
+    {
+     "figureId": "sjp134",
+     "name": "秦惠文王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp134",
+     "name": "嬴驷",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp134",
+     "name": "驷",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp134",
+     "name": "秦惠文王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp134",
+     "name": "王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦惠文王"
+  },
+  {
+   "figureId": "sjp135",
+   "names": [
+    {
+     "figureId": "sjp135",
+     "name": "秦武王",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp135",
+     "name": "嬴荡",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp135",
+     "name": "荡",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp135",
+     "name": "秦武王",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp135",
+     "name": "王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦武王"
+  },
+  {
+   "figureId": "sjp136",
+   "names": [
+    {
+     "figureId": "sjp136",
+     "name": "荆轲",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp136",
+     "name": "庆卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp136",
+     "name": "荆卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp136",
+     "name": "刺客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "荆轲"
+  },
+  {
+   "figureId": "sjp137",
+   "names": [
+    {
+     "figureId": "sjp137",
+     "name": "专诸",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp137",
+     "name": "鱄设诸",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp137",
+     "name": "刺客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "专诸"
+  },
+  {
+   "figureId": "sjp138",
+   "names": [
+    {
+     "figureId": "sjp138",
+     "name": "豫让",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp138",
+     "name": "刺客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "豫让"
+  },
+  {
+   "figureId": "sjp139",
+   "names": [
+    {
+     "figureId": "sjp139",
+     "name": "聂政",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp139",
+     "name": "刺客",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "聂政"
+  },
+  {
+   "figureId": "sjp140",
+   "names": [
+    {
+     "figureId": "sjp140",
+     "name": "蒙恬",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp140",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蒙恬"
+  },
+  {
+   "figureId": "sjp141",
+   "names": [
+    {
+     "figureId": "sjp141",
+     "name": "蒙毅",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp141",
+     "name": "上卿",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蒙毅"
+  },
+  {
+   "figureId": "sjp142",
+   "names": [
+    {
+     "figureId": "sjp142",
+     "name": "李斯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp142",
+     "name": "通古",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp142",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "李斯"
+  },
+  {
+   "figureId": "sjp143",
+   "names": [
+    {
+     "figureId": "sjp143",
+     "name": "赵高",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp143",
+     "name": "中车府令",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵高"
+  },
+  {
+   "figureId": "sjp144",
+   "names": [
+    {
+     "figureId": "sjp144",
+     "name": "秦二世",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp144",
+     "name": "胡亥",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp144",
+     "name": "嬴胡亥",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp144",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "秦二世"
+  },
+  {
+   "figureId": "sjp145",
+   "names": [
+    {
+     "figureId": "sjp145",
+     "name": "扶苏",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp145",
+     "name": "公子扶苏",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp145",
+     "name": "公子",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "扶苏"
+  },
+  {
+   "figureId": "sjp146",
+   "names": [
+    {
+     "figureId": "sjp146",
+     "name": "子婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp146",
+     "name": "秦王子婴",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp146",
+     "name": "秦王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "子婴"
+  },
+  {
+   "figureId": "sjp147",
+   "names": [
+    {
+     "figureId": "sjp147",
+     "name": "章邯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp147",
+     "name": "少府",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "章邯"
+  },
+  {
+   "figureId": "sjp148",
+   "names": [
+    {
+     "figureId": "sjp148",
+     "name": "王离",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp148",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "王离"
+  },
+  {
+   "figureId": "sjp149",
+   "names": [
+    {
+     "figureId": "sjp149",
+     "name": "陈胜",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp149",
+     "name": "陈涉",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp149",
+     "name": "张楚王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp149",
+     "name": "张楚王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "陈胜"
+  },
+  {
+   "figureId": "sjp150",
+   "names": [
+    {
+     "figureId": "sjp150",
+     "name": "吴广",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp150",
+     "name": "吴叔",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp150",
+     "name": "叔",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp150",
+     "name": "假王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吴广"
+  },
+  {
+   "figureId": "sjp151",
+   "names": [
+    {
+     "figureId": "sjp151",
+     "name": "项梁",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp151",
+     "name": "项梁将军",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp151",
+     "name": "上柱国",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "项梁"
+  },
+  {
+   "figureId": "sjp152",
+   "names": [
+    {
+     "figureId": "sjp152",
+     "name": "项羽",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp152",
+     "name": "项籍",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp152",
+     "name": "羽",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp152",
+     "name": "西楚霸王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp152",
+     "name": "西楚霸王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "项羽"
+  },
+  {
+   "figureId": "sjp153",
+   "names": [
+    {
+     "figureId": "sjp153",
+     "name": "范增",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp153",
+     "name": "亚父",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp153",
+     "name": "亚父",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "范增"
+  },
+  {
+   "figureId": "sjp154",
+   "names": [
+    {
+     "figureId": "sjp154",
+     "name": "项伯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp154",
+     "name": "项缠",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp154",
+     "name": "左尹",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "项伯"
+  },
+  {
+   "figureId": "sjp155",
+   "names": [
+    {
+     "figureId": "sjp155",
+     "name": "龙且",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp155",
+     "name": "司马",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "龙且"
+  },
+  {
+   "figureId": "sjp156",
+   "names": [
+    {
+     "figureId": "sjp156",
+     "name": "钟离眜",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp156",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "钟离眜"
+  },
+  {
+   "figureId": "sjp157",
+   "names": [
+    {
+     "figureId": "sjp157",
+     "name": "虞姬",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp157",
+     "name": "虞美人",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp157",
+     "name": "美人",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "虞姬"
+  },
+  {
+   "figureId": "sjp158",
+   "names": [
+    {
+     "figureId": "sjp158",
+     "name": "刘邦",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp158",
+     "name": "汉高祖",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp158",
+     "name": "汉高帝",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp158",
+     "name": "季",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp158",
+     "name": "沛公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp158",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘邦"
+  },
+  {
+   "figureId": "sjp159",
+   "names": [
+    {
+     "figureId": "sjp159",
+     "name": "萧何",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp159",
+     "name": "酂侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp159",
+     "name": "相国",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "萧何"
+  },
+  {
+   "figureId": "sjp160",
+   "names": [
+    {
+     "figureId": "sjp160",
+     "name": "韩信",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp160",
+     "name": "淮阴侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp160",
+     "name": "齐王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp160",
+     "name": "楚王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp160",
+     "name": "淮阴侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "韩信"
+  },
+  {
+   "figureId": "sjp161",
+   "names": [
+    {
+     "figureId": "sjp161",
+     "name": "张良",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp161",
+     "name": "子房",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp161",
+     "name": "留侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp161",
+     "name": "留侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张良"
+  },
+  {
+   "figureId": "sjp162",
+   "names": [
+    {
+     "figureId": "sjp162",
+     "name": "陈平",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp162",
+     "name": "曲逆侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp162",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "陈平"
+  },
+  {
+   "figureId": "sjp163",
+   "names": [
+    {
+     "figureId": "sjp163",
+     "name": "周勃",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp163",
+     "name": "绛侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp163",
+     "name": "太尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "周勃"
+  },
+  {
+   "figureId": "sjp164",
+   "names": [
+    {
+     "figureId": "sjp164",
+     "name": "樊哙",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp164",
+     "name": "舞阳侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp164",
+     "name": "左丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "樊哙"
+  },
+  {
+   "figureId": "sjp165",
+   "names": [
+    {
+     "figureId": "sjp165",
+     "name": "曹参",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp165",
+     "name": "平阳侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp165",
+     "name": "相国",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "曹参"
+  },
+  {
+   "figureId": "sjp166",
+   "names": [
+    {
+     "figureId": "sjp166",
+     "name": "夏侯婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp166",
+     "name": "滕公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp166",
+     "name": "汝阴侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp166",
+     "name": "太仆",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "夏侯婴"
+  },
+  {
+   "figureId": "sjp167",
+   "names": [
+    {
+     "figureId": "sjp167",
+     "name": "灌婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp167",
+     "name": "颍阴侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp167",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "灌婴"
+  },
+  {
+   "figureId": "sjp168",
+   "names": [
+    {
+     "figureId": "sjp168",
+     "name": "郦食其",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp168",
+     "name": "郦生",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp168",
+     "name": "食其",
+     "type": "名",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp168",
+     "name": "广野君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp168",
+     "name": "郦食其",
+     "type": "称号",
+     "origin": "name2",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp168",
+     "name": "广野君",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郦食其"
+  },
+  {
+   "figureId": "sjp169",
+   "names": [
+    {
+     "figureId": "sjp169",
+     "name": "陆贾",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp169",
+     "name": "太中大夫",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp169",
+     "name": "太中大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "陆贾"
+  },
+  {
+   "figureId": "sjp170",
+   "names": [
+    {
+     "figureId": "sjp170",
+     "name": "傅宽",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp170",
+     "name": "阳陵侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp170",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "傅宽"
+  },
+  {
+   "figureId": "sjp171",
+   "names": [
+    {
+     "figureId": "sjp171",
+     "name": "靳歙",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp171",
+     "name": "信武侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp171",
+     "name": "车骑都尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "靳歙"
+  },
+  {
+   "figureId": "sjp172",
+   "names": [
+    {
+     "figureId": "sjp172",
+     "name": "刘敬",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp172",
+     "name": "娄敬",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp172",
+     "name": "建信侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp172",
+     "name": "建信侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘敬"
+  },
+  {
+   "figureId": "sjp173",
+   "names": [
+    {
+     "figureId": "sjp173",
+     "name": "叔孙通",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp173",
+     "name": "奉常",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp173",
+     "name": "稷嗣君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp173",
+     "name": "奉常",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "叔孙通"
+  },
+  {
+   "figureId": "sjp174",
+   "names": [
+    {
+     "figureId": "sjp174",
+     "name": "张苍",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp174",
+     "name": "北平侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp174",
+     "name": "御史大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张苍"
+  },
+  {
+   "figureId": "sjp175",
+   "names": [
+    {
+     "figureId": "sjp175",
+     "name": "周昌",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp175",
+     "name": "汾阴侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp175",
+     "name": "御史大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "周昌"
+  },
+  {
+   "figureId": "sjp176",
+   "names": [
+    {
+     "figureId": "sjp176",
+     "name": "季布",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp176",
+     "name": "河东守",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp176",
+     "name": "郡守",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "季布"
+  },
+  {
+   "figureId": "sjp177",
+   "names": [
+    {
+     "figureId": "sjp177",
+     "name": "栾布",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp177",
+     "name": "俞侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp177",
+     "name": "都尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "栾布"
+  },
+  {
+   "figureId": "sjp178",
+   "names": [
+    {
+     "figureId": "sjp178",
+     "name": "张耳",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp178",
+     "name": "赵王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp178",
+     "name": "常山王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp178",
+     "name": "赵王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张耳"
+  },
+  {
+   "figureId": "sjp179",
+   "names": [
+    {
+     "figureId": "sjp179",
+     "name": "陈馀",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp179",
+     "name": "代王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp179",
+     "name": "成安君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp179",
+     "name": "成安君",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "陈馀"
+  },
+  {
+   "figureId": "sjp180",
+   "names": [
+    {
+     "figureId": "sjp180",
+     "name": "魏豹",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp180",
+     "name": "魏王豹",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp180",
+     "name": "西魏王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp180",
+     "name": "魏王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "魏豹"
+  },
+  {
+   "figureId": "sjp181",
+   "names": [
+    {
+     "figureId": "sjp181",
+     "name": "英布",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp181",
+     "name": "黥布",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp181",
+     "name": "九江王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp181",
+     "name": "淮南王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp181",
+     "name": "淮南王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "英布"
+  },
+  {
+   "figureId": "sjp182",
+   "names": [
+    {
+     "figureId": "sjp182",
+     "name": "彭越",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp182",
+     "name": "建成侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp182",
+     "name": "梁王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp182",
+     "name": "梁王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "彭越"
+  },
+  {
+   "figureId": "sjp183",
+   "names": [
+    {
+     "figureId": "sjp183",
+     "name": "蒯通",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp183",
+     "name": "蒯彻",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp183",
+     "name": "谋士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "蒯通"
+  },
+  {
+   "figureId": "sjp184",
+   "names": [
+    {
+     "figureId": "sjp184",
+     "name": "韩王信",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp184",
+     "name": "韩王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp184",
+     "name": "韩王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "韩王信"
+  },
+  {
+   "figureId": "sjp185",
+   "names": [
+    {
+     "figureId": "sjp185",
+     "name": "卢绾",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp185",
+     "name": "燕王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp185",
+     "name": "燕王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "卢绾"
+  },
+  {
+   "figureId": "sjp186",
+   "names": [
+    {
+     "figureId": "sjp186",
+     "name": "田儋",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp186",
+     "name": "齐王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp186",
+     "name": "齐王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田儋"
+  },
+  {
+   "figureId": "sjp187",
+   "names": [
+    {
+     "figureId": "sjp187",
+     "name": "田横",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp187",
+     "name": "齐王横",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp187",
+     "name": "齐王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田横"
+  },
+  {
+   "figureId": "sjp188",
+   "names": [
+    {
+     "figureId": "sjp188",
+     "name": "田荣",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp188",
+     "name": "齐王荣",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp188",
+     "name": "齐王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田荣"
+  },
+  {
+   "figureId": "sjp189",
+   "names": [
+    {
+     "figureId": "sjp189",
+     "name": "吕后",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp189",
+     "name": "吕雉",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp189",
+     "name": "高后",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp189",
+     "name": "皇太后",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吕后"
+  },
+  {
+   "figureId": "sjp190",
+   "names": [
+    {
+     "figureId": "sjp190",
+     "name": "戚夫人",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp190",
+     "name": "戚姬",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp190",
+     "name": "夫人",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "戚夫人"
+  },
+  {
+   "figureId": "sjp191",
+   "names": [
+    {
+     "figureId": "sjp191",
+     "name": "刘章",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp191",
+     "name": "朱虚侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp191",
+     "name": "城阳王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp191",
+     "name": "城阳王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘章"
+  },
+  {
+   "figureId": "sjp192",
+   "names": [
+    {
+     "figureId": "sjp192",
+     "name": "汉文帝",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp192",
+     "name": "刘恒",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp192",
+     "name": "代王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp192",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "汉文帝"
+  },
+  {
+   "figureId": "sjp193",
+   "names": [
+    {
+     "figureId": "sjp193",
+     "name": "贾谊",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp193",
+     "name": "贾生",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp193",
+     "name": "贾长沙",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp193",
+     "name": "太中大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "贾谊"
+  },
+  {
+   "figureId": "sjp194",
+   "names": [
+    {
+     "figureId": "sjp194",
+     "name": "汉景帝",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp194",
+     "name": "刘启",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp194",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "汉景帝"
+  },
+  {
+   "figureId": "sjp195",
+   "names": [
+    {
+     "figureId": "sjp195",
+     "name": "刘濞",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp195",
+     "name": "吴王濞",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp195",
+     "name": "吴王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘濞"
+  },
+  {
+   "figureId": "sjp196",
+   "names": [
+    {
+     "figureId": "sjp196",
+     "name": "周亚夫",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp196",
+     "name": "条侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp196",
+     "name": "太尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "周亚夫"
+  },
+  {
+   "figureId": "sjp197",
+   "names": [
+    {
+     "figureId": "sjp197",
+     "name": "汉武帝",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp197",
+     "name": "刘彻",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp197",
+     "name": "孝武帝",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp197",
+     "name": "皇帝",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "汉武帝"
+  },
+  {
+   "figureId": "sjp198",
+   "names": [
+    {
+     "figureId": "sjp198",
+     "name": "窦太后",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp198",
+     "name": "窦漪房",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp198",
+     "name": "窦猗房",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp198",
+     "name": "皇太后",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "窦太后"
+  },
+  {
+   "figureId": "sjp199",
+   "names": [
+    {
+     "figureId": "sjp199",
+     "name": "卫子夫",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp199",
+     "name": "卫皇后",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp199",
+     "name": "思皇后",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp199",
+     "name": "皇后",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "卫子夫"
+  },
+  {
+   "figureId": "sjp200",
+   "names": [
+    {
+     "figureId": "sjp200",
+     "name": "刘交",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp200",
+     "name": "楚元王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp200",
+     "name": "楚王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘交"
+  },
+  {
+   "figureId": "sjp201",
+   "names": [
+    {
+     "figureId": "sjp201",
+     "name": "刘贾",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp201",
+     "name": "荆王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp201",
+     "name": "荆王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘贾"
+  },
+  {
+   "figureId": "sjp202",
+   "names": [
+    {
+     "figureId": "sjp202",
+     "name": "刘泽",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp202",
+     "name": "燕王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp202",
+     "name": "琅邪王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp202",
+     "name": "燕王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘泽"
+  },
+  {
+   "figureId": "sjp203",
+   "names": [
+    {
+     "figureId": "sjp203",
+     "name": "刘肥",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp203",
+     "name": "齐悼惠王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp203",
+     "name": "齐王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘肥"
+  },
+  {
+   "figureId": "sjp204",
+   "names": [
+    {
+     "figureId": "sjp204",
+     "name": "刘武",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp204",
+     "name": "梁孝王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp204",
+     "name": "梁王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘武"
+  },
+  {
+   "figureId": "sjp205",
+   "names": [
+    {
+     "figureId": "sjp205",
+     "name": "刘安",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp205",
+     "name": "淮南王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp205",
+     "name": "淮南王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘安"
+  },
+  {
+   "figureId": "sjp206",
+   "names": [
+    {
+     "figureId": "sjp206",
+     "name": "刘赐",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp206",
+     "name": "衡山王",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp206",
+     "name": "衡山王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "刘赐"
+  },
+  {
+   "figureId": "sjp207",
+   "names": [
+    {
+     "figureId": "sjp207",
+     "name": "袁盎",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp207",
+     "name": "袁丝",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp207",
+     "name": "爰盎",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp207",
+     "name": "丝",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp207",
+     "name": "郎中",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "袁盎"
+  },
+  {
+   "figureId": "sjp208",
+   "names": [
+    {
+     "figureId": "sjp208",
+     "name": "晁错",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp208",
+     "name": "晁御史",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp208",
+     "name": "御史大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "晁错"
+  },
+  {
+   "figureId": "sjp209",
+   "names": [
+    {
+     "figureId": "sjp209",
+     "name": "张释之",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp209",
+     "name": "季",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp209",
+     "name": "张廷尉",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp209",
+     "name": "廷尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张释之"
+  },
+  {
+   "figureId": "sjp210",
+   "names": [
+    {
+     "figureId": "sjp210",
+     "name": "冯唐",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp210",
+     "name": "车骑都尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "冯唐"
+  },
+  {
+   "figureId": "sjp211",
+   "names": [
+    {
+     "figureId": "sjp211",
+     "name": "石奋",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp211",
+     "name": "万石君",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp211",
+     "name": "中大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "石奋"
+  },
+  {
+   "figureId": "sjp212",
+   "names": [
+    {
+     "figureId": "sjp212",
+     "name": "田叔",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp212",
+     "name": "汉中守",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田叔"
+  },
+  {
+   "figureId": "sjp213",
+   "names": [
+    {
+     "figureId": "sjp213",
+     "name": "淳于意",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp213",
+     "name": "仓公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp213",
+     "name": "太仓长",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "淳于意"
+  },
+  {
+   "figureId": "sjp214",
+   "names": [
+    {
+     "figureId": "sjp214",
+     "name": "窦婴",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp214",
+     "name": "魏其侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp214",
+     "name": "魏其侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "窦婴"
+  },
+  {
+   "figureId": "sjp215",
+   "names": [
+    {
+     "figureId": "sjp215",
+     "name": "田蚡",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp215",
+     "name": "武安侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp215",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "田蚡"
+  },
+  {
+   "figureId": "sjp216",
+   "names": [
+    {
+     "figureId": "sjp216",
+     "name": "灌夫",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp216",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "灌夫"
+  },
+  {
+   "figureId": "sjp217",
+   "names": [
+    {
+     "figureId": "sjp217",
+     "name": "韩安国",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp217",
+     "name": "韩长孺",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp217",
+     "name": "御史大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "韩安国"
+  },
+  {
+   "figureId": "sjp218",
+   "names": [
+    {
+     "figureId": "sjp218",
+     "name": "李广",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp218",
+     "name": "飞将军",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp218",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "李广"
+  },
+  {
+   "figureId": "sjp219",
+   "names": [
+    {
+     "figureId": "sjp219",
+     "name": "程不识",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp219",
+     "name": "将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "程不识"
+  },
+  {
+   "figureId": "sjp220",
+   "names": [
+    {
+     "figureId": "sjp220",
+     "name": "卫青",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp220",
+     "name": "仲卿",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp220",
+     "name": "大将军",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp220",
+     "name": "长平侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp220",
+     "name": "大将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "卫青"
+  },
+  {
+   "figureId": "sjp221",
+   "names": [
+    {
+     "figureId": "sjp221",
+     "name": "霍去病",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp221",
+     "name": "骠骑将军",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp221",
+     "name": "冠军侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp221",
+     "name": "骠骑将军",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "霍去病"
+  },
+  {
+   "figureId": "sjp222",
+   "names": [
+    {
+     "figureId": "sjp222",
+     "name": "公孙弘",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp222",
+     "name": "平津侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp222",
+     "name": "丞相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "公孙弘"
+  },
+  {
+   "figureId": "sjp223",
+   "names": [
+    {
+     "figureId": "sjp223",
+     "name": "主父偃",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp223",
+     "name": "齐相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "主父偃"
+  },
+  {
+   "figureId": "sjp224",
+   "names": [
+    {
+     "figureId": "sjp224",
+     "name": "汲黯",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp224",
+     "name": "汲长孺",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp224",
+     "name": "长孺",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp224",
+     "name": "淮阳太守",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp224",
+     "name": "主爵都尉",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "汲黯"
+  },
+  {
+   "figureId": "sjp225",
+   "names": [
+    {
+     "figureId": "sjp225",
+     "name": "郑当时",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp225",
+     "name": "郑庄",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp225",
+     "name": "庄",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp225",
+     "name": "大司农",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郑当时"
+  },
+  {
+   "figureId": "sjp226",
+   "names": [
+    {
+     "figureId": "sjp226",
+     "name": "申公",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp226",
+     "name": "申培公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp226",
+     "name": "博士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "申公"
+  },
+  {
+   "figureId": "sjp227",
+   "names": [
+    {
+     "figureId": "sjp227",
+     "name": "董仲舒",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp227",
+     "name": "江都相",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp227",
+     "name": "董子",
+     "type": "子称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp227",
+     "name": "胶西相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "董仲舒"
+  },
+  {
+   "figureId": "sjp228",
+   "names": [
+    {
+     "figureId": "sjp228",
+     "name": "辕固生",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp228",
+     "name": "辕固",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp228",
+     "name": "博士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "辕固生"
+  },
+  {
+   "figureId": "sjp229",
+   "names": [
+    {
+     "figureId": "sjp229",
+     "name": "郅都",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp229",
+     "name": "苍鹰",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp229",
+     "name": "雁门太守",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郅都"
+  },
+  {
+   "figureId": "sjp230",
+   "names": [
+    {
+     "figureId": "sjp230",
+     "name": "张汤",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp230",
+     "name": "御史大夫",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张汤"
+  },
+  {
+   "figureId": "sjp231",
+   "names": [
+    {
+     "figureId": "sjp231",
+     "name": "张骞",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp231",
+     "name": "博望侯",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp231",
+     "name": "博望侯",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "张骞"
+  },
+  {
+   "figureId": "sjp232",
+   "names": [
+    {
+     "figureId": "sjp232",
+     "name": "郭解",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp232",
+     "name": "郭大侠",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp232",
+     "name": "翁伯",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp232",
+     "name": "布衣侠",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "郭解"
+  },
+  {
+   "figureId": "sjp233",
+   "names": [
+    {
+     "figureId": "sjp233",
+     "name": "朱家",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp233",
+     "name": "侠者",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "朱家"
+  },
+  {
+   "figureId": "sjp234",
+   "names": [
+    {
+     "figureId": "sjp234",
+     "name": "剧孟",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp234",
+     "name": "侠者",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "剧孟"
+  },
+  {
+   "figureId": "sjp235",
+   "names": [
+    {
+     "figureId": "sjp235",
+     "name": "淳于髡",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp235",
+     "name": "稷下先生",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "淳于髡"
+  },
+  {
+   "figureId": "sjp236",
+   "names": [
+    {
+     "figureId": "sjp236",
+     "name": "优孟",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp236",
+     "name": "优伶",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "优孟"
+  },
+  {
+   "figureId": "sjp237",
+   "names": [
+    {
+     "figureId": "sjp237",
+     "name": "优旃",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp237",
+     "name": "优伶",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "优旃"
+  },
+  {
+   "figureId": "sjp238",
+   "names": [
+    {
+     "figureId": "sjp238",
+     "name": "计然",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp238",
+     "name": "计倪",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp238",
+     "name": "计研",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp238",
+     "name": "谋士",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "计然"
+  },
+  {
+   "figureId": "sjp239",
+   "names": [
+    {
+     "figureId": "sjp239",
+     "name": "白圭",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp239",
+     "name": "周人白圭",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp239",
+     "name": "商贾",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "白圭"
+  },
+  {
+   "figureId": "sjp240",
+   "names": [
+    {
+     "figureId": "sjp240",
+     "name": "冒顿单于",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp240",
+     "name": "冒顿",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp240",
+     "name": "单于",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "冒顿单于"
+  },
+  {
+   "figureId": "sjp241",
+   "names": [
+    {
+     "figureId": "sjp241",
+     "name": "赵佗",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp241",
+     "name": "南越武帝",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp241",
+     "name": "尉佗",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp241",
+     "name": "南越王",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "赵佗"
+  },
+  {
+   "figureId": "sjp242",
+   "names": [
+    {
+     "figureId": "sjp242",
+     "name": "吕嘉",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp242",
+     "name": "南越相",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "吕嘉"
+  },
+  {
+   "figureId": "sjp243",
+   "names": [
+    {
+     "figureId": "sjp243",
+     "name": "司马相如",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp243",
+     "name": "长卿",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp243",
+     "name": "司马长卿",
+     "type": "官称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp243",
+     "name": "郎",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "司马相如"
+  },
+  {
+   "figureId": "sjp244",
+   "names": [
+    {
+     "figureId": "sjp244",
+     "name": "司马迁",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp244",
+     "name": "子长",
+     "type": "字",
+     "origin": "style",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp244",
+     "name": "太史公",
+     "type": "封爵",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp244",
+     "name": "太史令",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "司马迁"
+  },
+  {
+   "figureId": "sjp245",
+   "names": [
+    {
+     "figureId": "sjp245",
+     "name": "司马谈",
+     "type": "主名",
+     "origin": "name",
+     "isPrimary": true
+    },
+    {
+     "figureId": "sjp245",
+     "name": "太史公谈",
+     "type": "号／别称",
+     "origin": "alias",
+     "isPrimary": false
+    },
+    {
+     "figureId": "sjp245",
+     "name": "太史令",
+     "type": "身份",
+     "origin": "title",
+     "isPrimary": false
+    }
+   ],
+   "primaryName": "司马谈"
+  }
+ ],
+ "disambiguation": [
+  {
+   "token": "代王",
+   "nFigures": 2,
+   "figureIds": "sjp179,sjp192",
+   "disambiguator": "陈馀（?—前204） / 汉文帝（前203—前157）"
+  },
+  {
+   "token": "武安君",
+   "nFigures": 2,
+   "figureIds": "sjp097,sjp117",
+   "disambiguator": "白起（?—前257） / 李牧（?—前229）"
+  },
+  {
+   "token": "淮南王",
+   "nFigures": 2,
+   "figureIds": "sjp181,sjp205",
+   "disambiguator": "英布（?—前195） / 刘安（前179—前122）"
+  },
+  {
+   "token": "燕王",
+   "nFigures": 2,
+   "figureIds": "sjp185,sjp202",
+   "disambiguator": "卢绾（前256—前194） / 刘泽（?—前178）"
+  },
+  {
+   "token": "齐王",
+   "nFigures": 2,
+   "figureIds": "sjp160,sjp186",
+   "disambiguator": "韩信（约前231—前196） / 田儋（?—前208）"
+  }
+ ],
+ "nativeOf": {
+  "sjp001": {
+   "nativePlace": "有熊",
+   "placeKey": "有熊"
+  },
+  "sjp002": {
+   "nativePlace": "九黎",
+   "placeKey": "九黎"
+  },
+  "sjp004": {
+   "nativePlace": "高阳",
+   "placeKey": "高阳"
+  },
+  "sjp005": {
+   "nativePlace": "高辛",
+   "placeKey": "高辛"
+  },
+  "sjp006": {
+   "nativePlace": "唐",
+   "placeKey": "唐"
+  },
+  "sjp007": {
+   "nativePlace": "虞",
+   "placeKey": "虞"
+  },
+  "sjp008": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp009": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp010": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp011": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp012": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp013": {
+   "nativePlace": "夏",
+   "placeKey": "夏"
+  },
+  "sjp014": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp015": {
+   "nativePlace": "莘",
+   "placeKey": "莘"
+  },
+  "sjp016": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp017": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp018": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp020": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp021": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp022": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp023": {
+   "nativePlace": "商",
+   "placeKey": "商"
+  },
+  "sjp024": {
+   "nativePlace": "邰",
+   "placeKey": "邰"
+  },
+  "sjp025": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp026": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp027": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp028": {
+   "nativePlace": "燕",
+   "placeKey": "燕"
+  },
+  "sjp029": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp030": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp031": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp032": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp033": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp034": {
+   "nativePlace": "岐周",
+   "placeKey": "岐周"
+  },
+  "sjp035": {
+   "nativePlace": "洛邑",
+   "placeKey": "洛邑"
+  },
+  "sjp036": {
+   "nativePlace": "洛邑",
+   "placeKey": "洛邑"
+  },
+  "sjp037": {
+   "nativePlace": "东海",
+   "placeKey": "东海"
+  },
+  "sjp038": {
+   "nativePlace": "管",
+   "placeKey": "管"
+  },
+  "sjp039": {
+   "nativePlace": "蔡",
+   "placeKey": "蔡"
+  },
+  "sjp040": {
+   "nativePlace": "卫",
+   "placeKey": "卫"
+  },
+  "sjp041": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp042": {
+   "nativePlace": "郑",
+   "placeKey": "郑"
+  },
+  "sjp043": {
+   "nativePlace": "郑",
+   "placeKey": "郑"
+  },
+  "sjp044": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp045": {
+   "nativePlace": "颍上",
+   "placeKey": "颍上"
+  },
+  "sjp046": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp047": {
+   "nativePlace": "夷维",
+   "placeKey": "夷维"
+  },
+  "sjp048": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp049": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp050": {
+   "nativePlace": "宋",
+   "placeKey": "宋"
+  },
+  "sjp051": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp052": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp053": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp054": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp055": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp056": {
+   "nativePlace": "吴",
+   "placeKey": "吴"
+  },
+  "sjp057": {
+   "nativePlace": "吴",
+   "placeKey": "吴"
+  },
+  "sjp058": {
+   "nativePlace": "吴",
+   "placeKey": "吴"
+  },
+  "sjp059": {
+   "nativePlace": "吴",
+   "placeKey": "吴"
+  },
+  "sjp060": {
+   "nativePlace": "延陵",
+   "placeKey": "延陵"
+  },
+  "sjp061": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp062": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp063": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp064": {
+   "nativePlace": "越",
+   "placeKey": "越"
+  },
+  "sjp065": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp066": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp067": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp068": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp069": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp070": {
+   "nativePlace": "郑",
+   "placeKey": "郑"
+  },
+  "sjp071": {
+   "nativePlace": "苦县",
+   "placeKey": "苦县"
+  },
+  "sjp072": {
+   "nativePlace": "鲁国陬邑",
+   "placeKey": "鲁国陬邑"
+  },
+  "sjp073": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp074": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp075": {
+   "nativePlace": "卫",
+   "placeKey": "卫"
+  },
+  "sjp076": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp077": {
+   "nativePlace": "渤海郡鄚",
+   "placeKey": "渤海郡鄚"
+  },
+  "sjp078": {
+   "nativePlace": "孤竹",
+   "placeKey": "孤竹"
+  },
+  "sjp079": {
+   "nativePlace": "孤竹",
+   "placeKey": "孤竹"
+  },
+  "sjp080": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp081": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp082": {
+   "nativePlace": "燕",
+   "placeKey": "燕"
+  },
+  "sjp083": {
+   "nativePlace": "灵寿",
+   "placeKey": "灵寿"
+  },
+  "sjp084": {
+   "nativePlace": "韩",
+   "placeKey": "韩"
+  },
+  "sjp085": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp086": {
+   "nativePlace": "蒙",
+   "placeKey": "蒙"
+  },
+  "sjp087": {
+   "nativePlace": "阿鄄",
+   "placeKey": "阿鄄"
+  },
+  "sjp088": {
+   "nativePlace": "卫",
+   "placeKey": "卫"
+  },
+  "sjp089": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp090": {
+   "nativePlace": "卫",
+   "placeKey": "卫"
+  },
+  "sjp091": {
+   "nativePlace": "东周洛阳",
+   "placeKey": "东周洛阳"
+  },
+  "sjp092": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp093": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp094": {
+   "nativePlace": "下蔡",
+   "placeKey": "下蔡"
+  },
+  "sjp095": {
+   "nativePlace": "下蔡",
+   "placeKey": "下蔡"
+  },
+  "sjp096": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp097": {
+   "nativePlace": "郿",
+   "placeKey": "郿"
+  },
+  "sjp098": {
+   "nativePlace": "频阳",
+   "placeKey": "频阳"
+  },
+  "sjp099": {
+   "nativePlace": "邹",
+   "placeKey": "邹"
+  },
+  "sjp100": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp101": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp102": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp103": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp104": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp105": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp107": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp108": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp109": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp110": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp111": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp112": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp113": {
+   "nativePlace": "燕",
+   "placeKey": "燕"
+  },
+  "sjp114": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp115": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp116": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp117": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp118": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp119": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp120": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp121": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp122": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp123": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp124": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp125": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp126": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp127": {
+   "nativePlace": "阳翟",
+   "placeKey": "阳翟"
+  },
+  "sjp128": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp129": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp130": {
+   "nativePlace": "赵",
+   "placeKey": "赵"
+  },
+  "sjp131": {
+   "nativePlace": "燕",
+   "placeKey": "燕"
+  },
+  "sjp132": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp133": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp134": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp135": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp136": {
+   "nativePlace": "卫",
+   "placeKey": "卫"
+  },
+  "sjp137": {
+   "nativePlace": "吴",
+   "placeKey": "吴"
+  },
+  "sjp138": {
+   "nativePlace": "晋",
+   "placeKey": "晋"
+  },
+  "sjp139": {
+   "nativePlace": "轵",
+   "placeKey": "轵"
+  },
+  "sjp140": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp141": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp142": {
+   "nativePlace": "上蔡",
+   "placeKey": "上蔡"
+  },
+  "sjp143": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp144": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp145": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp146": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp147": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp148": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp149": {
+   "nativePlace": "阳城",
+   "placeKey": "阳城"
+  },
+  "sjp150": {
+   "nativePlace": "阳夏",
+   "placeKey": "阳夏"
+  },
+  "sjp151": {
+   "nativePlace": "下相",
+   "placeKey": "下相"
+  },
+  "sjp152": {
+   "nativePlace": "下相",
+   "placeKey": "下相"
+  },
+  "sjp153": {
+   "nativePlace": "居鄛",
+   "placeKey": "居鄛"
+  },
+  "sjp154": {
+   "nativePlace": "下相",
+   "placeKey": "下相"
+  },
+  "sjp155": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp156": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp158": {
+   "nativePlace": "沛丰邑",
+   "placeKey": "沛丰邑"
+  },
+  "sjp159": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp160": {
+   "nativePlace": "淮阴",
+   "placeKey": "淮阴"
+  },
+  "sjp161": {
+   "nativePlace": "城父",
+   "placeKey": "城父"
+  },
+  "sjp162": {
+   "nativePlace": "阳武",
+   "placeKey": "阳武"
+  },
+  "sjp163": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp164": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp165": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp166": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp167": {
+   "nativePlace": "睢阳",
+   "placeKey": "睢阳"
+  },
+  "sjp168": {
+   "nativePlace": "陈留",
+   "placeKey": "陈留"
+  },
+  "sjp169": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp170": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp171": {
+   "nativePlace": "宛朐",
+   "placeKey": "宛朐"
+  },
+  "sjp172": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp173": {
+   "nativePlace": "薛",
+   "placeKey": "薛"
+  },
+  "sjp174": {
+   "nativePlace": "阳武",
+   "placeKey": "阳武"
+  },
+  "sjp175": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp176": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp177": {
+   "nativePlace": "梁",
+   "placeKey": "梁"
+  },
+  "sjp178": {
+   "nativePlace": "大梁",
+   "placeKey": "大梁"
+  },
+  "sjp179": {
+   "nativePlace": "大梁",
+   "placeKey": "大梁"
+  },
+  "sjp180": {
+   "nativePlace": "魏",
+   "placeKey": "魏"
+  },
+  "sjp181": {
+   "nativePlace": "六",
+   "placeKey": "六"
+  },
+  "sjp182": {
+   "nativePlace": "昌邑",
+   "placeKey": "昌邑"
+  },
+  "sjp183": {
+   "nativePlace": "范阳",
+   "placeKey": "范阳"
+  },
+  "sjp184": {
+   "nativePlace": "韩",
+   "placeKey": "韩"
+  },
+  "sjp185": {
+   "nativePlace": "丰",
+   "placeKey": "丰"
+  },
+  "sjp186": {
+   "nativePlace": "狄",
+   "placeKey": "狄"
+  },
+  "sjp187": {
+   "nativePlace": "狄",
+   "placeKey": "狄"
+  },
+  "sjp188": {
+   "nativePlace": "狄",
+   "placeKey": "狄"
+  },
+  "sjp189": {
+   "nativePlace": "单父",
+   "placeKey": "单父"
+  },
+  "sjp190": {
+   "nativePlace": "定陶",
+   "placeKey": "定陶"
+  },
+  "sjp191": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp192": {
+   "nativePlace": "长安",
+   "placeKey": "长安"
+  },
+  "sjp193": {
+   "nativePlace": "洛阳",
+   "placeKey": "洛阳"
+  },
+  "sjp194": {
+   "nativePlace": "长安",
+   "placeKey": "长安"
+  },
+  "sjp195": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp196": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp197": {
+   "nativePlace": "长安",
+   "placeKey": "长安"
+  },
+  "sjp198": {
+   "nativePlace": "清河",
+   "placeKey": "清河"
+  },
+  "sjp199": {
+   "nativePlace": "平阳",
+   "placeKey": "平阳"
+  },
+  "sjp200": {
+   "nativePlace": "丰",
+   "placeKey": "丰"
+  },
+  "sjp201": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp202": {
+   "nativePlace": "沛",
+   "placeKey": "沛"
+  },
+  "sjp203": {
+   "nativePlace": "丰",
+   "placeKey": "丰"
+  },
+  "sjp204": {
+   "nativePlace": "长安",
+   "placeKey": "长安"
+  },
+  "sjp205": {
+   "nativePlace": "淮南",
+   "placeKey": "淮南"
+  },
+  "sjp206": {
+   "nativePlace": "衡山",
+   "placeKey": "衡山"
+  },
+  "sjp207": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp208": {
+   "nativePlace": "颍川",
+   "placeKey": "颍川"
+  },
+  "sjp209": {
+   "nativePlace": "堵阳",
+   "placeKey": "堵阳"
+  },
+  "sjp210": {
+   "nativePlace": "安陵",
+   "placeKey": "安陵"
+  },
+  "sjp211": {
+   "nativePlace": "温",
+   "placeKey": "温"
+  },
+  "sjp212": {
+   "nativePlace": "陉城",
+   "placeKey": "陉城"
+  },
+  "sjp213": {
+   "nativePlace": "齐国临菑",
+   "placeKey": "齐国临菑"
+  },
+  "sjp214": {
+   "nativePlace": "观津",
+   "placeKey": "观津"
+  },
+  "sjp215": {
+   "nativePlace": "长陵",
+   "placeKey": "长陵"
+  },
+  "sjp216": {
+   "nativePlace": "颍阴",
+   "placeKey": "颍阴"
+  },
+  "sjp217": {
+   "nativePlace": "梁国成安",
+   "placeKey": "梁国成安"
+  },
+  "sjp218": {
+   "nativePlace": "成纪",
+   "placeKey": "成纪"
+  },
+  "sjp219": {
+   "nativePlace": "长陵",
+   "placeKey": "长陵"
+  },
+  "sjp220": {
+   "nativePlace": "河东平阳",
+   "placeKey": "河东平阳"
+  },
+  "sjp221": {
+   "nativePlace": "河东平阳",
+   "placeKey": "河东平阳"
+  },
+  "sjp222": {
+   "nativePlace": "菑川",
+   "placeKey": "菑川"
+  },
+  "sjp223": {
+   "nativePlace": "临菑",
+   "placeKey": "临菑"
+  },
+  "sjp224": {
+   "nativePlace": "濮阳",
+   "placeKey": "濮阳"
+  },
+  "sjp225": {
+   "nativePlace": "陈",
+   "placeKey": "陈"
+  },
+  "sjp226": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp227": {
+   "nativePlace": "广川",
+   "placeKey": "广川"
+  },
+  "sjp228": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp229": {
+   "nativePlace": "河东杨",
+   "placeKey": "河东杨"
+  },
+  "sjp230": {
+   "nativePlace": "杜县",
+   "placeKey": "杜县"
+  },
+  "sjp231": {
+   "nativePlace": "成固",
+   "placeKey": "成固"
+  },
+  "sjp232": {
+   "nativePlace": "轵县",
+   "placeKey": "轵县"
+  },
+  "sjp233": {
+   "nativePlace": "鲁",
+   "placeKey": "鲁"
+  },
+  "sjp234": {
+   "nativePlace": "洛阳",
+   "placeKey": "洛阳"
+  },
+  "sjp235": {
+   "nativePlace": "齐",
+   "placeKey": "齐"
+  },
+  "sjp236": {
+   "nativePlace": "楚",
+   "placeKey": "楚"
+  },
+  "sjp237": {
+   "nativePlace": "秦",
+   "placeKey": "秦"
+  },
+  "sjp238": {
+   "nativePlace": "蔡",
+   "placeKey": "蔡"
+  },
+  "sjp239": {
+   "nativePlace": "周",
+   "placeKey": "周"
+  },
+  "sjp240": {
+   "nativePlace": "匈奴",
+   "placeKey": "匈奴"
+  },
+  "sjp241": {
+   "nativePlace": "真定",
+   "placeKey": "真定"
+  },
+  "sjp242": {
+   "nativePlace": "南越",
+   "placeKey": "南越"
+  },
+  "sjp243": {
+   "nativePlace": "蜀郡成都",
+   "placeKey": "蜀郡成都"
+  },
+  "sjp244": {
+   "nativePlace": "夏阳",
+   "placeKey": "夏阳"
+  },
+  "sjp245": {
+   "nativePlace": "夏阳",
+   "placeKey": "夏阳"
+  }
+ }
+}
