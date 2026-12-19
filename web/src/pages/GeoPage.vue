@@ -460,37 +460,37 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.gt-tabs { display: flex; gap: 6px; margin: 12px 0 4px; border-bottom: 1px solid #d8c9a3; }
-.gt-tab { padding: 5px 16px; font-size: 13.5px; color: #6b4a1e; cursor: pointer; border-radius: 4px 4px 0 0;
+.gt-tabs { display: flex; gap: 6px; margin: 12px 0 4px; border-bottom: 1px solid var(--t-line); }
+.gt-tab { padding: 5px 16px; font-size: 13.5px; color: var(--t-ink-3); cursor: pointer; border-radius: 4px 4px 0 0;
   border: 1px solid transparent; border-bottom: none; }
-.gt-tab:hover { background: #fbf1e2; }
-.gt-tab.on { background: #fdfaf2; border-color: #d8c9a3; color: #8b0000; font-weight: 700; margin-bottom: -1px; }
+.gt-tab:hover { background: var(--t-panel-2); }
+.gt-tab.on { background: var(--t-panel); border-color: var(--t-line); color: var(--t-zhu); font-weight: 700; margin-bottom: -1px; }
 .mp-wrap { position: relative; margin: 8px 0; }
-.mp-map { height: 640px; width: 100%; border: 1px solid #d8c9a3; border-radius: 6px; background: #fbf6ea; z-index: 1; }
+.mp-map { height: 640px; width: 100%; border: 1px solid var(--t-line); border-radius: 6px; background: var(--t-panel-2); z-index: 1; }
 .mp-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  color: #8b6914; background: rgba(251, 246, 234, .86); z-index: 2; font-size: 14px; }
-.mp-overview { margin: 6px 0 4px; padding: 6px 10px; background: #f7efdd; border-left: 3px solid #8b1a1a;
-  color: #5a4630; font-size: 13px; line-height: 1.6; border-radius: 3px; }
+  color: var(--t-ink-3); background: rgba(251, 246, 234, .86); z-index: 2; font-size: 14px; }
+.mp-overview { margin: 6px 0 4px; padding: 6px 10px; background: var(--t-panel-2); border-left: 3px solid var(--t-zhu-deep);
+  color: var(--t-ink-3); font-size: 13px; line-height: 1.6; border-radius: 3px; }
 .mp-legend { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; }
-.mp-legend-t { color: #8b6914; font-weight: 700; }
+.mp-legend-t { color: var(--t-ink-3); font-weight: 700; }
 .mp-lg-item { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 10px;
-  border: 1px solid transparent; cursor: default; color: #4a3926; transition: .15s; }
+  border: 1px solid transparent; cursor: default; color: var(--t-ink-2); transition: .15s; }
 .mp-lg-item i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.mp-lg-item.on { border-color: #8b1a1a; background: #fbf1e2; }
+.mp-lg-item.on { border-color: var(--t-zhu-deep); background: var(--t-panel-2); }
 .mp-card { position: absolute; top: 10px; right: 10px; width: 290px; max-height: 88%; overflow: auto;
-  background: #fdfaf2; border: 1px solid #c9b98a; border-radius: 6px; box-shadow: 0 4px 18px rgba(90,60,20,.18);
+  background: var(--t-panel); border: 1px solid #c9b98a; border-radius: 6px; box-shadow: 0 4px 18px rgba(90,60,20,.18);
   padding: 12px 14px 14px; z-index: 500; }
 .mp-card-x { position: absolute; top: 6px; right: 8px; border: 0; background: transparent; cursor: pointer;
-  font-size: 18px; color: #8b6914; line-height: 1; }
-.mp-card-h { margin: 0 0 6px; font-size: 17px; color: #6b3a1f; }
+  font-size: 18px; color: var(--t-ink-3); line-height: 1; }
+.mp-card-h { margin: 0 0 6px; font-size: 17px; color: var(--t-heading); }
 .mp-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; font-size: 11px; font-weight: 400;
-  color: #fff; background: #8b1a1a; border-radius: 8px; vertical-align: middle; }
-.mp-card-sub { margin: 2px 0; font-size: 12px; color: #7a6244; }
-.mp-card-remark { margin: 4px 0 8px; font-size: 12px; color: #5a4630; line-height: 1.6;
-  border-left: 2px solid #d8c9a3; padding-left: 8px; }
-.mp-card-sec { margin-top: 8px; font-size: 12px; color: #4a3926; }
-.mp-card-sec b { color: #6b3a1f; }
+  color: var(--t-on-accent); background: var(--t-zhu-deep); border-radius: 8px; vertical-align: middle; }
+.mp-card-sub { margin: 2px 0; font-size: 12px; color: var(--t-ink-3); }
+.mp-card-remark { margin: 4px 0 8px; font-size: 12px; color: var(--t-ink-3); line-height: 1.6;
+  border-left: 2px solid var(--t-line); padding-left: 8px; }
+.mp-card-sec { margin-top: 8px; font-size: 12px; color: var(--t-ink-2); }
+.mp-card-sec b { color: var(--t-heading); }
 .mp-card-sec ul { margin: 4px 0 0; padding-left: 16px; }
 .mp-card-sec li { margin: 3px 0; line-height: 1.5; }
-.mp-year { color: #8b1a1a; cursor: pointer; text-decoration: underline dotted; }
+.mp-year { color: var(--t-zhu-deep); cursor: pointer; text-decoration: underline dotted; }
 </style>
