@@ -49,7 +49,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         entities: resolve(here, 'entities.html'),
-        atlas: resolve(here, 'atlas.html'),
         home: resolve(here, 'index.html'),
         chapters: resolve(here, 'chapters.html'),
         ontology: resolve(here, 'ontology.html'),

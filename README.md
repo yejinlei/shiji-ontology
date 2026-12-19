@@ -27,7 +27,7 @@ shiji-ontology/
 ├── cq.html                         能力问题作答台（CQ1–CQ8 逐条作答）
 ├── themes.html                     主题研究（八议题 + 群像 + 战争长编 + 世系）
 ├── series.html                     系列串联（二十四史跨史聚合）
-├── atlas.html                      时空地图（时间轴 + 地理坐标 + 政权疆域底图）
+├── map.html                        时空舆图（交互舆图 + 手绘舆图 + 时代分布 + 地名对照）
 ├── corpus/texts/                  整卷正文（供整卷下载与离线对照）
 │   ├── shiji_baiwen_tw.txt        白文本（维基文库本，繁体 130 篇）
 │   ├── shiji_baiwen_cn.txt        白文本·简体（130 篇，繁转简）

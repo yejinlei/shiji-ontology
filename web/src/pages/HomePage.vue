@@ -43,14 +43,9 @@ const navCards = computed(() => [
     desc: `${figures.value.length} 位人物、${eventBook.value.events.length} 起事件、${eventBook.value.battles.length} 场战役，兼及地理、世系与跨史书对照；附力导向关系图谱。`,
   },
   {
-    href: 'atlas.html',
-    title: '时空地图',
-    desc: 'Albers 等积投影的历朝政区底图，按年切换政权疆域与一级政区，叠加自然水系、长城运河与历代聚落；人物、事件、战役落到现代经纬度。',
-  },
-  {
     href: 'map.html',
-    title: '历朝舆图',
-    desc: '可缩放平移的交互地图，按年叠加历朝疆域、聚落与站内实体落点，可选叠加在线底图；点任意落点即开档案。',
+    title: '时空舆图',
+    desc: '时间与地理两轴：交互舆图可缩放平移，按年叠加历朝政权疆域与一级政区、残影与站内落点，点地即开溯源卡；手绘舆图以 Albers 等积圆锥投影绘出政区底图。附时代分布与地名古今对照。',
   },
   {
     href: 'corpus.html',

@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
 import '../../assets/style.css';
-import MapPage from './pages/MapPage.vue';
+import GeoPage from './pages/GeoPage.vue';
 
-createApp(MapPage).mount('#app');
+createApp(GeoPage).mount('#app');
