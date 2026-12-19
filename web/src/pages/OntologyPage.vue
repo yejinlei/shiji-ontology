@@ -1,12 +1,24 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+/* 本体架构页：六轴七层正交本体 + 类 / 属性 / 实例字段规范 + 能力问题验收表；
+ * 并已并入原「实体·索引」栏目（人物 / 图谱 / 事件 / 战役 / 地理 / 世系 / 跨史对照）。 */
+import { ref, shallowRef, computed, onMounted } from 'vue';
 import TopNav from '../components/TopNav.vue';
 import AppFooter from '../components/AppFooter.vue';
-import { loadCore } from '../lib/data.js';
+import ArchiveOverlay from '../components/ArchiveOverlay.vue';
+import EntitiesSection from '../components/EntitiesSection.vue';
+import { loadCore, loadAtlas, buildIdx } from '../lib/data.js';
+import { termLabels } from '../lib/labels.js';
 
 const ready = ref(false);
 const errorMsg = ref('');
 const o = ref(null);
+
+const figures = ref([]);
+const events = ref({ events: [], battles: [], places: [], lineages: [], crossBookMap: [] });
+const names = ref(null);
+const idx = shallowRef({ fig: new Map(), ev: new Map(), bt: new Map(), pl: new Map(), ln: new Map(), ch: new Map() });
+const labels = ref({ role: {}, kind: {}, rel: {} });
+const stack = ref([]);
 
 const CLASS_LABEL = {
   Figure: '人物 Figure',
@@ -28,10 +40,26 @@ const specSections = computed(() => {
   }));
 });
 
+function open(kind, id) { stack.value = stack.value.concat([{ kind, id }]); }
+function back() { stack.value = stack.value.slice(0, -1); }
+function close() { stack.value = []; }
+
 onMounted(async () => {
   try {
     const core = await loadCore();
     o.value = core.schema;
+    figures.value = core.figures;
+    events.value = core.events;
+    idx.value = buildIdx(core);
+    labels.value = {
+      role: termLabels(core.schema, 'roleCategory'),
+      kind: termLabels(core.schema, 'eventKind'),
+      rel: termLabels(core.schema, 'relationType'),
+    };
+    try {
+      const a = await loadAtlas();
+      names.value = a.names;
+    } catch (e) { /* 称谓清洗面板缺失时静默降级 */ }
     ready.value = true;
   } catch (e) {
     errorMsg.value = String((e && e.message) || e);
@@ -48,6 +76,13 @@ onMounted(async () => {
       <section class="sj-block">
         <h2 class="ink-title">本体架构 · {{ o.meta.architecture }}</h2>
         <p class="sj-note">{{ o.meta.formalism }}</p>
+        <nav class="th-nav sf-nav">
+          <a class="th-anchor" href="#sf-entities"><span class="th-anchor-no">实</span>实体·索引</a>
+        </nav>
+      </section>
+
+      <section class="sj-block">
+        <h2 class="ink-title">六轴</h2>
         <div class="card-grid">
           <div v-for="a in o.axes" :key="a.id" class="card sj-axis-card">
             <h3><span class="sj-axis-id">{{ a.id }}</span> {{ a.label }}</h3>
@@ -130,7 +165,7 @@ onMounted(async () => {
       <section class="sj-block">
         <h2 class="ink-title">能力问题（Competency Questions）</h2>
         <p class="sj-note">
-          下列八问即本体的验收标准，逐条作答见 <a class="cq-link" href="cq.html">能力问题 · 作答台</a>：可答者由站内数据实时计算，数据未备者如实标缺并列出所缺之类与属性。
+          下列八问即本体的验收标准，逐条作答见 <a class="cq-link" href="themes.html#sf-cq">主题研究 · 能力问题作答台</a>：可答者由站内数据实时计算，数据未备者如实标缺并列出所缺之类与属性。
         </p>
         <table class="sj-table">
           <thead><tr><th>编号</th><th>问题</th><th>回答路径</th></tr></thead>
@@ -143,7 +178,26 @@ onMounted(async () => {
           </tbody>
         </table>
       </section>
+
+      <div class="sf-divider"><span>以下栏目已并入「本体架构」</span></div>
+
+      <EntitiesSection
+        :figures="figures"
+        :events="events"
+        :idx="idx"
+        :labels="labels"
+        :names="names"
+        @open="(o2) => open(o2.kind, o2.id)"
+      />
     </template>
   </main>
   <AppFooter />
+  <ArchiveOverlay
+    :stack="stack"
+    :idx="idx"
+    :labels="labels"
+    @close="close"
+    @back="back"
+    @jump="(j) => open(j.kind, j.id)"
+  />
 </template>

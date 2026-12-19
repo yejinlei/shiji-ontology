@@ -33,14 +33,9 @@ const bodyStats = computed(() => {
 
 const navCards = computed(() => [
   {
-    href: 'chapters.html',
-    title: '篇目 · 五体',
-    desc: '按本纪 / 表 / 书 / 世家 / 列传分类浏览一百三十篇，含卷次、提要、主要人物。',
-  },
-  {
-    href: 'entities.html',
-    title: '实体 · 索引',
-    desc: `${figures.value.length} 位人物、${eventBook.value.events.length} 起事件、${eventBook.value.battles.length} 场战役，兼及地理、世系与跨史书对照；附力导向关系图谱。`,
+    href: 'corpus.html',
+    title: '版本阅读',
+    desc: '一百三十篇逐篇阅读，顶部分层开关条四层：正文四态·繁简白话对照、三家注按家切换、序例七篇入口、影印与考订资料索引。',
   },
   {
     href: 'map.html',
@@ -48,24 +43,14 @@ const navCards = computed(() => [
     desc: '时间与地理两轴：交互舆图可缩放平移，按年叠加历朝政权疆域与一级政区、残影与站内落点，点地即开溯源卡；手绘舆图以 Albers 等积圆锥投影绘出政区底图。附时代分布与地名古今对照。',
   },
   {
-    href: 'corpus.html',
-    title: '版本阅读',
-    desc: '一百三十篇逐篇阅读，顶部分层开关条四层：正文四态·繁简白话对照、三家注按家切换、序例七篇入口、影印与考订资料索引。',
-  },
-  {
     href: 'ontology.html',
     title: '本体架构',
-    desc: '6 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制、时间、地理六轴与七层抽象阶梯。',
+    desc: '6 轴 × 7 层正交本体：版本注疏、篇章体例、人物谱系、时代典制、时间、地理六轴与七层抽象阶梯；并含实体·索引（人物 / 图谱 / 事件 / 战役 / 地理 / 世系 / 跨史对照）。',
   },
   {
     href: 'themes.html',
     title: '主题研究',
-    desc: '天人之际、通古今之变等八个思想史议题，据本文与三家注立说；附人物群像、十七役编年与世系结构。',
-  },
-  {
-    href: 'series.html',
-    title: '系列串联',
-    desc: '二十四史统一命名空间与跨史统一键；本书实体已落锚点，四史同指即自动挂接成图。',
+    desc: `天人之际、通古今之变等八个思想史议题，据本文与三家注立说；并含篇目·五体（${catalog.value ? catalog.value.stats.totalChapters : 130} 篇）、能力问题作答台、系列串联，及人物群像、十七役编年与世系结构。`,
   },
 ]);
 

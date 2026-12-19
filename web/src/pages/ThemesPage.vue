@@ -1,18 +1,37 @@
 <script setup>
-import { ref, shallowRef, computed, onMounted, nextTick } from 'vue';
+/* 主题研究页：思想史八议题 + 事件分布 + 人物群像 + 战争长编 + 世系；
+ * 并已并入原「篇目·五体」「能力问题·作答台」「系列串联」三个栏目。 */
+import { ref, shallowRef, reactive, computed, onMounted, nextTick } from 'vue';
 import TopNav from '../components/TopNav.vue';
 import AppFooter from '../components/AppFooter.vue';
 import ArchiveOverlay from '../components/ArchiveOverlay.vue';
+import ChaptersSection from '../components/ChaptersSection.vue';
+import CqSection from '../components/CqSection.vue';
+import SeriesSection from '../components/SeriesSection.vue';
 import { loadCore, loadThemes, buildIdx } from '../lib/data.js';
 import { termLabels } from '../lib/labels.js';
 
 const ready = ref(false);
 const errorMsg = ref('');
 const themes = ref(null);
+const catalog = ref(null);
+const figures = ref([]);
+const events = ref({ events: [], battles: [], places: [], lineages: [], crossBookMap: [] });
+const series = ref({});
+const cq = ref(null);
 const idx = shallowRef({ fig: new Map(), ev: new Map(), bt: new Map(), pl: new Map(), ln: new Map(), ch: new Map() });
 const labels = ref({ role: {}, kind: {}, rel: {} });
 const stack = ref([]);
 const kindHost = ref(null);
+
+const ctx = reactive({
+  cq: null,
+  chapters: [],
+  bodies: [],
+  figures: [],
+  idx: { fig: new Map(), ev: new Map(), bt: new Map(), pl: new Map(), ln: new Map(), ch: new Map() },
+  labels: { role: {}, kind: {}, rel: {} },
+});
 
 const counts = computed(() => (themes.value ? themes.value.meta.counts : {}));
 
@@ -71,8 +90,8 @@ function drawKindBar() {
     canvas.width = W;
     canvas.height = H;
     canvas.style.width = W / 2 + 'px';
-    const ctx = canvas.getContext('2d');
-    ctx.scale(2, 2);
+    const ctx2 = canvas.getContext('2d');
+    ctx2.scale(2, 2);
     const cw = W / 2;
     const rowH = (H / 2 - 20) / dist.length;
     const max = Math.max.apply(null, dist.map((d) => d.count));
@@ -80,20 +99,20 @@ function drawKindBar() {
     const padR = 48;
     const barH = 18;
     const colors = ['#8b0000', '#8b6914', '#0f6b52', '#1d4ed8', '#7c2d12', '#5b4636', '#4a4a4a', '#2f4f7a'];
-    ctx.font = '13px serif';
-    ctx.textBaseline = 'middle';
+    ctx2.font = '13px serif';
+    ctx2.textBaseline = 'middle';
     dist.forEach((d, i) => {
       const y = 10 + i * rowH + rowH / 2;
-      ctx.fillStyle = '#5b4636';
-      ctx.textAlign = 'right';
-      ctx.fillText(d.label, labelW - 8, y);
+      ctx2.fillStyle = '#5b4636';
+      ctx2.textAlign = 'right';
+      ctx2.fillText(d.label, labelW - 8, y);
       const x0 = labelW;
       const w = ((cw - labelW - padR) * d.count) / max;
-      ctx.fillStyle = colors[i % colors.length];
-      ctx.fillRect(x0, y - barH / 2, w, barH);
-      ctx.fillStyle = '#8b0000';
-      ctx.textAlign = 'left';
-      ctx.fillText(String(d.count), x0 + w + 6, y);
+      ctx2.fillStyle = colors[i % colors.length];
+      ctx2.fillRect(x0, y - barH / 2, w, barH);
+      ctx2.fillStyle = '#8b0000';
+      ctx2.textAlign = 'left';
+      ctx2.fillText(String(d.count), x0 + w + 6, y);
     });
   });
 }
@@ -107,7 +126,24 @@ onMounted(async () => {
       kind: termLabels(core.schema, 'eventKind'),
       rel: termLabels(core.schema, 'relationType'),
     };
+    catalog.value = core.catalog;
+    figures.value = core.figures;
+    events.value = core.events;
+    series.value = core.series || {};
+    ctx.chapters = core.catalog.chapters || [];
+    ctx.bodies = core.catalog.bodies || [];
+    ctx.figures = core.figures;
+    ctx.idx = idx.value;
+    ctx.labels = labels.value;
     themes.value = await loadThemes();
+    try {
+      const cqRes = await fetch('./data/json/cq.json');
+      if (cqRes.ok) {
+        const cqData = await cqRes.json();
+        cq.value = cqData;
+        ctx.cq = cqData;
+      }
+    } catch (e) { /* 能力问题数据缺失时静默降级，不阻断主题内容 */ }
     ready.value = true;
     await nextTick();
     drawKindBar();
@@ -137,6 +173,11 @@ onMounted(async () => {
           <a v-for="(t, i) in themes.themes" :key="t.id" class="th-anchor" :href="'#' + t.id">
             <span class="th-anchor-no">{{ String(i + 1).padStart(2, '0') }}</span>{{ t.title.split('：')[0] }}
           </a>
+        </nav>
+        <nav class="th-nav sf-nav">
+          <a class="th-anchor" href="#sf-chapters"><span class="th-anchor-no">篇</span>篇目·五体</a>
+          <a class="th-anchor" href="#sf-cq"><span class="th-anchor-no">问</span>能力问题</a>
+          <a class="th-anchor" href="#sf-series"><span class="th-anchor-no">系</span>系列串联</a>
         </nav>
       </section>
 
@@ -231,6 +272,12 @@ onMounted(async () => {
         <ul class="th-method"><li v-for="(m, i) in themes.meta.method" :key="i">{{ m }}</li></ul>
         <p class="sj-dim">{{ themes.meta.sourceNote }}</p>
       </section>
+
+      <div class="sf-divider"><span>以下栏目已并入「主题研究」</span></div>
+
+      <ChaptersSection v-if="catalog" :catalog="catalog" />
+      <CqSection v-if="cq" :cq="cq" :ctx="ctx" @open="(o) => open(o.kind, o.id)" />
+      <SeriesSection :series="series" :figures="figures" :events="events" />
     </template>
   </main>
   <AppFooter />

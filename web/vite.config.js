@@ -48,15 +48,11 @@ export default defineConfig({
     assetsDir: 'vue',
     rollupOptions: {
       input: {
-        entities: resolve(here, 'entities.html'),
         home: resolve(here, 'index.html'),
-        chapters: resolve(here, 'chapters.html'),
         ontology: resolve(here, 'ontology.html'),
-        series: resolve(here, 'series.html'),
         themes: resolve(here, 'themes.html'),
         map: resolve(here, 'map.html'),
         corpus: resolve(here, 'corpus.html'),
-        cq: resolve(here, 'cq.html'),
       },
       output: {
         // 固定文件名，重复构建覆盖而非堆积带 hash 的历史产物

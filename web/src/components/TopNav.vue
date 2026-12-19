@@ -1,16 +1,15 @@
 <script setup>
 defineProps({ active: { type: String, default: '' } });
 
+/* 顶层菜单：按用户要求精简为五项。
+ * 原「篇目·五体」「能力问题」「系列串联」并入「主题研究」，
+ * 原「实体·索引」并入「本体架构」，故不再单列。 */
 const NAV = [
-  ['index.html', 'home', '导论·总览'],
-  ['chapters.html', 'chapters', '篇目·五体'],
+  ['index.html', 'home', '总览'],
   ['corpus.html', 'corpus', '版本阅读'],
-  ['entities.html', 'entities', '实体·索引'],
   ['map.html', 'geo', '时空舆图'],
   ['ontology.html', 'ontology', '本体架构'],
-  ['cq.html', 'cq', '能力问题'],
   ['themes.html', 'themes', '主题研究'],
-  ['series.html', 'series', '系列串联'],
 ];
 </script>
 
