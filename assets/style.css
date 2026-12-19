@@ -1081,3 +1081,12 @@ blockquote.rd-zh { border-left: 3px solid var(--t-line); text-indent: 0; }
   .ref-tools { padding: 10px 12px; }
   .rd-select { max-width: none; flex: 1 1 200px; }
 }
+
+/* ===== 顶栏：跨子站入口（前往中国通史本体论 · 总站时空舆图） ===== */
+.topnav-links a.topnav-out {
+  margin-left: 8px; padding-left: 18px;
+  border-left: 1px solid var(--t-line);
+  border-radius: 0 6px 6px 0;
+  color: var(--t-ink-2); font-weight: 600;
+}
+.topnav-links a.topnav-out:hover { background: var(--t-panel-2); color: var(--t-zhu); }

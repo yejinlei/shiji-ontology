@@ -11,6 +11,10 @@ const NAV = [
   ['ontology.html', 'ontology', '本体架构'],
   ['themes.html', 'themes', '主题研究'],
 ];
+
+/* 跨子站入口：中国通史本体论（总站）的时空舆图页。
+ * 两站同属 yejinlei.github.io 域，主题风格记忆可跨站延续。 */
+const TOTAL_URL = 'https://yejinlei.github.io/china-history/map.html';
 </script>
 
 <template>
@@ -20,6 +24,7 @@ const NAV = [
       <span class="topnav-sub">OWL 2 DL · 六轴七层 · 纪传之祖</span>
       <div class="topnav-links">
         <a v-for="[href, key, label] in NAV" :key="key" :href="href" :class="{ active: key === active }">{{ label }}</a>
+        <a class="topnav-out" :href="TOTAL_URL" title="前往中国通史本体论 · 时空舆图">总站舆图 ↗</a>
       </div>
     </div>
   </nav>
