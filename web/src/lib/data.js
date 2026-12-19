@@ -20,7 +20,7 @@ export async function loadAtlas() {
   const [atlas, places, names] = await Promise.all([
     pick('atlas.json'), pick('places.json'), pick('names.json'),
   ]);
-  return { atlas, places: places.places || [], names };
+  return { atlas, places: places.places || [], names, placesMeta: places.meta || null };
 }
 
 /* 索引：id → 实体，供档案卡与卡片互跳 */

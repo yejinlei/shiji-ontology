@@ -10,23 +10,35 @@ const ready = ref(false);
 const errorMsg = ref('');
 const atlas = shallowRef(null);
 const places = ref([]);
+const placesMeta = ref(null);
 const idx = shallowRef({ fig: new Map(), ev: new Map(), bt: new Map(), pl: new Map(), ln: new Map(), ch: new Map() });
 const labels = ref({ role: {}, kind: {}, rel: {} });
 const geoIdx = shallowRef(null);
 const stack = ref([]);
 const t = ref(-300);
+
 const showOnline = ref(false);
 const showTerrain = ref(true);
 const showSnap = ref(true);
+const showGhost = ref(true);
 const showCorridor = ref(true);
 const showSettle = ref(true);
 const showPins = ref(true);
+
 const visibleCount = ref(0);
 const mapEl = ref(null);
 const placeQuery = ref('');
 
+/* 政权分色·图例·残影·点地溯源 */
+const polityLegend = ref([]);
+const hoverTitle = ref('');
+const snapGeo = shallowRef(null);
+const placeCard = ref(null);
+const milestoneRaw = shallowRef(null);
+const placeIndex = shallowRef(new Map());
+
 let map = null;
-const ly = { osm: null, terrain: null, snap: null, corridor: null, settle: null, pins: null };
+const ly = { osm: null, terrain: null, snap: null, ghost: null, corridor: null, settle: null, pins: null };
 const snapCache = new Map();
 let curSnapId = '';
 const terrain = ref({ provinces: null, rivers: null, lakes: null, neighbors: null });
@@ -54,17 +66,26 @@ function phaseAt(v) {
   }
   return null;
 }
-function dynTitle(v) {
+function dynAt(v) {
   const G = geoIdx.value;
-  if (!G) return '—';
+  if (!G) return null;
   for (const dy of G.dynasties || []) {
     const lo = dy.from == null ? -99999 : dy.from;
     const hi = dy.to == null ? 99999 : dy.to;
-    if (v >= lo && v <= hi) return dy.title;
+    if (v >= lo && v <= hi) return dy;
   }
-  return v < -403 ? '上古 · 无疆域快照' : '—';
+  return null;
 }
-const curLabel = computed(() => dynTitle(t.value));
+const curLabel = computed(() => {
+  const d = dynAt(t.value);
+  if (d) return d.title;
+  return t.value < -403 ? '上古 · 无疆域快照' : '—';
+});
+const curOverview = computed(() => {
+  const ph = phaseAt(t.value);
+  return ph && ph.overview ? ph.overview : '';
+});
+const politySnapshot = computed(() => (placesMeta.value && placesMeta.value.politySnapshot) || null);
 
 async function loadGeo(url) {
   const r = await fetch(url);
@@ -72,12 +93,33 @@ async function loadGeo(url) {
   return r.json();
 }
 
+/* ---------- 政权分色与图例 ---------- */
+function tintOf(f) { return (f.properties || {}).tint || '#9c8f76'; }
 function styleSnap(f) {
-  if ((f.properties || {}).layer === 'polity') {
-    return { color: '#8b1a1a', weight: 1, fillColor: '#a03428', fillOpacity: 0.16 };
+  const p = f.properties || {};
+  if (p.layer === 'polity') {
+    const c = tintOf(f);
+    const isHover = hoverTitle.value && hoverTitle.value === p.title;
+    const dim = hoverTitle.value && !isHover;
+    return { color: c, weight: isHover ? 2.2 : 0.9, fillColor: c,
+      fillOpacity: dim ? 0.04 : (isHover ? 0.5 : 0.24) };
   }
   return { color: 'rgba(120,88,46,.5)', weight: 0.7, fill: false };
 }
+const ghostStyle = { color: '#9a3b2e', weight: 1.1, dashArray: '5,5', fill: false, opacity: 0.5 };
+
+function collectLegend(gj) {
+  const out = [];
+  const seen = new Set();
+  ((gj && gj.features) || []).forEach((f) => {
+    const p = f.properties || {};
+    if (p.layer !== 'polity' || !p.title || seen.has(p.title)) return;
+    seen.add(p.title);
+    out.push({ title: p.title, tint: tintOf(f) });
+  });
+  return out;
+}
+
 function styleCorridor(f) {
   const k = (f.properties || {}).kind || 'wall';
   const col = (k === 'canal' || k === 'sea') ? '#2f7f96' : (k === 'road' ? '#b07d3a' : '#7a5a2e');
@@ -85,19 +127,20 @@ function styleCorridor(f) {
 }
 function buildTerrain() {
   const layer = L.layerGroup();
-  if (terrain.value.neighbors) layer.addLayer(L.geoJSON(terrain.value.neighbors, { style: { color: '#c3b79c', weight: 0.5, fillColor: '#e0d8c6', fillOpacity: 1 } }));
-  if (terrain.value.provinces) layer.addLayer(L.geoJSON(terrain.value.provinces, { style: { color: '#bda87e', weight: 0.6, fillColor: '#ece0c2', fillOpacity: 1 } }));
-  if (terrain.value.lakes) layer.addLayer(L.geoJSON(terrain.value.lakes, { style: { color: '#9ab8c2', weight: 0.5, fillColor: '#cfe0e6', fillOpacity: 1 } }));
-  if (terrain.value.rivers) layer.addLayer(L.geoJSON(terrain.value.rivers, { style: { color: '#7ba6b8', weight: 0.8 } }));
+  if (terrain.value.neighbors) layer.addLayer(L.geoJSON(terrain.value.neighbors, { pane: 'paneTerrain', style: { color: '#c3b79c', weight: 0.5, fillColor: '#e0d8c6', fillOpacity: 1 } }));
+  if (terrain.value.provinces) layer.addLayer(L.geoJSON(terrain.value.provinces, { pane: 'paneTerrain', style: { color: '#bda87e', weight: 0.6, fillColor: '#ece0c2', fillOpacity: 1 } }));
+  if (terrain.value.lakes) layer.addLayer(L.geoJSON(terrain.value.lakes, { pane: 'paneTerrain', style: { color: '#9ab8c2', weight: 0.5, fillColor: '#cfe0e6', fillOpacity: 1 } }));
+  if (terrain.value.rivers) layer.addLayer(L.geoJSON(terrain.value.rivers, { pane: 'paneTerrain', style: { color: '#7ba6b8', weight: 0.8 } }));
   return layer;
 }
 function buildCorridor() {
-  return corridor.value ? L.geoJSON(corridor.value, { style: styleCorridor }) : null;
+  return corridor.value ? L.geoJSON(corridor.value, { pane: 'paneLine', style: styleCorridor }) : null;
 }
 function buildSettle() {
   if (!settlement.value) return null;
   const p = (f) => f.properties || {};
   return L.geoJSON(settlement.value, {
+    pane: 'paneSettle',
     pointToLayer: (f, ll) => L.circleMarker(ll, {
       radius: p(f).capital ? 4 : 2.4,
       color: p(f).capital ? '#8b1a1a' : '#a08a5a',
@@ -105,7 +148,10 @@ function buildSettle() {
       fillColor: p(f).capital ? '#8b1a1a' : '#c9b98a',
       fillOpacity: 0.9,
     }),
-    onEachFeature: (f, lyr) => { if (p(f).ancient) lyr.bindTooltip(p(f).ancient); },
+    onEachFeature: (f, lyr) => {
+      if (p(f).ancient) lyr.bindTooltip(p(f).ancient);
+      lyr.on('click', (e) => { if (e) L.DomEvent.stopPropagation(e); openPlace(f); });
+    },
   });
 }
 function settleOn(f) {
@@ -130,6 +176,7 @@ function buildPins() {
   const layer = L.layerGroup();
   list.forEach((p) => {
     const m = L.circleMarker([p.lat, p.lon], {
+      pane: 'panePins',
       radius: p.k === 'battle' ? 6 : 4.5, color: PIN_COLOR[p.k], weight: 1,
       fillColor: PIN_COLOR[p.k], fillOpacity: 0.85,
     });
@@ -141,20 +188,28 @@ function buildPins() {
   return layer;
 }
 
+/* ---------- 快照切换：新快照 + 上一阶段残影 ---------- */
 async function refreshSnap() {
   const ph = phaseAt(t.value);
   if (!ph) {
     if (ly.snap) { map.removeLayer(ly.snap); ly.snap = null; }
-    curSnapId = '';
+    if (ly.ghost) { map.removeLayer(ly.ghost); ly.ghost = null; }
+    curSnapId = ''; snapGeo.value = null; polityLegend.value = [];
     return;
   }
   if (curSnapId === ph.snapshot && ly.snap) return;
   let gj = snapCache.get(ph.snapshot);
   if (!gj) { gj = await loadGeo('./data/geo/' + ph.file); snapCache.set(ph.snapshot, gj); }
+  // 把当前快照留作残影（虚线勾出上一阶段疆界）
+  if (ly.ghost) { map.removeLayer(ly.ghost); ly.ghost = null; }
+  if (ly.snap && snapGeo.value) ly.ghost = L.geoJSON(snapGeo.value, { pane: 'paneGhost', style: ghostStyle, interactive: false });
   if (ly.snap) map.removeLayer(ly.snap);
-  ly.snap = L.geoJSON(gj, { style: styleSnap });
+  ly.snap = L.geoJSON(gj, { pane: 'paneSnap', style: styleSnap });
   curSnapId = ph.snapshot;
+  snapGeo.value = gj;
+  polityLegend.value = collectLegend(gj);
   if (showSnap.value) ly.snap.addTo(map);
+  if (showGhost.value && ly.ghost) ly.ghost.addTo(map);
 }
 function refreshPins() {
   if (ly.pins) { map.removeLayer(ly.pins); ly.pins = null; }
@@ -170,6 +225,7 @@ function applyVisibility() {
   };
   setL('terrain', showTerrain.value);
   setL('snap', showSnap.value);
+  setL('ghost', showGhost.value);
   setL('corridor', showCorridor.value);
   setL('settle', showSettle.value);
   setL('pins', showPins.value);
@@ -178,6 +234,27 @@ function applyVisibility() {
     else if (map.hasLayer(ly.osm)) map.removeLayer(ly.osm);
   }
 }
+
+/* ---------- 点地溯源 ---------- */
+function openPlace(f) {
+  const p = f.properties || {};
+  const name = p.ancient || p.modern || '';
+  const pl = placeIndex.value.get(name) || (p.modern ? placeIndex.value.get(p.modern) : null) || null;
+  const ms = [];
+  (((milestoneRaw.value || {}).features) || []).forEach((x) => {
+    const site = (x.properties || {}).site || '';
+    const parts = site.split(/[·、·\s]+/).filter(Boolean);
+    if (parts.some((s) => s === name || (p.modern && s === p.modern))) {
+      ms.push({ year: x.properties.year, headline: x.properties.headline });
+    }
+  });
+  ms.sort((a, b) => a.year - b.year);
+  placeCard.value = {
+    name, modern: p.modern || '', capital: !!p.capital, remark: p.remark || '',
+    dynasty: p.dynasty || '', from: p.from, to: p.to, pl, ms,
+  };
+}
+function jumpYear(y) { t.value = y; }
 
 function open(kind, id) { stack.value = stack.value.concat([{ kind, id }]); }
 function back() { stack.value = stack.value.slice(0, -1); }
@@ -190,29 +267,37 @@ const qualityTip = (x) => ((x.quality === 'conflict' && x.conflictKm != null)
 
 let timer = null;
 watch(t, () => { clearTimeout(timer); timer = setTimeout(() => { refreshSnap(); refreshPins(); }, 180); });
-watch([showTerrain, showSnap, showCorridor, showSettle, showPins, showOnline], () => applyVisibility());
+watch([showTerrain, showSnap, showGhost, showCorridor, showSettle, showPins, showOnline], () => applyVisibility());
+watch(hoverTitle, () => { if (ly.snap) ly.snap.setStyle(styleSnap); });
 
 onMounted(async () => {
   try {
     const [core, a, gi] = await Promise.all([loadCore(), loadAtlas(), loadGeo('./data/geo/index.json')]);
     atlas.value = a.atlas;
     places.value = a.places;
+    placesMeta.value = a.placesMeta;
     idx.value = buildIdx(core);
     geoIdx.value = gi;
+    placeIndex.value = new Map((a.places || []).filter((x) => x.key).map((x) => [x.key, x]));
     if (!window.L) throw new Error('地图库未载入');
     L = window.L;
-    const [prov, rivers, lakes, neigh, corr, settle] = await Promise.all([
+    const [prov, rivers, lakes, neigh, corr, settle, ms] = await Promise.all([
       loadGeo('./data/geo/base/provinces.geojson').catch(() => null),
       loadGeo('./data/geo/modern/rivers.geojson').catch(() => null),
       loadGeo('./data/geo/modern/lakes.geojson').catch(() => null),
       loadGeo('./data/geo/neighbors.geojson').catch(() => null),
       loadGeo('./data/geo/corridors.geojson').catch(() => null),
       loadGeo('./data/geo/settlements.geojson').catch(() => null),
+      loadGeo('./data/geo/milestones.geojson').catch(() => null),
     ]);
     terrain.value = { provinces: prov, rivers, lakes, neighbors: neigh };
     corridor.value = corr;
     settlement.value = settle;
+    milestoneRaw.value = ms;
     map = L.map(mapEl.value, { center: [35, 106], zoom: 4, minZoom: 3, maxZoom: 9, zoomControl: true });
+    ['paneTerrain', 'paneGhost', 'paneSnap', 'paneLine', 'paneSettle', 'panePins'].forEach((n, i) => {
+      map.createPane(n).style.zIndex = 350 + i * 10;
+    });
     ly.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 9, attribution: '© OpenStreetMap' });
     ly.terrain = buildTerrain().addTo(map);
     await refreshSnap();
@@ -220,6 +305,7 @@ onMounted(async () => {
     ly.settle = buildSettle(); if (ly.settle) ly.settle.addTo(map);
     refreshPins();
     applyVisibility();
+    map.on('click', () => { placeCard.value = null; });
     ready.value = true;
   } catch (e) {
     errorMsg.value = String((e && e.message) || e);
@@ -232,7 +318,7 @@ onMounted(async () => {
   <main class="main-container">
     <section class="sj-block">
       <h2 class="ink-title">历朝舆图 · 可缩放交互地图</h2>
-      <p class="sj-note">在 Leaflet 上按年叠加历朝政权疆域与一级政区；可缩放、平移，悬停查看、点击开档案。</p>
+      <p class="sj-note">在 Leaflet 上按年叠加历朝政权疆域与一级政区，政权按原色分色；上一阶段疆界以朱砂虚线留作残影。点击任一古城、名关即开点地溯源卡。</p>
       <div class="at-stats">
         <div class="stat-pill"><b>{{ S.figuresLocated }}</b><span>人物落点 / {{ S.figures }}</span></div>
         <div class="stat-pill"><b>{{ S.eventsLocated }}</b><span>事件落点 / {{ S.events }}</span></div>
@@ -243,9 +329,11 @@ onMounted(async () => {
         <label class="at-tl">时间轴 <input type="range" min="-2900" max="25" step="5" v-model.number="t"></label>
         <span class="at-tnow">当前 <b>{{ atYear(t) }}</b> · 底图 <b>{{ curLabel }}</b></span>
       </div>
+      <p v-if="curOverview" class="mp-overview">{{ curOverview }}</p>
       <div class="at-toggles">
         <label><input type="checkbox" v-model="showTerrain"> 自然底图</label>
         <label><input type="checkbox" v-model="showSnap"> 历朝疆域</label>
+        <label><input type="checkbox" v-model="showGhost"> 疆域残影</label>
         <label><input type="checkbox" v-model="showCorridor"> 长城运河</label>
         <label><input type="checkbox" v-model="showSettle"> 历代聚落</label>
         <label><input type="checkbox" v-model="showPins"> 站内点位</label>
@@ -254,12 +342,45 @@ onMounted(async () => {
       <div class="mp-wrap">
         <div ref="mapEl" class="mp-map"></div>
         <p v-if="!ready" class="mp-load">{{ errorMsg || '数据载入中……' }}</p>
+        <div v-if="placeCard" class="mp-card">
+          <button class="mp-card-x" @click="placeCard = null">×</button>
+          <h4 class="mp-card-h">{{ placeCard.name }}
+            <span v-if="placeCard.capital" class="mp-badge">王朝都城</span>
+          </h4>
+          <p class="mp-card-sub">今地：{{ placeCard.modern || '未详' }}</p>
+          <p v-if="placeCard.remark" class="mp-card-remark">{{ placeCard.remark }}</p>
+          <div v-if="placeCard.pl && (placeCard.pl.polity_zhanguo || placeCard.pl.polity_qin || placeCard.pl.polity_xihan || placeCard.pl.polity_donghan)" class="mp-card-sec">
+            <b>历代政权归属</b>
+            <ul>
+              <li v-if="placeCard.pl.polity_zhanguo">战国（{{ (politySnapshot && politySnapshot.zhanguo) || '前260年' }}）：{{ placeCard.pl.polity_zhanguo }}</li>
+              <li v-if="placeCard.pl.polity_qin">秦（{{ (politySnapshot && politySnapshot.qin) || '前214—210年' }}）：{{ placeCard.pl.polity_qin }}</li>
+              <li v-if="placeCard.pl.polity_xihan">西汉（{{ (politySnapshot && politySnapshot.xihan) || '前108—60年' }}）：{{ placeCard.pl.polity_xihan }}</li>
+              <li v-if="placeCard.pl.polity_donghan">东汉（{{ (politySnapshot && politySnapshot.donghan) || '91—107年' }}）：{{ placeCard.pl.polity_donghan }}</li>
+            </ul>
+          </div>
+          <div v-if="placeCard.ms.length" class="mp-card-sec">
+            <b>史事纪要</b>
+            <ul>
+              <li v-for="(m, i) in placeCard.ms" :key="i">
+                <a class="mp-year" @click="jumpYear(m.year)">{{ atYear(m.year) }}</a> {{ m.headline }}
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div class="at-legend">
         <span><i style="background:#8b5a2b"></i>人物</span>
         <span><i style="background:#b03a2c"></i>事件</span>
         <span><i style="background:#6a3d9a"></i>战役</span>
         <span class="at-tip-inline">缩放看细节，点击开档案</span>
+      </div>
+      <div v-if="polityLegend.length" class="mp-legend">
+        <span class="mp-legend-t">政权</span>
+        <span v-for="p in polityLegend" :key="p.title" class="mp-lg-item"
+          :class="{ on: hoverTitle === p.title }"
+          @mouseenter="hoverTitle = p.title" @mouseleave="hoverTitle = ''">
+          <i :style="{ background: p.tint }"></i>{{ p.title }}
+        </span>
       </div>
     </section>
 
@@ -314,4 +435,28 @@ onMounted(async () => {
 .mp-map { height: 640px; width: 100%; border: 1px solid #d8c9a3; border-radius: 6px; background: #fbf6ea; z-index: 1; }
 .mp-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   color: #8b6914; background: rgba(251, 246, 234, .86); z-index: 2; font-size: 14px; }
+.mp-overview { margin: 6px 0 4px; padding: 6px 10px; background: #f7efdd; border-left: 3px solid #8b1a1a;
+  color: #5a4630; font-size: 13px; line-height: 1.6; border-radius: 3px; }
+.mp-legend { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; }
+.mp-legend-t { color: #8b6914; font-weight: 700; }
+.mp-lg-item { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 10px;
+  border: 1px solid transparent; cursor: default; color: #4a3926; transition: .15s; }
+.mp-lg-item i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.mp-lg-item.on { border-color: #8b1a1a; background: #fbf1e2; }
+.mp-card { position: absolute; top: 10px; right: 10px; width: 290px; max-height: 88%; overflow: auto;
+  background: #fdfaf2; border: 1px solid #c9b98a; border-radius: 6px; box-shadow: 0 4px 18px rgba(90,60,20,.18);
+  padding: 12px 14px 14px; z-index: 500; }
+.mp-card-x { position: absolute; top: 6px; right: 8px; border: 0; background: transparent; cursor: pointer;
+  font-size: 18px; color: #8b6914; line-height: 1; }
+.mp-card-h { margin: 0 0 6px; font-size: 17px; color: #6b3a1f; }
+.mp-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; font-size: 11px; font-weight: 400;
+  color: #fff; background: #8b1a1a; border-radius: 8px; vertical-align: middle; }
+.mp-card-sub { margin: 2px 0; font-size: 12px; color: #7a6244; }
+.mp-card-remark { margin: 4px 0 8px; font-size: 12px; color: #5a4630; line-height: 1.6;
+  border-left: 2px solid #d8c9a3; padding-left: 8px; }
+.mp-card-sec { margin-top: 8px; font-size: 12px; color: #4a3926; }
+.mp-card-sec b { color: #6b3a1f; }
+.mp-card-sec ul { margin: 4px 0 0; padding-left: 16px; }
+.mp-card-sec li { margin: 3px 0; line-height: 1.5; }
+.mp-year { color: #8b1a1a; cursor: pointer; text-decoration: underline dotted; }
 </style>
