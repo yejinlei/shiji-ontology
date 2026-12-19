@@ -38,9 +38,10 @@ const navCards = computed(() => [
     desc: '一百三十篇逐篇阅读，顶部分层开关条四层：正文四态·繁简白话对照、三家注按家切换、序例七篇入口、影印与考订资料索引。',
   },
   {
-    href: 'map.html',
+    href: 'https://yejinlei.github.io/china-history/map.html',
     title: '时空舆图',
-    desc: '时间与地理两轴：交互舆图可缩放平移，按年叠加历朝政权疆域与一级政区、残影与站内落点，点地即开溯源卡；手绘舆图以 Albers 等积圆锥投影绘出政区底图。附时代分布与地名古今对照。',
+    tag: '总站',
+    desc: '已并入中国通史本体论总站：交互舆图可缩放平移，按年叠加历朝政权疆域与一级政区，点地即开溯源卡；手绘舆图以 Albers 等积圆锥投影绘出政区底图。点击前往总站时空舆图。',
   },
   {
     href: 'ontology.html',
@@ -125,7 +126,7 @@ onMounted(async () => {
         <h2 class="ink-title">本站结构</h2>
         <div class="card-grid">
           <a v-for="c in navCards" :key="c.href" class="card sj-navcard" :href="c.href">
-            <h3>{{ c.title }}</h3>
+            <h3>{{ c.title }}<span v-if="c.tag" class="sj-navcard-tag">{{ c.tag }} ↗</span></h3>
             <p>{{ c.desc }}</p>
           </a>
         </div>

@@ -454,6 +454,12 @@ pre {
 .sj-navcard { display: block; text-decoration: none; }
 .sj-navcard h3 { color: var(--t-zhu); }
 .sj-navcard p { color: var(--t-ink-2); font-size: 13px; line-height: 1.7; }
+.sj-navcard-tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  font-size: 11px; font-weight: 600; vertical-align: middle;
+  color: var(--t-panel); background: var(--t-zhu);
+  border-radius: 999px; letter-spacing: 1px;
+}
 
 .sj-tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 4px; vertical-align: middle; }
 .sj-tag-base { color: var(--t-on-accent); background: var(--t-zhu); }
@@ -1082,11 +1088,34 @@ blockquote.rd-zh { border-left: 3px solid var(--t-line); text-indent: 0; }
   .rd-select { max-width: none; flex: 1 1 200px; }
 }
 
-/* ===== 顶栏：跨子站入口（前往中国通史本体论 · 总站时空舆图） ===== */
-.topnav-links a.topnav-out {
-  margin-left: 8px; padding-left: 18px;
-  border-left: 1px solid var(--t-line);
-  border-radius: 0 6px 6px 0;
-  color: var(--t-ink-2); font-weight: 600;
+/* ===== 顶栏：跨子站入口（中国通史本体论 · 总站，下拉两项） ===== */
+.topnav-dropdown { position: relative; margin-left: 8px; padding-left: 14px; border-left: 1px solid var(--t-line); display: flex; align-items: stretch; }
+.topnav-dropbtn {
+  appearance: none; border: none; background: transparent; cursor: pointer;
+  padding: 8px 14px; border-radius: 6px;
+  font-family: inherit; font-size: inherit; font-weight: 600;
+  color: var(--t-ink-2); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: all 0.2s;
 }
-.topnav-links a.topnav-out:hover { background: var(--t-panel-2); color: var(--t-zhu); }
+.topnav-dropbtn:hover, .topnav-dropdown:hover .topnav-dropbtn,
+.topnav-dropdown.open .topnav-dropbtn { background: var(--t-panel-2); color: var(--t-zhu); }
+.topnav-caret { font-size: 11px; transform: translateY(-1px); }
+.topnav-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; min-width: 148px;
+  background: var(--t-panel); border: 1px solid var(--t-line);
+  border-radius: 8px; box-shadow: 0 10px 28px rgba(90, 60, 24, 0.18);
+  padding: 6px; z-index: 100;
+  display: none; flex-direction: column; gap: 2px;
+}
+.topnav-menu::before { content: ""; position: absolute; top: -7px; right: 18px; width: 12px; height: 12px; background: var(--t-panel); border-left: 1px solid var(--t-line); border-top: 1px solid var(--t-line); transform: rotate(45deg); }
+.topnav-menu a {
+  display: block; padding: 9px 14px; border-radius: 6px;
+  color: var(--t-ink-2); text-decoration: none; font-weight: 600; white-space: nowrap;
+}
+.topnav-menu a:hover { background: var(--t-zhu); color: var(--t-panel); }
+/* 桌面端悬停展开；触屏无 hover，靠下方 JS 点击 .open 兜底 */
+@media (hover: hover) and (pointer: fine) {
+  .topnav-dropdown:hover .topnav-menu { display: flex; }
+}
+.topnav-dropdown.open .topnav-menu { display: flex; }
