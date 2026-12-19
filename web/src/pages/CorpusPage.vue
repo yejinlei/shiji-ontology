@@ -18,19 +18,12 @@ import {
 
 const REF_LS = 'shiji_ref_reader_v1';
 const KIND = { chapter: '篇目', fig: '人物', ev: '事件' };
-const ED_HOST = {
-  revised2014: 'listed', jiaoben1959: 'listed', jinling: 'listed', huangshanfu: 'listed',
-  jingyou: 'listed', baina: 'listed', pinglin: 'facsimile', japanese: 'listed',
-  dunhuang: 'listed', kaozheng: 'absent', jinzhu: 'absent', sanquan: 'listed',
-};
-const ED_HOST_LABEL = { readable: '全文入库', facsimile: '影印入藏', listed: '仅列目', absent: '未获' };
 
 /* ---- 数据装载 ---- */
 const ready = ref(false);
 const errorMsg = ref('');
 const chapters = ref([]);
 const bodies = ref([]);
-const editions = ref([]);
 const figures = ref([]);
 const eventBook = ref({ events: [], battles: [] });
 const texts = ref([]);
@@ -86,6 +79,8 @@ function restore() {
 function parseHash() {
   const h = (location.hash || '').replace(/^#/, '');
   if (!h) return;
+  /* 版本源流已并入主题研究，旧深链改跳其锚点 */
+  if (/(?:^|&)t=editions(?:&|$)/.test(h)) { location.replace('themes.html#sf-editions'); return; }
   h.split('&').forEach((kv) => {
     const i = kv.indexOf('=');
     if (i < 0) return;
@@ -94,7 +89,7 @@ function parseHash() {
     if (k === 'c' && /^sj(?:z\d{2}|\d{3})$/.test(v)) chapter.value = v;
     else if (k === 'b' && BODY_MODE_LABEL[v]) body.value = v;
     else if (k === 'h') { REF_HOUSES.forEach((x) => { houses[x.k] = v.indexOf(x.k) >= 0; }); }
-    else if (k === 't') tab.value = (v === 'catalog' || v === 'editions') ? v : 'reader';
+    else if (k === 't') tab.value = (v === 'catalog') ? v : 'reader';
     else if (k === 'panel') panel.value = (v === 'appendix' || v === 'materials') ? v : '';
     else if (k === 'ed') {
       const map = { baiwen: 'fan', baiwen_cn: 'jian', zh: 'baihua', kanripo: 'kanripo', kanripo_cn: 'kanripo_cn' };
@@ -295,17 +290,6 @@ const catGroups = computed(() => BODY_ORDER.map((b) => {
   };
 }).filter(Boolean));
 
-const edRows = computed(() => (editions.value || []).map((e) => {
-  const h = ED_HOST[e.id] || 'listed';
-  return {
-    name: e.name,
-    role: e.role || '',
-    when: (e.dynasty || e.publisher || '') + (e.year ? ' ' + e.year : ''),
-    host: ED_HOST_LABEL[h] || h,
-    note: e.note || '',
-  };
-}));
-
 function matFilesHtml() { return ''; }
 
 /* ---- 搜索输入（带中文输入法合成期处理与防抖） ---- */
@@ -336,7 +320,6 @@ onMounted(async () => {
     const core = await loadCore();
     chapters.value = core.catalog.chapters || [];
     bodies.value = core.catalog.bodies || [];
-    editions.value = core.catalog.editions || [];
     figures.value = core.figures;
     eventBook.value = core.events;
     seq.value = buildRefSeq(chapters.value);
@@ -378,7 +361,6 @@ onUnmounted(() => { if (onHashChange) window.removeEventListener('hashchange', o
         <div class="subtabs" id="ref-tabs">
           <button class="subtab" :class="{ active: tab === 'reader' }" @click="go({ tab: 'reader', query: '' })">📖 全本阅读器（{{ totalChapters }} 篇 · 繁/简/白话/三家注）</button>
           <button class="subtab" :class="{ active: tab === 'catalog' }" @click="go({ tab: 'catalog', query: '' })">📑 百三十篇目录（五体）</button>
-          <button class="subtab" :class="{ active: tab === 'editions' }" @click="go({ tab: 'editions', query: '' })">📚 版本源流与入藏状况</button>
         </div>
 
         <!-- 阅读器 -->
@@ -554,31 +536,6 @@ onUnmounted(() => { if (onHashChange) window.removeEventListener('hashchange', o
               <button v-for="u in SJZ_UNITS" :key="u[0]" class="ref-cat-item" :class="{ active: u[0] === chapter }" @click="jumpTo(u[0])"><span class="rd-toc-no">附</span>{{ u[1] }}</button>
             </div>
           </div>
-        </div>
-
-        <!-- 版本源流与入藏状况 -->
-        <div v-else class="ancient-border ref-panel">
-          <h2 class="ink-title">文本版本 · 站内可读七种</h2>
-          <p class="sj-note">繁体白文、简体白文、白话今译，Kanripo 校本繁体与简体二本，及「三家注」（集解·索隐·正义）合编本繁体与简体二本，凡七本；底本仍以中华书局点校本《史记》修订本（2014）为准。</p>
-          <div class="card-grid">
-            <div v-for="t in texts" :key="t.id" class="card ref-ed-card">
-              <h3>{{ t.title }} <span class="badge">{{ t.primary ? '底本' : '参校本' }}</span></h3>
-              <p class="sj-mat-sub">{{ [t.kind, t.dynasty, t.editor].filter(Boolean).join(' · ') }}</p>
-              <p>{{ t.note || '' }}</p>
-              <p class="sj-mat-src">来源：{{ t.source || '—' }} · {{ t.license || '' }} · 约 {{ t.units }} 篇 {{ (t.chars / 10000).toFixed(1) }} 万字</p>
-              <p v-if="t.caveat" class="rd-caveat">{{ t.caveat }}</p>
-            </div>
-          </div>
-          <h2 class="ink-title" style="margin-top:26px;">版本谱系总表（性质 · 入藏 · 出处）</h2>
-          <p class="sj-note">下表为版本谱系与入藏状况：影印入藏者可就地查阅原件，「仅列目」者因在版权或未获可入库件而暂缺。本站尚未逐篇比勘异文，故以版本谱系与入藏为限，不标作「校勘依据」。</p>
-          <table class="sj-table">
-            <thead><tr><th>版本</th><th>性质</th><th>时代/刊者</th><th>入藏</th><th>说明</th></tr></thead>
-            <tbody>
-              <tr v-for="(r, i) in edRows" :key="i">
-                <td><b>{{ r.name }}</b></td><td>{{ r.role }}</td><td>{{ r.when }}</td><td>{{ r.host }}</td><td>{{ r.note }}</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </template>
     </section>

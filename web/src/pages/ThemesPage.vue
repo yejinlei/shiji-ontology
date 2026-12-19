@@ -8,6 +8,7 @@ import ArchiveOverlay from '../components/ArchiveOverlay.vue';
 import ChaptersSection from '../components/ChaptersSection.vue';
 import CqSection from '../components/CqSection.vue';
 import SeriesSection from '../components/SeriesSection.vue';
+import EditionsSection from '../components/EditionsSection.vue';
 import { loadCore, loadThemes, buildIdx } from '../lib/data.js';
 import { termLabels } from '../lib/labels.js';
 
@@ -178,6 +179,7 @@ onMounted(async () => {
           <a class="th-anchor" href="#sf-chapters"><span class="th-anchor-no">篇</span>篇目·五体</a>
           <a class="th-anchor" href="#sf-cq"><span class="th-anchor-no">问</span>能力问题</a>
           <a class="th-anchor" href="#sf-series"><span class="th-anchor-no">系</span>系列串联</a>
+          <a class="th-anchor" href="#sf-editions"><span class="th-anchor-no">版</span>版本源流</a>
         </nav>
       </section>
 
@@ -278,6 +280,7 @@ onMounted(async () => {
       <ChaptersSection v-if="catalog" :catalog="catalog" />
       <CqSection v-if="cq" :cq="cq" :ctx="ctx" @open="(o) => open(o.kind, o.id)" />
       <SeriesSection :series="series" :figures="figures" :events="events" />
+      <EditionsSection />
     </template>
   </main>
   <AppFooter />
