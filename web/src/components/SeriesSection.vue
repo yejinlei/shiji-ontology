@@ -34,7 +34,7 @@ const overlap = computed(() => props.series.overlap || {});
         :key="k.bookCode"
         class="card"
         :class="{ 'sj-dim-card': !k.built }"
-        :style="{ borderTop: '4px solid ' + (k.built ? '#8b0000' : '#c9b896') }"
+        :style="{ borderTop: '4px solid ' + (k.built ? '#a33333' : '#c9b48a') }"
       >
         <h3>{{ k.book }} <span class="sj-chip">{{ k.prefix }}</span></h3>
         <p class="sj-dim">{{ k.era }} · 第 {{ k.order }} 部 · {{ k.chapters }} 篇</p>
@@ -53,7 +53,7 @@ const overlap = computed(() => props.series.overlap || {});
     <div class="sj-stats">
       <div v-for="a in anchors" :key="a.label" class="stat-row">
         <span class="stat-label">{{ a.label }}</span>
-        <span class="stat-track"><span class="stat-bar" :style="{ width: Math.round(a.hit / a.total * 100) + '%', background: '#8b0000' }"></span></span>
+        <span class="stat-track"><span class="stat-bar" :style="{ width: Math.round(a.hit / a.total * 100) + '%', background: '#a33333' }"></span></span>
         <span class="stat-value">{{ a.hit }} / {{ a.total }}</span>
       </div>
     </div>

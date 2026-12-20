@@ -75,12 +75,12 @@ onMounted(async () => {
 .sf-section-badge {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 6px;
-  background: #8b0000; color: #f5efe0; font-size: 16px;
+  background: #a33333; color: #f5efe0; font-size: 16px;
 }
 .sf-sub-title { font-size: 18px; margin: 18px 0 8px; color: #5b4636; }
 .ref-ed-card h4 { margin: 0 0 8px; font-size: 16px; }
 .ref-ed-card .badge {
   font-size: 12px; font-weight: normal; padding: 1px 8px;
-  border: 1px solid #8b6914; color: #8b6914; border-radius: 10px; margin-left: 6px;
+  border: 1px solid #7a6a4f; color: #7a6a4f; border-radius: 10px; margin-left: 6px;
 }
 </style>

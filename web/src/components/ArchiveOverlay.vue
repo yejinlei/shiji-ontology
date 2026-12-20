@@ -20,7 +20,7 @@ const head = computed(() => {
   if (fig.value) {
     const f = fig.value;
     return {
-      bg: '#8b0000',
+      bg: '#a33333',
       title: f.name,
       style: f.style || '',
       sub: [f.id, props.labels.role[f.role] || f.role || '', f.title || ''].filter(Boolean).join(' · '),

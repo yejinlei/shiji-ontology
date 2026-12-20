@@ -99,7 +99,7 @@ function drawKindBar() {
     const labelW = 64;
     const padR = 48;
     const barH = 18;
-    const colors = ['#8b0000', '#8b6914', '#0f6b52', '#1d4ed8', '#7c2d12', '#5b4636', '#4a4a4a', '#2f4f7a'];
+    const colors = ['#a33333', '#7a6a4f', '#0f6b52', '#1d4ed8', '#7c2d12', '#5b4636', '#4a4a4a', '#2f4f7a'];
     ctx2.font = '13px serif';
     ctx2.textBaseline = 'middle';
     dist.forEach((d, i) => {
@@ -111,7 +111,7 @@ function drawKindBar() {
       const w = ((cw - labelW - padR) * d.count) / max;
       ctx2.fillStyle = colors[i % colors.length];
       ctx2.fillRect(x0, y - barH / 2, w, barH);
-      ctx2.fillStyle = '#8b0000';
+      ctx2.fillStyle = '#a33333';
       ctx2.textAlign = 'left';
       ctx2.fillText(String(d.count), x0 + w + 6, y);
     });

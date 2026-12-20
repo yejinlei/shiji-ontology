@@ -207,7 +207,7 @@ async function loadReader() {
     view.meta = meta;
     view.loc = (meta.no != null) ? '卷 ' + meta.no + ' / 130' : '附录·序例';
     view.kindLabel = BODY_LABEL[meta.body] || '序例';
-    view.kindColor = BODY_COLOR[meta.body] || '#8b6914';
+    view.kindColor = BODY_COLOR[meta.body] || '#7a6a4f';
     view.chars = chars;
     view.noteLabel = noteLabel;
     view.edAbbr = ed.abbr || ids[0];
@@ -531,7 +531,7 @@ onUnmounted(() => { if (onHashChange) window.removeEventListener('hashchange', o
             </div>
           </div>
           <div class="ref-cat-group">
-            <div class="ref-cat-h" style="border-left-color:#8b6914;">附录 · 序例<span class="ref-cat-meta">7 篇 · 仅三家注本收录</span></div>
+            <div class="ref-cat-h" style="border-left-color:#7a6a4f;">附录 · 序例<span class="ref-cat-meta">7 篇 · 仅三家注本收录</span></div>
             <div class="ref-cat-list">
               <button v-for="u in SJZ_UNITS" :key="u[0]" class="ref-cat-item" :class="{ active: u[0] === chapter }" @click="jumpTo(u[0])"><span class="rd-toc-no">附</span>{{ u[1] }}</button>
             </div>

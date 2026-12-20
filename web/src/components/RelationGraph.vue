@@ -108,8 +108,8 @@ function step() {
   G.links.forEach((l) => {
     const a = G.by.get(l.s), b = G.by.get(l.t);
     const on = hover && (l.s === hover.id || l.t === hover.id);
-    ctx.strokeStyle = on ? (l.kind === 'kin' ? '#8b0000' : '#1d4ed8')
-      : (l.kind === 'kin' ? 'rgba(139,69,19,.32)' : 'rgba(29,78,216,.22)');
+    ctx.strokeStyle = on ? (l.kind === 'kin' ? '#a33333' : '#1d4ed8')
+      : (l.kind === 'kin' ? 'rgba(163,51,51,.32)' : 'rgba(29,78,216,.22)');
     ctx.lineWidth = on ? 1.6 : 0.8;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
   });
@@ -122,7 +122,7 @@ function step() {
     ctx.fill();
     ctx.globalAlpha = 1;
     if (hover && (n === hover || (n.deg >= 4 && alpha < 0.06))) {
-      ctx.fillStyle = '#3a1c00';
+      ctx.fillStyle = '#2a1e0f';
       ctx.font = '12px system-ui,sans-serif';
       ctx.fillText(n.name, n.x + r + 3, n.y + 4);
     }
@@ -164,7 +164,7 @@ onBeforeUnmount(() => { stop(); });
     <canvas ref="canvasEl" class="relnet-chart" @mousemove="onMove" @click="onClick"></canvas>
     <div class="sj-net-tip" v-html="tipHtml"></div>
     <div class="sj-net-legend">
-      <span class="sj-net-key"><i style="background:#8b0000"></i>亲缘连线</span>
+      <span class="sj-net-key"><i style="background:#a33333"></i>亲缘连线</span>
       <span class="sj-net-key"><i style="background:#1d4ed8"></i>事功连线</span>
       <span class="sj-net-key sj-dim">节点按角色着色</span>
     </div>

@@ -5,12 +5,12 @@ export const BOOK_LABEL = { sj: '史记', hs: '汉书', hhs: '后汉书', sgz: '
 export const BODY_LABEL = { benji: '本纪', biao: '表', shu: '书', shijia: '世家', liezhuan: '列传' };
 export const BODY_ORDER = ['benji', 'biao', 'shu', 'shijia', 'liezhuan'];
 export const BODY_COLOR = {
-  benji: '#8b0000', biao: '#8b6914', shu: '#0f6b52',
+  benji: '#a33333', biao: '#7a6a4f', shu: '#0f6b52',
   shijia: '#1d4ed8', liezhuan: '#7c2d12',
 };
 
 export const GROUP_COLOR = {
-  emperor: '#8b0000', feudalLord: '#b45309', general: '#1d4ed8', literati: '#0f6b52',
+  emperor: '#a33333', feudalLord: '#b45309', general: '#1d4ed8', literati: '#0f6b52',
   diplomat: '#7c3aed', assassin: '#4b5563', knightErrant: '#0891b2', merchant: '#a16207',
   xunli: '#15803d', kuli: '#7c2d12', confucian: '#1e40af', physician: '#0ea5e9',
   diviner: '#6d28d9', flatterer: '#b91c1c', hegemon: '#c2410c', recluse: '#059669',
